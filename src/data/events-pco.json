@@ -1,247 +1,9 @@
 {
-  "capturedAt": "2026-12-01T01:05:19.723Z",
+  "capturedAt": "2026-12-02T10:08:06.803Z",
   "links": {
-    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-11-30T08%3A00%3A00Z&where[starts_at][lte]=2027-01-25T08%3A00%3A00Z"
+    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-02T08%3A00%3A00Z&where[starts_at][lte]=2027-01-27T08%3A00%3A00Z"
   },
   "data": [
-    {
-      "type": "EventInstance",
-      "id": "173180564",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/173180564",
-        "compact_recurrence_description": "Every Monday",
-        "ends_at": "2026-11-30T19:30:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Community Playgroup",
-        "published_ends_at": "2026-11-30T19:30:00Z",
-        "published_starts_at": "2026-11-30T18:00:00Z",
-        "recurrence": "Weekly",
-        "starts_at": "2026-11-30T18:00:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/6719956"
-          },
-          "data": {
-            "type": "Event",
-            "id": "6719956"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/173180564/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "241923"
-            },
-            {
-              "type": "Tag",
-              "id": "241936"
-            },
-            {
-              "type": "Tag",
-              "id": "419299"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/173180564"
-      }
-    },
-    {
-      "type": "EventInstance",
-      "id": "226271882",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/226271882",
-        "compact_recurrence_description": "Every other Monday",
-        "ends_at": "2026-11-30T19:30:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Women's Coffee Break ",
-        "published_ends_at": "2026-11-30T19:30:00Z",
-        "published_starts_at": "2026-11-30T18:30:00Z",
-        "recurrence": "Weekly",
-        "starts_at": "2026-11-30T18:30:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/21468816"
-          },
-          "data": {
-            "type": "Event",
-            "id": "21468816"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/226271882/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "241922"
-            },
-            {
-              "type": "Tag",
-              "id": "241935"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/226271882"
-      }
-    },
-    {
-      "type": "EventInstance",
-      "id": "220992320",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/220992320",
-        "compact_recurrence_description": "Every Monday",
-        "ends_at": "2026-12-01T05:00:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Bible Study Fellowship (BSF) - Evening ",
-        "published_ends_at": "2026-12-01T05:00:00Z",
-        "published_starts_at": "2026-12-01T02:00:00Z",
-        "recurrence": "Weekly",
-        "starts_at": "2026-12-01T02:00:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/20815103"
-          },
-          "data": {
-            "type": "Event",
-            "id": "20815103"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/220992320/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "151429"
-            },
-            {
-              "type": "Tag",
-              "id": "241925"
-            },
-            {
-              "type": "Tag",
-              "id": "241935"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/220992320"
-      }
-    },
-    {
-      "type": "EventInstance",
-      "id": "233611767",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/233611767",
-        "compact_recurrence_description": "Every Tuesday",
-        "ends_at": "2026-12-02T04:30:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Pine Lake Youth  ",
-        "published_ends_at": "2026-12-02T04:00:00Z",
-        "published_starts_at": "2026-12-02T02:00:00Z",
-        "recurrence": "Weekly",
-        "starts_at": "2026-12-02T00:00:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/22324060"
-          },
-          "data": {
-            "type": "Event",
-            "id": "22324060"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/233611767/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "241924"
-            },
-            {
-              "type": "Tag",
-              "id": "241937"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/233611767"
-      }
-    },
-    {
-      "type": "EventInstance",
-      "id": "227519866",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/227519866",
-        "compact_recurrence_description": "The first and third Tuesday of every month",
-        "ends_at": "2026-12-02T03:00:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Tuesdays Together",
-        "published_ends_at": "2026-12-02T03:00:00Z",
-        "published_starts_at": "2026-12-02T02:00:00Z",
-        "recurrence": "Monthly",
-        "starts_at": "2026-12-02T02:00:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/21647793"
-          },
-          "data": {
-            "type": "Event",
-            "id": "21647793"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/227519866/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "241924"
-            },
-            {
-              "type": "Tag",
-              "id": "426752"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/227519866"
-      }
-    },
     {
       "type": "EventInstance",
       "id": "234583003",
@@ -2735,130 +2497,161 @@
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/178197935"
       }
+    },
+    {
+      "type": "EventInstance",
+      "id": "226271530",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/226271530",
+        "compact_recurrence_description": "Every other Monday",
+        "ends_at": "2027-01-25T20:00:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "MomCo Meetup",
+        "published_ends_at": "2027-01-25T19:30:00Z",
+        "published_starts_at": "2027-01-25T17:45:00Z",
+        "recurrence": "Weekly",
+        "starts_at": "2027-01-25T16:45:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/21468778"
+          },
+          "data": {
+            "type": "Event",
+            "id": "21468778"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/226271530/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "241931"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/226271530"
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "220992328",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/220992328",
+        "compact_recurrence_description": "Every Monday",
+        "ends_at": "2027-01-26T05:00:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "Bible Study Fellowship (BSF) - Evening ",
+        "published_ends_at": "2027-01-26T05:00:00Z",
+        "published_starts_at": "2027-01-26T02:00:00Z",
+        "recurrence": "Weekly",
+        "starts_at": "2027-01-26T02:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/20815103"
+          },
+          "data": {
+            "type": "Event",
+            "id": "20815103"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/220992328/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "151429"
+            },
+            {
+              "type": "Tag",
+              "id": "241925"
+            },
+            {
+              "type": "Tag",
+              "id": "241935"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/220992328"
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "233611775",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/233611775",
+        "compact_recurrence_description": "Every Tuesday",
+        "ends_at": "2027-01-27T04:30:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "Pine Lake Youth  ",
+        "published_ends_at": "2027-01-27T04:00:00Z",
+        "published_starts_at": "2027-01-27T02:00:00Z",
+        "recurrence": "Weekly",
+        "starts_at": "2027-01-27T00:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/22324060"
+          },
+          "data": {
+            "type": "Event",
+            "id": "22324060"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/233611775/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "241924"
+            },
+            {
+              "type": "Tag",
+              "id": "241937"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/233611775"
+      }
     }
   ],
   "included": [
     {
       "type": "Event",
-      "id": "6719956",
+      "id": "22432056",
       "attributes": {
-        "description": "<div>\n  <div>A fun opportunity for parents in our community to connect with one another and engage their children in a playgroup. No registration required. For faster check in, <a href=\"https://plcc.churchcenter.com/people/forms/634569\"><strong>fill out this form ahead of time</strong></a>.</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1796115599&key=uploads%2F65711%2Fi6hbteud83pbhijqhcicfhs522b7&thumb=960x540%23&signature=14aafd269b04baf9e4d8c9206c992e209ce770ca2b00a022ee940f29045e7742",
-        "name": "Community Playgroup",
-        "registration_url": null,
-        "summary": "A fun opportunity for parents in our community to connect with one another and engage their children in a playgroup.",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/6719956",
-        "html": "https://calendar.planningcenteronline.com/events/6719956"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241923",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#E7DEFA",
-        "created_at": "2023-05-21T17:25:54Z",
-        "name": "Community Event",
-        "position": -8192,
-        "updated_at": "2026-07-11T02:45:17Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241923"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241936",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#BEEBDE",
-        "created_at": "2023-05-21T17:37:41Z",
-        "name": "Children & Families",
-        "position": 32768,
-        "updated_at": "2026-07-11T04:28:15Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241936"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "419299",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#F5A57A",
-        "created_at": "2026-07-11T06:51:28Z",
-        "name": "Community Playgroup",
-        "position": 32768,
-        "updated_at": "2026-07-11T06:57:51Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/419299"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "21468816",
-      "attributes": {
-        "description": "<div>\n  A time for ladies to take a break from the busy week and connect with one another!\n</div>\n",
+        "description": "<div>\n  <div>&nbsp;BSF offers free, in-depth Bible studies in community for people of all ages around the world. <a href=\"https://www.bsfinternational.org/\"><strong>Learn more about BSF</strong></a>&nbsp;</div>\n</div>\n",
         "image_url": null,
-        "name": "Women's Coffee Break ",
+        "name": "Bible Study Fellowship (BSF)    ",
         "registration_url": null,
-        "summary": "A time for ladies to take a break from the busy week and connect with one another!",
+        "summary": "BSF offers free, in-depth Bible studies in community for people of all ages around the world. For more information, go to https://www.bsfinternational.org/\n\nChildren's program available for kids birth through 6 years old.",
         "visible_in_church_center": true
       },
       "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/21468816",
-        "html": "https://calendar.planningcenteronline.com/events/21468816"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241922",
-      "attributes": {
-        "church_center_category": false,
-        "color": "#E4EDFF",
-        "created_at": "2023-05-21T17:25:49Z",
-        "name": "Meeting",
-        "position": -16384,
-        "updated_at": "2023-05-21T17:27:24Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241922"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241935",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#81D973",
-        "created_at": "2023-05-21T17:37:35Z",
-        "name": "Adults",
-        "position": 16384,
-        "updated_at": "2026-07-11T04:28:26Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241935"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "20815103",
-      "attributes": {
-        "description": "<div>\n  <div>BSF offers free, in-depth Bible studies in community for people of all ages around the world. <a href=\"https://www.bsfinternational.org/\">Learn more about BSF</a></div>\n</div>\n",
-        "image_url": null,
-        "name": "Bible Study Fellowship (BSF) - Evening ",
-        "registration_url": null,
-        "summary": "BSF offers free, in-depth Bible studies in community for people of all ages around the world. For more information, go to https://www.bsfinternational.org/",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/20815103",
-        "html": "https://calendar.planningcenteronline.com/events/20815103"
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/22432056",
+        "html": "https://calendar.planningcenteronline.com/events/22432056"
       }
     },
     {
@@ -2892,96 +2685,18 @@
       }
     },
     {
-      "type": "Event",
-      "id": "22324060",
-      "attributes": {
-        "description": "<div>\n  <div>Pine Lake Youth exists to find and follow Jesus together! Our vision is that all students are welcomed into community, find engagement in worship, and experience apprenticeship to Jesus.&nbsp; At Pine Lake Youth every student is invited to Be Yourself, Belong to Something Bigger, and Become Part of Bringing heaven to earth.&nbsp; This includes opportunities for gathering on Tuesday nights as a youth group, on Sunday mornings serving and assisting in the service, participating on leadership teams, life groups, events, and other community activities.&nbsp; We seek to welcome well, have fun well, worship well, and care well!&nbsp;</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1796115599&key=uploads%2F65711%2Fnjvvjva9gb6wiighp4dvibbj42d4&thumb=960x540%23&signature=60ca6292c64f78deca93fdaf2a67b9c11d8b69ce2c53c80d94ba6eb4d724a212",
-        "name": "Pine Lake Youth  ",
-        "registration_url": null,
-        "summary": "Pine Lake Youth exists to find and follow Jesus together! Our vision is that all students are welcomed into community, find engagement in worship, and experience apprenticeship to Jesus.  Every student is invited to Be Yourself, Belong to Something Bigger, and Become Part of Bringing heaven to earth.  This includes opportunities for gathering on Tuesday nights, serving on Sunday mornings as well as other community activities. We seek to welcome well, have fun well, worship well, and care well! ",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/22324060",
-        "html": "https://calendar.planningcenteronline.com/events/22324060"
-      }
-    },
-    {
       "type": "Tag",
-      "id": "241924",
-      "attributes": {
-        "church_center_category": false,
-        "color": "#CBEAFA",
-        "created_at": "2023-05-21T17:26:00Z",
-        "name": "Meal or Dessert",
-        "position": -4096,
-        "updated_at": "2023-05-21T17:30:57Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241924"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241937",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#FCDCCA",
-        "created_at": "2023-05-21T17:37:47Z",
-        "name": "Youth",
-        "position": 49152,
-        "updated_at": "2023-10-19T22:02:28Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241937"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "21647793",
-      "attributes": {
-        "description": "<div>\n  <div>Join us for a meal together every 1st and 3rd Tuesdays of each month!&nbsp;</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1796115599&key=uploads%2F65711%2F5lgi43ia2benrrpbctkyxuigtyae&thumb=960x540%23&signature=2aa26242c72e329fae2c19af309daaca39be66e5d64a24facd5c31e7c4215d1a",
-        "name": "Tuesdays Together",
-        "registration_url": null,
-        "summary": "Join us for a meal together every 1st and 3rd Tuesdays of each month!",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/21647793",
-        "html": "https://calendar.planningcenteronline.com/events/21647793"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "426752",
+      "id": "241935",
       "attributes": {
         "church_center_category": true,
         "color": "#81D973",
-        "created_at": "2026-08-29T22:31:00Z",
-        "name": "Tuesdays Together",
-        "position": 65536,
-        "updated_at": "2026-08-29T22:31:00Z"
+        "created_at": "2023-05-21T17:37:35Z",
+        "name": "Adults",
+        "position": 16384,
+        "updated_at": "2026-07-11T04:28:26Z"
       },
       "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/426752"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "22432056",
-      "attributes": {
-        "description": "<div>\n  <div>&nbsp;BSF offers free, in-depth Bible studies in community for people of all ages around the world. <a href=\"https://www.bsfinternational.org/\"><strong>Learn more about BSF</strong></a>&nbsp;</div>\n</div>\n",
-        "image_url": null,
-        "name": "Bible Study Fellowship (BSF)    ",
-        "registration_url": null,
-        "summary": "BSF offers free, in-depth Bible studies in community for people of all ages around the world. For more information, go to https://www.bsfinternational.org/\n\nChildren's program available for kids birth through 6 years old.",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/22432056",
-        "html": "https://calendar.planningcenteronline.com/events/22432056"
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241935"
       }
     },
     {
@@ -2989,7 +2704,7 @@
       "id": "19492745",
       "attributes": {
         "description": "<div>\n  <div>You are invited to participate in our annual Community Meal Packaging Event to package meals for under-resourced children in Sierra Leone. Expect to have fun while working together to fill plastic bags with meal ingredients, then seal and box them up to be shipped to the children!</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1796115599&key=uploads%2F65711%2F72gn5i4arbao2p2bk9vnaz5ngrhf&thumb=960x540%23&signature=d425ea077f406e56449b2b275e543f811fefb578a9dc161d607a4f40a6e2d5f6",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2F72gn5i4arbao2p2bk9vnaz5ngrhf&thumb=960x540%23&signature=5718b5d863b1de4b8f1bbd021db61cfa484b380b048e088d64741c05592c66f2",
         "name": "Community Meal Packaging ",
         "registration_url": null,
         "summary": "You are invited to participate in our annual Community Meal Packaging Event to package meals for under-resourced children in Sierra Leone. Expect to have fun while working together to fill plastic bags with meal ingredients, then seal and box them up to be shipped to the children!",
@@ -2998,6 +2713,21 @@
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/events/19492745",
         "html": "https://calendar.planningcenteronline.com/events/19492745"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241923",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#E7DEFA",
+        "created_at": "2023-05-21T17:25:54Z",
+        "name": "Community Event",
+        "position": -8192,
+        "updated_at": "2026-07-11T02:45:17Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241923"
       }
     },
     {
@@ -3078,11 +2808,41 @@
       }
     },
     {
+      "type": "Tag",
+      "id": "241936",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#BEEBDE",
+        "created_at": "2023-05-21T17:37:41Z",
+        "name": "Children & Families",
+        "position": 32768,
+        "updated_at": "2026-07-11T04:28:15Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241936"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241937",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#FCDCCA",
+        "created_at": "2023-05-21T17:37:47Z",
+        "name": "Youth",
+        "position": 49152,
+        "updated_at": "2023-10-19T22:02:28Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241937"
+      }
+    },
+    {
       "type": "Event",
       "id": "21468765",
       "attributes": {
         "description": "<div>\n  <div><strong>TWO WAYS TO PARTICIPATE!</strong></div><ol><li><strong>MomCo Monday Meetups (full membership)</strong></li><li><strong>MomCo Social Meetups only</strong></li></ol><div>Here at MomCo at Pine Lake, we gather and support moms. The MomCo (short for Mom Community) is a group of women, with children of all ages, going through life together. We believe in the simple but revolutionary idea that remarkable things happen when moms come together. If you are a mom with a child at home, of any age, we have a place for you!<br><br><a href=\"https://plcc.churchcenter.com/calendar?category=MomCo%2520%28The%2520Mom%2520Community%29&amp;view=list\"><strong>See upcoming dates</strong></a></div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1796115599&key=uploads%2F65711%2Fxlomipoz5lcjqul0tsfvh72nm4rb&thumb=960x540%23&signature=7c2bbc1a85d1b0dc1ab45813fdf21210d8e3bb79c76d0e19db564b73e937fbca",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fxlomipoz5lcjqul0tsfvh72nm4rb&thumb=960x540%23&signature=0ac5f1ce3f5c57b7653834b156fe04d7975d622adbaaf518b7cfc70004040e23",
         "name": "MomCo Meetup",
         "registration_url": "https://plcc.churchcenter.com/registrations/events/3743770",
         "summary": "The MomCo (short for Mom Community) is a group of women, with children of all ages, going through life together.",
@@ -3106,6 +2866,84 @@
       },
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241931"
+      }
+    },
+    {
+      "type": "Event",
+      "id": "6719956",
+      "attributes": {
+        "description": "<div>\n  <div>A fun opportunity for parents in our community to connect with one another and engage their children in a playgroup. No registration required. For faster check in, <a href=\"https://plcc.churchcenter.com/people/forms/634569\"><strong>fill out this form ahead of time</strong></a>.</div>\n</div>\n",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fi6hbteud83pbhijqhcicfhs522b7&thumb=960x540%23&signature=a648c03f83586950063dbabfee3e48cd1477836b83dad9e58031dda311f389d5",
+        "name": "Community Playgroup",
+        "registration_url": null,
+        "summary": "A fun opportunity for parents in our community to connect with one another and engage their children in a playgroup.",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/6719956",
+        "html": "https://calendar.planningcenteronline.com/events/6719956"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "419299",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#F5A57A",
+        "created_at": "2026-07-11T06:51:28Z",
+        "name": "Community Playgroup",
+        "position": 32768,
+        "updated_at": "2026-07-11T06:57:51Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/419299"
+      }
+    },
+    {
+      "type": "Event",
+      "id": "20815103",
+      "attributes": {
+        "description": "<div>\n  <div>BSF offers free, in-depth Bible studies in community for people of all ages around the world. <a href=\"https://www.bsfinternational.org/\">Learn more about BSF</a></div>\n</div>\n",
+        "image_url": null,
+        "name": "Bible Study Fellowship (BSF) - Evening ",
+        "registration_url": null,
+        "summary": "BSF offers free, in-depth Bible studies in community for people of all ages around the world. For more information, go to https://www.bsfinternational.org/",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/20815103",
+        "html": "https://calendar.planningcenteronline.com/events/20815103"
+      }
+    },
+    {
+      "type": "Event",
+      "id": "22324060",
+      "attributes": {
+        "description": "<div>\n  <div>Pine Lake Youth exists to find and follow Jesus together! Our vision is that all students are welcomed into community, find engagement in worship, and experience apprenticeship to Jesus.&nbsp; At Pine Lake Youth every student is invited to Be Yourself, Belong to Something Bigger, and Become Part of Bringing heaven to earth.&nbsp; This includes opportunities for gathering on Tuesday nights as a youth group, on Sunday mornings serving and assisting in the service, participating on leadership teams, life groups, events, and other community activities.&nbsp; We seek to welcome well, have fun well, worship well, and care well!&nbsp;</div>\n</div>\n",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fnjvvjva9gb6wiighp4dvibbj42d4&thumb=960x540%23&signature=0f94afb52c66cbf97b98dfa8c404ff56aeaf50d0b0b88000abdce92c312c33f4",
+        "name": "Pine Lake Youth  ",
+        "registration_url": null,
+        "summary": "Pine Lake Youth exists to find and follow Jesus together! Our vision is that all students are welcomed into community, find engagement in worship, and experience apprenticeship to Jesus.  Every student is invited to Be Yourself, Belong to Something Bigger, and Become Part of Bringing heaven to earth.  This includes opportunities for gathering on Tuesday nights, serving on Sunday mornings as well as other community activities. We seek to welcome well, have fun well, worship well, and care well! ",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/22324060",
+        "html": "https://calendar.planningcenteronline.com/events/22324060"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241924",
+      "attributes": {
+        "church_center_category": false,
+        "color": "#CBEAFA",
+        "created_at": "2023-05-21T17:26:00Z",
+        "name": "Meal or Dessert",
+        "position": -4096,
+        "updated_at": "2023-05-21T17:30:57Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241924"
       }
     },
     {
@@ -3141,10 +2979,72 @@
     },
     {
       "type": "Event",
+      "id": "21468816",
+      "attributes": {
+        "description": "<div>\n  A time for ladies to take a break from the busy week and connect with one another!\n</div>\n",
+        "image_url": null,
+        "name": "Women's Coffee Break ",
+        "registration_url": null,
+        "summary": "A time for ladies to take a break from the busy week and connect with one another!",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/21468816",
+        "html": "https://calendar.planningcenteronline.com/events/21468816"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241922",
+      "attributes": {
+        "church_center_category": false,
+        "color": "#E4EDFF",
+        "created_at": "2023-05-21T17:25:49Z",
+        "name": "Meeting",
+        "position": -16384,
+        "updated_at": "2023-05-21T17:27:24Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241922"
+      }
+    },
+    {
+      "type": "Event",
+      "id": "21647793",
+      "attributes": {
+        "description": "<div>\n  <div>Join us for a meal together every 1st and 3rd Tuesdays of each month!&nbsp;</div>\n</div>\n",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2F5lgi43ia2benrrpbctkyxuigtyae&thumb=960x540%23&signature=3db32ce17ea1c61ad54079219e1ee4a573ddf24c3f88c90821594a17d88ba55d",
+        "name": "Tuesdays Together",
+        "registration_url": null,
+        "summary": "Join us for a meal together every 1st and 3rd Tuesdays of each month!",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/21647793",
+        "html": "https://calendar.planningcenteronline.com/events/21647793"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "426752",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#81D973",
+        "created_at": "2026-08-29T22:31:00Z",
+        "name": "Tuesdays Together",
+        "position": 65536,
+        "updated_at": "2026-08-29T22:31:00Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/426752"
+      }
+    },
+    {
+      "type": "Event",
       "id": "22396994",
       "attributes": {
         "description": "<div>\n  <div><strong>What is hospice?<br>What are the benefits?<br>Is there a difference between hospice and palliative care?</strong><br>June Repp, a trained visitation hospice volunteer, will share insights from her personal experience. This evening is open to anyone and is sponsored by Stephen Ministry.</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1796115599&key=uploads%2F65711%2Fl7rc5icsv6wcn65zhzej5ddp5a25&thumb=960x540%23&signature=ef4a68b6df5fb5dbfcabfb3030b3fa108fab2157759473a151fc07cce1fcf22a",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fl7rc5icsv6wcn65zhzej5ddp5a25&thumb=960x540%23&signature=e99f83757533d2291b4eb4dac64a27f08e8698941a5837576aede108e7389154",
         "name": "Stephen Ministry Meeting  ",
         "registration_url": null,
         "summary": "What is hospice care? What are the benefits? Is there a difference between hospice and palliative care? June Repp, a trained visitation hospice volunteer, will share insights from her personal experience. This evening is open to anyone and is sponsored by Stephen Ministry.",
@@ -3224,7 +3124,7 @@
       "id": "21468778",
       "attributes": {
         "description": "<div>\n  <div>Here at MomCo at Pine Lake, we gather and support moms. The MomCo (short for Mom Community) is a group of women, with children of all ages, going through life together. We believe in the simple but revolutionary idea that remarkable things happen when moms come together. If you are a mom with a child at home, of any age, we have a place for you!<br><br><a href=\"https://plcc.churchcenter.com/calendar?category=MomCo%2520%28The%2520Mom%2520Community%29&amp;view=list\"><strong>See upcoming dates</strong></a></div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1796115599&key=uploads%2F65711%2Fekm145re2or8oxldqvomkg3t28zi&thumb=960x540%23&signature=bc7e0404ed20eb1987d4128732b24ab481201daee15e6d45327eee377e294bb1",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fekm145re2or8oxldqvomkg3t28zi&thumb=960x540%23&signature=e2cc2e39764f781b1edecba12d84b461d3f914088de5aca06e97b2b81326cd3a",
         "name": "MomCo Meetup",
         "registration_url": null,
         "summary": "The MomCo (short for Mom Community) is a group of women, with children of all ages, going through life together.",
@@ -3253,8 +3153,8 @@
     }
   ],
   "meta": {
-    "total_count": 58,
-    "count": 58,
+    "total_count": 56,
+    "count": 56,
     "can_order_by": [
       "created_at",
       "updated_at",
