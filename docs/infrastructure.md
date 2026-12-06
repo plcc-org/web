@@ -75,19 +75,22 @@ itself; the repo's root `wrangler.jsonc` only adds `nodejs_compat` on top of it 
 see [Setting up the Worker](#setting-up-the-worker)) and names the production Worker. Everything else has to be set in the dashboard, so the settings
 below are recorded here because nothing in the repo can assert them:
 
-| Setting                 | Value                                  | If it's wrong                                                                                            |
-| ----------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Build command           | `npm run build`                        | Without the CMS wrapper the build fails at prerendering with `fetch failed`                              |
-| `DEPLOY_ENV`            | `staging` (production: `production`)   | Unset, the deploy fails: the build takes the top-level Worker name, which matches neither Worker         |
-| Node version            | _not set_ — comes from `.node-version` | Cloudflare's default (22.16.0) trips an `EBADENGINE` warning; Node 25 risks a datalayer hang (see below) |
-| CMS auth credentials    | per the CMS backend (see cms.md)       | Editors can't sign in to /admin                                                                          |
-| `TINA_PUBLISH_ADMIN`    | `true` on deploys that ship the editor | `/admin` 404s — the SPA is neither compiled nor deployed (see development.md)                            |
-| `PUBLIC_TINA_CLIENT_ID` | the TinaCloud project's client ID      | Beyond auth, it feeds the `/assets/images/*` → CDN redirect; unset, admin thumbnails and previews 404    |
+| Setting                 | Value                                  | If it's wrong                                                                                                 |
+| ----------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Build command           | `npm run build`                        | Without the CMS wrapper the build fails at prerendering with `fetch failed`                                   |
+| `DEPLOY_ENV`            | `staging` (production: `production`)   | Falls back to staging with a build-log warning; on the production Worker that means the site is never indexed |
+| Node version            | _not set_ — comes from `.node-version` | Cloudflare's default (22.16.0) trips an `EBADENGINE` warning; Node 25 risks a datalayer hang (see below)      |
+| CMS auth credentials    | per the CMS backend (see cms.md)       | Editors can't sign in to /admin                                                                               |
+| `TINA_PUBLISH_ADMIN`    | `true` on deploys that ship the editor | `/admin` 404s — the SPA is neither compiled nor deployed (see development.md)                                 |
+| `PUBLIC_TINA_CLIENT_ID` | the TinaCloud project's client ID      | Beyond auth, it feeds the `/assets/images/*` → CDN redirect; unset, admin thumbnails and previews 404         |
 
 `DEPLOY_ENV` is read at build time by `astro.config.mjs`, and Workers Builds only takes
-build variables from the dashboard. Its safety net is the Worker name: unset, the build
-takes the top-level name and Workers Builds refuses the deploy. `resolveDeployEnv()` also
-warns when it has to guess — see `src/config/site.ts`.
+build variables from the dashboard, so nothing in the repo can catch it being unset.
+`resolveDeployEnv()` warns when it has to guess — see `src/config/site.ts`.
+
+Add the variables **before** a Worker's first build. Workers Builds starts building as
+soon as the repository is connected, and a variable added afterwards only reaches the
+next build: retry the first one once they're in.
 
 ### Setting up the Worker
 
@@ -99,11 +102,10 @@ these steps for each:
 | `plcc-web-staging`    | `staging`    | `plcc.dev`    | no      |
 | `plcc-web-production` | `production` | `plcc.org`    | yes     |
 
-The dashboard name must be exactly the one in the table. Workers Builds refuses to deploy
-a config whose `name` differs from the Worker it's connected to, and the build picks the
-name from `DEPLOY_ENV`: `scripts/build.mjs` sets `CLOUDFLARE_ENV` to match, which selects
-`env.staging` or `env.production` in `wrangler.jsonc`. A build with `DEPLOY_ENV` unset
-gets the top-level name, `plcc-web`, which no Worker has, so it fails at deploy.
+Use the names in the table. Workers Builds deploys to the Worker it's connected to
+whatever the config says, but a deploy by hand goes by the config's `name`, which the
+build picks from `DEPLOY_ENV`: `scripts/build.mjs` sets `CLOUDFLARE_ENV` to match, selecting
+`env.staging` or `env.production` in `wrangler.jsonc`.
 
 1. Cloudflare dashboard → **Workers & Pages → Create** → **Import a repository** (Workers
    Builds), pick `plcc-org/web` and the `main` branch.
