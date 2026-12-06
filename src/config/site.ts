@@ -3,14 +3,15 @@
 // DEPLOY_ENV selects the target. We keep three environments:
 //   - development: localhost, served from root, never indexed
 //   - staging:     Cloudflare (plcc.dev), served from root, never indexed
-//   - production:  plcc.org, served from root, indexed (future cutover)
+//   - production:  plcc.org, served from root, indexed
 //
 // `site` and `base` are consumed by astro.config.mjs at build time. `indexable`
 // drives robots.txt, through isIndexableSite. Resolving everything here keeps the
 // hosting target a one-line change.
 //
-// The Cloudflare build must set DEPLOY_ENV=staging (build env var) so `site`
-// resolves to https://plcc.dev and the sitemap emits.
+// Each Cloudflare Worker sets DEPLOY_ENV as a build variable — staging on plcc-web,
+// production on plcc-web-production — so `site` resolves and the sitemap emits. It
+// also picks the Worker's name: see scripts/build.mjs.
 
 type DeployEnv = 'development' | 'staging' | 'production'
 
