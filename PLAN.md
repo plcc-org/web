@@ -16,23 +16,20 @@ cutover itself.
       beats several anonymous ones. The six invented drafts that used to pad the list out to
       eight now sit in `quotes-and-placeholders.yaml` next to it, reference only. (The
       carousel handles as few as two; below four the dots row just thins.)
-- [ ] **Rotate the Planning Center token.** The PAT in the local `.env` was never committed,
-      but rotation is cheap and the token dies with its owner's account anyway. Mint a new
-      one and update the `PCO_APP_ID` / `PCO_SECRET` repository secrets on GitHub.
 - [x] **Re-point the `/camp` short link.** Done; `src/content/short-links/camp.yaml` now
       comes up for review on 2027-02-28, before next year's registration opens.
-- [ ] **Decide who authenticates at `/admin`** — TinaCloud free tier (2 editors) vs Team
-      vs self-hosted auth; see [cms.md](./docs/cms.md). Production media is resolved (the
-      `/assets/images/*` redirect to TinaCloud's CDN ships with the build).
+- [x] **Decide who authenticates at `/admin`.** TinaCloud's free tier, with its two
+      editors. Moving to the Team plan or self-hosted auth is only needed if a third editor
+      is; see [cms.md](./docs/cms.md).
 - [x] **Decide on analytics.** Cloudflare Web Analytics (cookie-free, automatic setup) is
       on for the plcc.org zone. It starts counting once plcc.org is served from Cloudflare.
       Search Console is a post-launch step, below.
 
 ## Day 0 — the cutover (plcc.org)
 
-**Proposed for Tuesday 2026-12-08**, waiting on the church's DNS administrator, who manages plcc.org's DNS
-(Oracle Cloud DNS, registered at Network Solutions). He has been asked to agree a day and to
-send an export of the current zone.
+**Proposed for Tuesday 2026-12-08**, waiting on plcc.org's DNS administrator. DNS is at
+Oracle Cloud DNS, and the domain is registered at Network Solutions. The administrator has
+been asked to agree a day and to send an export of the current zone.
 
 The plan is to move plcc.org's nameservers to Cloudflare. A Worker's custom domain must
 be a zone in the same Cloudflare account, and keeping DNS at Oracle would need either
@@ -57,9 +54,9 @@ records, so every one has to be in the Cloudflare zone before the switch.
 
 ### Before the switch
 
-1. Import the DNS administrator's zone export into the plcc.org zone. Keep every record that isn't the
-   website DNS-only (grey cloud): MX, SPF, DKIM, DMARC, autodiscover, the Teams SRV records
-   and the rest.
+1. Import the DNS administrator's zone export into the plcc.org zone. Keep every record that
+   isn't the website DNS-only (grey cloud): MX, SPF, DKIM, DMARC, autodiscover, the Teams
+   SRV records and the rest.
 2. Compare every record in the Cloudflare zone against Oracle's live answers, and fix
    anything that differs. **Don't send the nameservers until they all match.** An empty
    or partial zone would stop email.
@@ -71,8 +68,8 @@ records, so every one has to be in the Cloudflare zone before the switch.
 
 ### On the day
 
-6. The DNS administrator changes plcc.org's nameservers at Network Solutions. DNSSEC is off, so there's
-   nothing to undo first.
+6. The DNS administrator changes plcc.org's nameservers at Network Solutions. DNSSEC is off,
+   so there's nothing to undo first.
 7. Once the zone is active, attach `plcc.org` to `plcc-web-production` as a custom domain.
 8. Verify:
    - `robots.txt` says `Allow: /` with a `Sitemap:` line, and canonical and OG URLs say
@@ -92,8 +89,8 @@ untouched until the switch has held for a couple of weeks.
 - [ ] Turn off workers.dev and preview URLs on `plcc-web-production`, so the site is only
       reachable at plcc.org.
 - [ ] Add plcc.org to Google Search Console and submit the sitemap.
-- [ ] After about two weeks without problems: cancel WP Engine, and tell the DNS administrator the Oracle
-      zone can be retired.
+- [ ] After about two weeks without problems: cancel WP Engine, and tell the DNS
+      administrator the Oracle zone can be retired.
 - [ ] Church account housekeeping: invite the church mailbox as a second Super
       Administrator, add a payment method with auto-renew on for plcc.dev (renews
       2027-07-24), and change plcc.dev's registrant contact to the church.
