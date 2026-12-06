@@ -11,7 +11,7 @@ const resolved = image ? (await imageFromRef(image)?.())?.default : undefined
 ---
 
 <section data-reveal data-tina-field={blockField(Astro.props)}>
-  <figure class="media">
+  <figure class="media media--flush">
     <Photo image={resolved} alt={await altFor(alt, image)} class="media__img media__img--cover" />
     {caption && <figcaption class="media__caption">{caption}</figcaption>}
   </figure>
