@@ -80,12 +80,16 @@ console.log(
 const args = ['build', ...flags, '--skip-cloud-checks', '-c', 'NODE_ENV=production astro build']
 
 // DEPLOY_ENV decides which Worker this build is for, as well as the site's URL:
-// production selects `env.production` in wrangler.jsonc (the plcc-web-production
-// Worker), everything else the top-level plcc-web. Deriving CLOUDFLARE_ENV here
-// rather than setting it in the dashboard means a production URL can't ship under
-// the staging Worker's name, or the reverse.
-const production = process.env.DEPLOY_ENV?.toLowerCase() === 'production'
-const cloudflareEnv = production ? { CLOUDFLARE_ENV: 'production' } : {}
+// staging and production select `env.staging` (plcc-web-staging) and
+// `env.production` (plcc-web-production) in wrangler.jsonc. Deriving CLOUDFLARE_ENV
+// here rather than setting it in the dashboard means a production URL can't ship
+// under the staging Worker's name, or the reverse.
+//
+// Anything else builds the top-level plcc-web, which no deployed Worker is called.
+// So a Cloudflare build with DEPLOY_ENV unset fails at deploy, on the name check,
+// instead of publishing a guess.
+const deployEnv = process.env.DEPLOY_ENV?.toLowerCase()
+const cloudflareEnv = deployEnv === 'staging' || deployEnv === 'production' ? { CLOUDFLARE_ENV: deployEnv } : {}
 
 const result = spawnSync('tinacms', args, {
   stdio: 'inherit',
