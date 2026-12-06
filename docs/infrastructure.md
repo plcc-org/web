@@ -19,7 +19,10 @@ is selected by the `DEPLOY_ENV` variable, resolved in `src/config/site.ts` (cons
 | `staging`     | `plcc.dev` (`DEPLOY_ENV=staging`)      | `/`  | no      |
 | `production`  | `plcc.org` (`DEPLOY_ENV=production`)   | `/`  | yes     |
 
-`plcc.dev` is the current live staging target; `plcc.org` (production) is a future cutover.
+Staging and production are two Workers built from the same `main`: `plcc-web` serves
+`plcc.dev` and `plcc-web-production` serves `plcc.org`. Both build from `main` because
+that's where the CMS saves edits; a production branch would hold editors' changes back
+until someone promoted them.
 
 Everything is served from the root, so `base` is `/`. Internal links still go through the
 `withBase()` helper (harmless at root, and it keeps the subpath option open) — see
@@ -69,7 +72,7 @@ in [Cutover and production](#cutover-and-production).
 
 These can't be committed. `@astrojs/cloudflare` generates `dist/server/wrangler.json`
 itself; the repo's root `wrangler.jsonc` only adds `nodejs_compat` on top of it (required —
-see [Setting up the Worker](#setting-up-the-worker)). Everything else has to be set in the dashboard, so the settings
+see [Setting up the Worker](#setting-up-the-worker)) and names the production Worker. Everything else has to be set in the dashboard, so the settings
 below are recorded here because nothing in the repo can assert them:
 
 | Setting                 | Value                                  | If it's wrong                                                                                                 |
@@ -87,8 +90,21 @@ below are recorded here because nothing in the repo can assert them:
 
 ### Setting up the Worker
 
+Both Workers live in the church's Cloudflare account (Pine Lake Covenant Church). Repeat
+these steps for each:
+
+| Worker                | `DEPLOY_ENV` | Custom domain | Indexed |
+| --------------------- | ------------ | ------------- | ------- |
+| `plcc-web`            | `staging`    | `plcc.dev`    | no      |
+| `plcc-web-production` | `production` | `plcc.org`    | yes     |
+
+The dashboard name must be exactly the one in the table. Workers Builds refuses to deploy
+a config whose `name` differs from the Worker it's connected to, and the build picks the
+name from `DEPLOY_ENV`: `scripts/build.mjs` sets `CLOUDFLARE_ENV=production` for a
+production build, which selects `env.production` in `wrangler.jsonc`.
+
 1. Cloudflare dashboard → **Workers & Pages → Create** → **Import a repository** (Workers
-   Builds), pick `plcc-org/web` and the deploy branch.
+   Builds), pick `plcc-org/web` and the `main` branch.
 2. Build settings: **build command** `npm run build`, **deploy command**
    `npx wrangler deploy`. The adapter emits the Worker config (`main`, `assets` from
    `dist/client`, the `SESSION` KV binding); `wrangler deploy` picks it up automatically.
@@ -99,20 +115,24 @@ below are recorded here because nothing in the repo can assert them:
    exiting 0.
 4. **KV namespace (`SESSION`)**: wrangler auto-provisions it on first deploy; if CI can't do
    interactive provisioning, create a KV namespace named `SESSION` in the dashboard first.
-5. **Environment variables**: `DEPLOY_ENV=staging` (targets `plcc.dev`, `noindex`). Leave
+5. **Environment variables**: `DEPLOY_ENV` from the table above. Leave
    `NODE_VERSION` unset — `.node-version` decides (see the table above). Add the CMS
    variables too ([cms.md](./cms.md#deployed-setup)).
-6. **Custom domain**: add `plcc.dev` to the Worker.
+6. **Custom domain**: add the Worker's domain from the table. The domain must be a zone in
+   the same Cloudflare account.
 
 A push to the connected branch builds and deploys; other branches get preview URLs. To deploy
-by hand: `npm run build && npx wrangler deploy`.
+by hand: `npm run build && npx wrangler deploy`, with `DEPLOY_ENV=production` for
+production.
 
 ### Cutover and production
 
-Cloudflare is the only host; `plcc.dev` serves staging. The `plcc.org` production cutover is
-future work: add a Worker environment with `DEPLOY_ENV=production`, bind `plcc.org`, and
-point its DNS at Cloudflare. Redirects from the old site's URLs need to land in the same
-change, or every existing inbound link breaks.
+`plcc.org` reaches the production Worker only once its DNS is on Cloudflare: a Worker's
+custom domain must be a zone in the same account, and keeping DNS elsewhere would need
+Cloudflare's paid plans. So the cutover is a nameserver change at the registrar, after
+every existing record (email above all) has been copied into the Cloudflare zone.
+Redirects from the old site's URLs need to be live when it happens, or every existing
+inbound link breaks.
 
 ### A branch build is not a main build
 
