@@ -7,15 +7,20 @@
   // Only read when deploying to Cloudflare; other hosts ignore it. Matches
   // tinacms/tina-astro-starter.
   //
-  // Two Workers build from this one file. The top level is staging (plcc.dev);
-  // `env.production` is plcc.org, selected at build time by CLOUDFLARE_ENV, which
-  // scripts/build.mjs sets from DEPLOY_ENV so the two can't disagree. Each Worker
-  // needs its own name because Workers Builds refuses to deploy a config whose name
-  // differs from the dashboard Worker it is connected to.
+  // Two Workers build from this one file: `env.staging` (plcc.dev) and
+  // `env.production` (plcc.org), selected at build time by CLOUDFLARE_ENV, which
+  // scripts/build.mjs sets from DEPLOY_ENV so the two can't disagree. Workers Builds
+  // deploys to the Worker it is connected to whatever name this gives, so the names
+  // matter for a deploy by hand: they send `wrangler deploy` to the same Worker the
+  // dashboard builds. The top level is what local development and `astro preview`
+  // run; nothing deploys under its name.
   "name": "plcc-web",
   "compatibility_date": "2026-06-01",
   "compatibility_flags": ["nodejs_compat"],
   "env": {
+    "staging": {
+      "name": "plcc-web-staging",
+    },
     "production": {
       "name": "plcc-web-production",
     },

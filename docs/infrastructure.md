@@ -19,8 +19,8 @@ is selected by the `DEPLOY_ENV` variable, resolved in `src/config/site.ts` (cons
 | `staging`     | `plcc.dev` (`DEPLOY_ENV=staging`)      | `/`  | no      |
 | `production`  | `plcc.org` (`DEPLOY_ENV=production`)   | `/`  | yes     |
 
-Staging and production are two Workers built from the same `main`: `plcc-web` serves
-`plcc.dev` and `plcc-web-production` serves `plcc.org`. Both build from `main` because
+Staging and production are two Workers built from the same `main`: `plcc-web-staging`
+serves `plcc.dev` and `plcc-web-production` serves `plcc.org`. Both build from `main` because
 that's where the CMS saves edits; a production branch would hold editors' changes back
 until someone promoted them.
 
@@ -84,9 +84,13 @@ below are recorded here because nothing in the repo can assert them:
 | `TINA_PUBLISH_ADMIN`    | `true` on deploys that ship the editor | `/admin` 404s — the SPA is neither compiled nor deployed (see development.md)                                 |
 | `PUBLIC_TINA_CLIENT_ID` | the TinaCloud project's client ID      | Beyond auth, it feeds the `/assets/images/*` → CDN redirect; unset, admin thumbnails and previews 404         |
 
-`DEPLOY_ENV` is the one with no safety net in the repo: it's read at build time by
-`astro.config.mjs`, and Workers Builds only takes build variables from the dashboard.
+`DEPLOY_ENV` is read at build time by `astro.config.mjs`, and Workers Builds only takes
+build variables from the dashboard, so nothing in the repo can catch it being unset.
 `resolveDeployEnv()` warns when it has to guess — see `src/config/site.ts`.
+
+Add the variables **before** a Worker's first build. Workers Builds starts building as
+soon as the repository is connected, and a variable added afterwards only reaches the
+next build: retry the first one once they're in.
 
 ### Setting up the Worker
 
@@ -95,13 +99,13 @@ these steps for each:
 
 | Worker                | `DEPLOY_ENV` | Custom domain | Indexed |
 | --------------------- | ------------ | ------------- | ------- |
-| `plcc-web`            | `staging`    | `plcc.dev`    | no      |
+| `plcc-web-staging`    | `staging`    | `plcc.dev`    | no      |
 | `plcc-web-production` | `production` | `plcc.org`    | yes     |
 
-The dashboard name must be exactly the one in the table. Workers Builds refuses to deploy
-a config whose `name` differs from the Worker it's connected to, and the build picks the
-name from `DEPLOY_ENV`: `scripts/build.mjs` sets `CLOUDFLARE_ENV=production` for a
-production build, which selects `env.production` in `wrangler.jsonc`.
+Use the names in the table. Workers Builds deploys to the Worker it's connected to
+whatever the config says, but a deploy by hand goes by the config's `name`, which the
+build picks from `DEPLOY_ENV`: `scripts/build.mjs` sets `CLOUDFLARE_ENV` to match, selecting
+`env.staging` or `env.production` in `wrangler.jsonc`.
 
 1. Cloudflare dashboard → **Workers & Pages → Create** → **Import a repository** (Workers
    Builds), pick `plcc-org/web` and the `main` branch.

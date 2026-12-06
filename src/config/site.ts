@@ -9,7 +9,7 @@
 // drives robots.txt, through isIndexableSite. Resolving everything here keeps the
 // hosting target a one-line change.
 //
-// Each Cloudflare Worker sets DEPLOY_ENV as a build variable — staging on plcc-web,
+// Each Cloudflare Worker sets DEPLOY_ENV as a build variable — staging on plcc-web-staging,
 // production on plcc-web-production — so `site` resolves and the sitemap emits. It
 // also picks the Worker's name: see scripts/build.mjs.
 
