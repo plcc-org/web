@@ -57,3 +57,10 @@
 :where(.section-body :is(p, ul, ol, blockquote) + :is(h2, h3, h4)) {
   margin-top: var(--space-xl);
 }
+
+/* The body's last paragraph or list keeps its default bottom margin inside the
+   block, where it adds to the canvas row gap below. That gap is the whole
+   space between blocks, so the body ends flush. */
+:where(.section-body > :last-child) {
+  margin-bottom: 0;
+}

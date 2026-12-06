@@ -141,8 +141,10 @@
   --pad-card: clamp(1.5rem, 2.2vw, 1.85rem);
   --pad-card-roomy: clamp(1.75rem, 3vw, 2.5rem);
 
-  /* Fluid rhythm between major page sections */
-  --space-section: clamp(3.25rem, 6vw, 6rem);
+  /* Rhythm between major page sections: grows from phone to laptop, then holds.
+     The cap is a fixed size rather than a share of the viewport, so a short
+     text block on a wide screen isn't stranded between two bands of empty space. */
+  --space-section: clamp(3.25rem, 6vw, 4rem);
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
 
   /* ----------------------------------------------------------------------

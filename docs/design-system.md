@@ -242,8 +242,10 @@ Font stacks come from the Astro Fonts API (with metric-matched fallbacks) as
 
 ### Spacing
 
-`--space-section` (`clamp(3.25rem, 6vw, 6rem)`) is the rhythm between major page
-sections; `--gutter` (`clamp(1.25rem, 4vw, 2.5rem)`) is the page edge inset.
+`--space-section` (`clamp(3.25rem, 6vw, 4rem)`) is the rhythm between major page
+sections. It grows from 52px on a phone to a fixed 64px from about 1070px wide, and holds
+there: a cap tied to the viewport stranded short text blocks between bands of empty space
+on wide screens; `--gutter` (`clamp(1.25rem, 4vw, 2.5rem)`) is the page edge inset.
 
 Ramp: `--space-xs .5` · `--space-sm .75` · `--space-md 1.25` · `--space-lg 1.5` ·
 `--space-xl 3` · `--space-2xl 4.5` · `--space-3xl 6` (rem). Gaps of 0.5rem and up take a
