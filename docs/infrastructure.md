@@ -92,6 +92,19 @@ Add the variables **before** a Worker's first build. Workers Builds starts build
 soon as the repository is connected, and a variable added afterwards only reaches the
 next build: retry the first one once they're in.
 
+The zones (`plcc.dev`, `plcc.org`) carry a few settings of their own, also dashboard-only:
+
+| Setting             | Zones    | Value           | Why                                                                                                         |
+| ------------------- | -------- | --------------- | ----------------------------------------------------------------------------------------------------------- |
+| Always Use HTTPS    | both     | on              | Redirects `http://` before a first visit has seen the HSTS header; DNS-only records (email) are unaffected  |
+| Minimum TLS version | both     | 1.2             | Older versions only serve devices a decade old                                                              |
+| Web Analytics       | plcc.org | automatic setup | Cookie-free visitor counts; Cloudflare injects the beacon at the edge, so there's no snippet in the repo    |
+| Bot Fight Mode      | both     | off             | Can't be tuned on the free plan, and challenges legitimate automated visitors                               |
+| AI crawler blocking | both     | off             | `robots.txt` in the repo decides; families asking an AI assistant about local churches should find this one |
+
+Web Analytics injects into HTML only when the response allows it: a `Cache-Control` with
+`no-transform` turns it off silently.
+
 ### Setting up the Worker
 
 Both Workers live in the church's Cloudflare account (Pine Lake Covenant Church). Repeat
