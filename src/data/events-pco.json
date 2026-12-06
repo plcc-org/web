@@ -1,55 +1,9 @@
 {
-  "capturedAt": "2026-12-05T19:53:42.041Z",
+  "capturedAt": "2026-12-06T19:53:00.072Z",
   "links": {
-    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-05T08%3A00%3A00Z&where[starts_at][lte]=2027-01-30T08%3A00%3A00Z"
+    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-06T08%3A00%3A00Z&where[starts_at][lte]=2027-01-31T08%3A00%3A00Z"
   },
   "data": [
-    {
-      "type": "EventInstance",
-      "id": "227527883",
-      "attributes": {
-        "all_day_event": true,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/227527883",
-        "compact_recurrence_description": "Does not repeat",
-        "ends_at": "2026-12-06T07:59:59Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Community Meal Packaging ",
-        "published_ends_at": "2026-12-06T07:59:59Z",
-        "published_starts_at": "2026-12-05T08:00:00Z",
-        "recurrence": "None",
-        "starts_at": "2026-12-05T08:00:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/19492745"
-          },
-          "data": {
-            "type": "Event",
-            "id": "19492745"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/227527883/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "241923"
-            },
-            {
-              "type": "Tag",
-              "id": "241939"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/227527883"
-      }
-    },
     {
       "type": "EventInstance",
       "id": "173658246",
@@ -2640,56 +2594,10 @@
   "included": [
     {
       "type": "Event",
-      "id": "19492745",
-      "attributes": {
-        "description": "<div>\n  <div>You are invited to participate in our annual Community Meal Packaging Event to package meals for under-resourced children in Sierra Leone. Expect to have fun while working together to fill plastic bags with meal ingredients, then seal and box them up to be shipped to the children!</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2F72gn5i4arbao2p2bk9vnaz5ngrhf&thumb=960x540%23&signature=5718b5d863b1de4b8f1bbd021db61cfa484b380b048e088d64741c05592c66f2",
-        "name": "Community Meal Packaging ",
-        "registration_url": null,
-        "summary": "You are invited to participate in our annual Community Meal Packaging Event to package meals for under-resourced children in Sierra Leone. Expect to have fun while working together to fill plastic bags with meal ingredients, then seal and box them up to be shipped to the children!",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/19492745",
-        "html": "https://calendar.planningcenteronline.com/events/19492745"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241923",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#E7DEFA",
-        "created_at": "2023-05-21T17:25:54Z",
-        "name": "Community Event",
-        "position": -8192,
-        "updated_at": "2026-07-11T02:45:17Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241923"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241939",
-      "attributes": {
-        "church_center_category": false,
-        "color": "#F9D266",
-        "created_at": "2023-05-21T17:38:09Z",
-        "name": "Missions / Service",
-        "position": 81920,
-        "updated_at": "2023-05-21T17:38:09Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241939"
-      }
-    },
-    {
-      "type": "Event",
       "id": "4368161",
       "attributes": {
         "description": "<div>\n  <div>We are so excited to gather with you for our weekly worship service at 10AM! Whether you’re connecting with us in person or online at plcc.org, we can’t wait to worship together!</div>\n</div>\n",
-        "image_url": null,
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2F4ionlm10s93rqsdvhzw94f8h5ymi&thumb=960x540%23&signature=5ebfdeb7f45a45c853e373ff5d66303dc652837a9dfc581f39963fd67dab56eb",
         "name": "Sunday Service",
         "registration_url": null,
         "summary": "We are so excited to gather with you for our weekly worship service at 10AM! Whether you’re connecting with us in person or online at plcc.org, we can’t wait to worship together!",
@@ -2744,6 +2652,21 @@
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/events/21648992",
         "html": "https://calendar.planningcenteronline.com/events/21648992"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241923",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#E7DEFA",
+        "created_at": "2023-05-21T17:25:54Z",
+        "name": "Community Event",
+        "position": -8192,
+        "updated_at": "2026-07-11T02:45:17Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241923"
       }
     },
     {
@@ -3153,8 +3076,8 @@
     }
   ],
   "meta": {
-    "total_count": 56,
-    "count": 56,
+    "total_count": 55,
+    "count": 55,
     "can_order_by": [
       "created_at",
       "updated_at",
