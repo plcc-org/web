@@ -18,9 +18,11 @@ reasons:
 - **A photo has no description.** It isn’t in **Photo descriptions** yet, so describe it in
   the field beside it. See [Add a photo](./add-a-photo.md).
 - **A link isn’t one the site can open.** A link is a page here starting with `/` (like
-  `/events/`), a full `https://` address, or `mailto:` and an email address. The message
-  says which one it looks closest to. Most often it’s a missing `https://`.
-- **A “Photo & text” top of page has no photo.** Add one, or choose another **Kind**.
+  `/events/`), a full `https://` address, or `mailto:` and an email address. A button, or a
+  card in Text cards or Logo cards, can also take `tel:` and a phone number. The message says which one it looks
+  closest to. Most often it’s a missing `https://`.
+- **A “Photo & text” top of page has no photo,** or a “Logo & photo” one has no wordmark
+  logo. Add it, or choose another **Kind**.
 - **A block is missing something it needs,** like a heading or a photo.
 
 ## The form won’t save
@@ -32,6 +34,10 @@ The form itself marks the field it’s unhappy with:
 - **No search summary and no intro line,** on a page you’re publishing. Every published
   page needs one or the other; see [Add a page](./add-a-page.md).
 - **A short link has a review date and “Never needs reviewing”.** Choose one.
+- **“Write the notice before switching it on.”** The Site notice is ticked on with no
+  words in it.
+- **A Sunday links date isn’t a Sunday.** The form says which day you picked (“That’s a
+  Monday.”); pick the Sunday instead.
 
 ## “Cannot navigate away from an invalid form”
 
@@ -53,8 +59,8 @@ whoever looks after the site’s code what you were doing when it happened.
 - **Is your browser showing an old copy?** Reload the page.
 - **Still nothing after half an hour?** The site may have stopped updating. That can happen
   when two Sunday links entries share a date, or a short link is named after a page (see
-  [Add a short link](./add-a-short-link.md)); otherwise tell whoever looks after the site’s
-  code.
+  [Add a short link](./add-a-short-link.md)); otherwise
+  tell whoever looks after the site’s code.
 
 ## A photo is blank
 

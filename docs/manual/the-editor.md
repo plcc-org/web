@@ -10,13 +10,14 @@ pages and photos is made.
 
 ## Where it is
 
-Add **/admin** to the website’s address: **plcc.dev/admin** while the new site is being
-prepared.
+Add **/admin** to the website’s address: **plcc.org/admin**. (plcc.dev/admin is the
+temporary address until the new site goes live.)
 
 ## Logging in
 
 You need an editor account first. Ask whoever looks after the site to add you, and you’ll
-get an email inviting you in.
+get an email inviting you in. The church’s plan has room for two editors, so a third
+account means a paid upgrade: ask early.
 
 1. Go to /admin and choose **Log in**. A sign-in window opens.
 2. Sign in with your email and password, or with **Authenticate With GitHub** if that’s how
@@ -42,6 +43,8 @@ under **Pages**; the rest hold the smaller things the site shows.
 | **Leadership**, **Youth moments**, **Homepage quotes** | The staff, the youth year’s trips, and the homepage’s quotes ([Update staff, quotes and youth moments](./update-shared-lists.md)) |
 | **Photo descriptions**                                 | What each photo shows, for people who can’t see it ([Add a photo](./add-a-photo.md))                                              |
 | **Short links**                                        | Addresses like plcc.org/camp ([Add a short link](./add-a-short-link.md))                                                          |
+| **Media Manager**                                      | Every photo uploaded to the site, to browse or upload ([Add a photo](./add-a-photo.md))                                           |
+| **Media Usage**                                        | Each photo and how many places use it, so you can see what’s unused before deleting it                                            |
 
 In **Pages**, a folder holds the pages under one section, like **about**. The home page is
 listed by its title, “Discovering life with Jesus together”.
@@ -53,7 +56,9 @@ on the page and the block it belongs to opens in the form; as you type, the page
 
 ![Plan a Visit open in the editor: the form on the left with its Title, Top of page and the list of blocks in Body, and the page on the right](/manual-shots/editing-a-page.webp)
 
-- **Top of page** is the title, intro and photo at the very top.
+- **Title** is the page’s heading, and its name in the browser tab.
+- **Top of page** is everything else at the very top: the intro line, the photo and the
+  button.
 - **Body** is the rest of the page, as a list of blocks: drag one by its handle to move it,
   or use **+** to add one. [Which block do I use?](./blocks.md) explains what they are.
 - **Save** is at the bottom of the form, and **Reset** throws away changes you haven’t

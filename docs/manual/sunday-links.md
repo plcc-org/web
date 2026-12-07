@@ -25,15 +25,16 @@ most recent Sunday on or before today, so you can get next week ready any time.
    - a page on this site, starting with `/`, like `/events/`
 4. **Save.**
 
-**Live:** early that Sunday morning, on its own, with the site’s nightly rebuild at about
-5am. If someone saves anything on the Sunday itself, it goes live with that save.
+**Live:** from midnight that Sunday, on its own: the page already holds next week’s links
+and switches over when the date changes. The site’s early-morning rebuild then makes it
+official. If someone saves anything on the Sunday itself, it goes live with that save.
 
 ## Seeing it before Sunday
 
 - **In the editor**, a week that isn’t live yet previews beside its form.
-- **Anywhere else**, open [/links/?preview](/links/?preview). A banner says it’s a preview
-  and when it goes live. A save shows up there a few minutes later, once the site has
-  rebuilt.
+- **Anywhere else**, open [/links/next/](/links/next/) (the address the form mentions) or
+  [/links/?preview](/links/?preview). A banner says it’s a preview and when it goes live. A
+  save shows up there a few minutes later, once the site has rebuilt.
 
 ## The groups that never change
 
@@ -46,9 +47,9 @@ there, and they change for every week.
 - **Old weeks delete themselves.** Each night, weeks before the live one are cleared, so
   the list only ever holds this week and the ones being prepared. With the old ones gone,
   the earliest date in the list is the live one.
-- **Links open in the same tab** on this page, unlike the rest of the site, so someone
-  working down the list on a phone can tap Back and land on it again.
-- **If the nightly rebuild ever fails**, the page still switches over on the Sunday: next
+- **Links open in the same tab**, so someone working down the list on a phone can tap Back
+  and land on it again.
+- **If the morning rebuild ever fails**, the page still switches over on the Sunday: next
   week’s links are already on it, waiting for the date.
 
 ## If something goes wrong

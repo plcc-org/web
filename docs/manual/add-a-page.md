@@ -28,15 +28,19 @@ thinking.
    | **Logo & photo** | A program’s wordmark in place of the title, like Pine Lake Kids. |
    | **Cinematic**    | Full-width photos drifting behind the title. Home page only.     |
 
-   A Photo & text top needs its **Photo** ([Add a photo](./add-a-photo.md)); the page won’t
-   save without it. Give it an **Intro line** too: one or two sentences under the title. If
-   it could describe any church, rewrite it.
+   A Photo & text top needs its **Photo** ([Add a photo](./add-a-photo.md)), and a Logo &
+   photo top its **Wordmark logo**; the page won’t save without them. Give it an **Intro
+   line** too: one or two sentences under the title. If it could describe any church,
+   rewrite it. The rest is optional: a **Small label above the heading**, a **Subhead**, and
+   a button (**Button text**, blank for “Learn more”, and **Button link**; the button shows
+   only when it has a link).
 
 5. Build the page in **Body**: the **+** button adds a block, which lands at the bottom, so
    drag it up into place. [Which block do I use?](./blocks.md) helps you choose, and has a
    worked example of a whole page.
 6. Write a **Search summary**: one sentence, under about 155 characters, for search results
-   and link previews. It can stay blank when the top of the page has an intro line.
+   and link previews. It can stay blank when the top of the page has an intro line. Leave
+   **Search title (optional)** blank: only the home page needs one.
 7. **Save** whenever you like: the page stays hidden. If anything on it needs fixing, the
    save is refused with a message naming the block ([Something looks
    wrong](./something-looks-wrong.md#not-saved-yet)).
@@ -53,7 +57,11 @@ only in the editor, even if you’ve saved it many times.
   rebuild. It’s saved, and it will appear.
 - **The site’s menus don’t change by themselves.** A new page isn’t added to the top
   navigation or the footer. Link to it from the pages where a reader would look for it; if
-  it belongs in the menus, that’s a change for whoever looks after the site’s code.
+  it belongs in the menus, that’s a change for whoever looks after the site’s code (see
+  [Pages you can’t change here](./change-some-words.md#pages-you-cant-change-here)).
+- **A seasonal page doesn’t take itself down.** A page for Christmas or a summer program
+  stays up, dates and all, until someone ticks **Hidden from the public site (draft)** again
+  once the season is over.
 - **The page has to end well.** A **Closing banner** is usually the last block. The form
   won’t save a page with two of them, or with one that isn’t last.
 
