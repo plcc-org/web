@@ -10,7 +10,8 @@ cards, a closing banner. The block brings the layout and the look; you fill in i
 and photos. A page’s **Body** is a stack of blocks, one after another, so whatever you build
 stays in keeping with the rest of the site.
 
-Add one with the **+** on the Body field; it lands at the bottom, so drag it up into place.
+Add one with the **+** on the Body field, which shows a picture of each block to choose
+from; it lands at the bottom, so drag it up into place.
 To see what each one looks like, browse the [Block gallery](./block-gallery.md).
 
 ## Pick by what you have

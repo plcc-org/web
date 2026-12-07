@@ -46,7 +46,8 @@ the photo can’t, like where to park.
 ![A preview of the Video block](/block-previews/Video.webp)
 
 A YouTube or Vimeo video that says it better than a page. Paste the address from the
-browser’s address bar, not the embed code.
+browser’s address bar, not the embed code. Give it a **Video title** too: a few words saying
+what the video is, for people using screen readers.
 
 ## Closing banner
 
@@ -64,7 +65,9 @@ A moment of visual breathing room: several photos together, with few or no words
 
 ![A preview of the Text cards block](/block-previews/CardRow.webp)
 
-Three or four parallel things, each a short title and a line or two.
+Three or four parallel things, each a short title and a line or two. **Cards per row**
+is usually best left on Auto; choose Two to make four cards a 2×2 grid. **Large cards** gives
+them more room. A card with a link becomes a link itself.
 
 ## Link cards
 
@@ -77,7 +80,9 @@ Three or four places to go next, each card a link to another page.
 ![A preview of the Quote block](/block-previews/Quote.webp)
 
 One thing someone said, worth its own space: a testimonial, a quotation, a verse. Say who
-said it, like “A recent visitor”, or give the Bible reference.
+said it, like “A recent visitor”, or give the Bible reference. The **Background** is None by
+default, which sets the quote in open space; Dark green, Warm sand or White put it on a
+band.
 
 ## Featured events
 
@@ -91,7 +96,8 @@ to show; three suits most pages.
 
 ![A preview of the Key points block](/block-previews/KeyPoints.webp)
 
-A set of principles where the order doesn’t matter, each a title and a line or two.
+A set of principles where the order doesn’t matter, each a title and a line or two, two
+or three **Columns** across.
 
 ## Logo cards
 
@@ -104,7 +110,8 @@ description of what it says or shows.
 
 ![A preview of the Note with logo block](/block-previews/Aside.webp)
 
-A short note in a tinted panel, with room for a logo beside it.
+A short note in a tinted panel, with room for a logo beside it. A logo needs a **Logo
+description**: what it says or shows.
 
 ## Youth moments
 
@@ -117,7 +124,9 @@ not the block: [Update staff, quotes and youth moments](./update-shared-lists.md
 
 ![A preview of the Quotes carousel block](/block-previews/QuoteCarousel.webp)
 
-Voices of the church, rotating, from the shared Homepage quotes list.
+Voices of the church, rotating, from the shared Homepage quotes list. Edit the list, not
+the block: [Update staff, quotes and youth moments](./update-shared-lists.md). Visitors can
+pause it, and it stays still for anyone whose phone or computer is set to reduce motion.
 
 ## Roadmap
 

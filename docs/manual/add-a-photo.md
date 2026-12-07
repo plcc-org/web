@@ -29,7 +29,8 @@ out of place here?”, faster than any sentence can. So choosing one is worth a 
      **Different description for this page** blank. The saved one is used.
    - If it’s new, the block shows “This photo has no saved description yet”. Write the
      description right there, or, if the photo will be used again, add it under **Photo
-     descriptions** in the sidebar, so every page that uses it gets the same one. The page
+     descriptions** in the sidebar, so every page that uses it gets the same one: use **+**,
+     pick the photo as the **Photo file**, and write its **Description**. The page
      won’t save until the photo has one or the other.
 3. **Save.**
 

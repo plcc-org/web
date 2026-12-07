@@ -24,7 +24,8 @@ it right in Planning Center.
   for the card reads much better. The website’s [voice](./voice.md) applies here too: plain,
   specific, no exclamation marks.
 - **Where it is.** Events on the church campus don’t repeat the address. Events elsewhere
-  show the venue’s name.
+  show the venue’s name, so give the location a name in Planning Center: a bare street
+  address isn’t shown.
 
 ## Steps
 
@@ -33,16 +34,18 @@ it right in Planning Center.
 3. Tag it with the ministry it belongs to (see categories, below).
 4. Wait for the next morning.
 
-**Live:** the next morning. The site rebuilds itself at about 5am every day with the latest
-calendar, which is also when past events drop off.
+**Live:** the next morning. The site rebuilds itself early every morning (about 4am in
+winter, 5am in summer) with the latest calendar, which is also when past events drop off.
+Saving something in the editor doesn’t fetch the calendar; only the morning rebuild does.
 
 ## Categories
 
 What’s On sorts events into **Everyone**, **Families**, **Youth**, **Groups** and **Serve**,
 and the **Featured events** block can show just one of them. The category comes from the
 event’s Planning Center tags when they name a ministry, like Youth, Children & Families,
-Congregational Care, or Missions / Service. Untagged events are sorted by the words in
-their title, and anything that matches nothing goes under Everyone. Tags are the reliable
+Congregational Care, or Missions / Service; an event tagged both Youth and Children &
+Families goes under Youth. When no tag names a ministry, the event is sorted by the words
+in its title and tags, and anything that matches nothing goes under Everyone. Tags are the reliable
 way: if an event lands in the wrong category, tag it.
 
 ## How the page is arranged

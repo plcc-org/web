@@ -13,12 +13,15 @@ registration page for camp every year, and the short link moves with it.
 
 1. In the editor (/admin), open **Short links** and choose **Add File**.
 2. **Short link** is the address itself: `/camp` makes `plcc.org/camp`. The entry is named
-   after it, so the list reads as the addresses people type.
+   after it, so the list reads as the addresses people type. Lowercase letters, numbers and
+   hyphens only, and not starting with a word the site itself uses, like `/admin`; the form
+   says if it does.
 3. **What kind of link:** leave it as **Shortcut** unless you’re sure (see below).
 4. **Links to:** where it goes. A page on this site like `/visit/`, or a full `https://`
    address.
 5. **Review by:** when to check it’s still right. For a sign-up, when the sign-up closes.
-   For a page that has moved, about a year from now.
+   For a page that has moved, about a year from now. For a link that will always be right,
+   tick **Never needs reviewing** instead (see below).
 6. **Notes:** anything the next person should know, like which flyer it’s on.
 7. **Save.**
 
@@ -40,8 +43,8 @@ The date is a prompt, not a switch: **the link keeps working after it**. A flyer
 stop existing because a date passed. What the date buys is a list someone can actually
 tidy, because without one nobody remembers what a link was for.
 
-For something the church will simply always have, like the podcast, tick **Never needs
-reviewing** and leave the date empty. Ticking it _and_ setting a date won’t save, because
+For something the church will simply always have, like `/stream` (which goes to the
+[Messages](/messages/) page), tick **Never needs reviewing** and leave the date empty. Ticking it _and_ setting a date won’t save, because
 the next person couldn’t tell which to believe.
 
 ## Re-pointing or retiring one
