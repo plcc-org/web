@@ -758,11 +758,6 @@ body:has(.manual) .slim-footer {
   color: var(--color-ink-soft);
 }
 
-.arch__box--key {
-  border-color: var(--color-moss-line);
-  background: var(--color-sand);
-}
-
 .arch__step {
   position: relative;
   margin-top: var(--space-lg);
