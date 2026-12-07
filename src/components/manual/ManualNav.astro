@@ -1,28 +1,36 @@
 ---
 import { getCollection } from 'astro:content'
 import { withBase } from '../../lib/url'
-import { MANUAL_SECTIONS, manualPath } from '../../lib/manual'
+import { MANUALS, manualPath, type ManualKey } from '../../lib/manual'
 
-// The manual's contents: the front page as its title, then each section's pages in
-// `order` — the front page left out, since the title already links it. Plain links, no
-// script, like the rest of the slim chrome.
-type Props = { current: string }
-const { current } = Astro.props
+// A manual's contents: the front page as its title, then each section's pages in
+// `order` — the front page left out, since the title already links it — and last, a
+// link across to the other manual. Plain links, no script, like the rest of the slim
+// chrome.
+type Props = { manual: ManualKey; current: string }
+const { manual, current } = Astro.props
+const { title, sections } = MANUALS[manual]
+const other: ManualKey = manual === 'webmaster' ? 'sysadmin' : 'webmaster'
+const otherBlurb = other === 'sysadmin' ? 'For the technical side' : 'For editing the site'
 
-const pages = (await getCollection('manual')).sort((a, b) => a.data.order - b.data.order)
-const groups = MANUAL_SECTIONS.map((section) => ({
-  ...section,
-  pages: pages.filter((p) => p.data.section === section.id && p.id !== 'index'),
-})).filter((group) => group.pages.length > 0)
+const pages = (await getCollection(manual === 'webmaster' ? 'manual' : 'sysadmin')).sort(
+  (a, b) => a.data.order - b.data.order
+)
+const groups = sections
+  .map((section) => ({
+    ...section,
+    pages: pages.filter((p) => p.data.section === section.id && p.id !== 'index'),
+  }))
+  .filter((group) => group.pages.length > 0)
 ---
 
-<nav class="manual-nav" id="manual-nav" aria-label="Webmaster’s manual">
+<nav class="manual-nav" id="manual-nav" aria-label={title}>
   <a
     class="manual-nav__title"
-    href={withBase(manualPath('index'))}
+    href={withBase(manualPath('index', manual))}
     aria-current={current === 'index' ? 'page' : undefined}
   >
-    Webmaster’s manual
+    {title}
   </a>
   {groups.map((group) => (
     <div class="manual-nav__group">
@@ -30,7 +38,7 @@ const groups = MANUAL_SECTIONS.map((section) => ({
       <ul>
         {group.pages.map((p) => (
           <li>
-            <a href={withBase(manualPath(p.id))} aria-current={p.id === current ? 'page' : undefined}>
+            <a href={withBase(manualPath(p.id, manual))} aria-current={p.id === current ? 'page' : undefined}>
               {p.data.title}
             </a>
           </li>
@@ -38,4 +46,12 @@ const groups = MANUAL_SECTIONS.map((section) => ({
       </ul>
     </div>
   ))}
+  <div class="manual-nav__group">
+    <p class="manual-nav__heading">{otherBlurb}</p>
+    <ul>
+      <li>
+        <a href={withBase(manualPath('index', other))}>{MANUALS[other].title}</a>
+      </li>
+    </ul>
+  </div>
 </nav>

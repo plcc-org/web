@@ -82,15 +82,16 @@ export default defineConfig({
     // noindex — it's for people already in the building, and changes weekly — so a
     // sitemap listing it would contradict the page itself. It isn't disallowed in
     // robots.txt, because a crawler has to be able to fetch it to see the noindex.
-    // /webmaster/ is the editor's guide, noindex for the same reason: it's for the
-    // people who run the site, not for anyone searching for a church.
+    // /webmaster/ and /sysadmin/ are the two manuals, noindex for the same reason: they're
+    // for the people who run the site, not for anyone searching for a church.
     sitemap({
-      filter: (page) => !/\/(admin|tina-island|tina-preview|links|webmaster)(\/|$)/.test(new URL(page).pathname),
+      filter: (page) =>
+        !/\/(admin|tina-island|tina-preview|links|webmaster|sysadmin)(\/|$)/.test(new URL(page).pathname),
     }),
   ],
-  // Markdown is rendered only for the webmaster's manual (docs/manual/); CMS pages are
-  // all frontmatter. Its links are written as ./page.md and rewritten to site paths here.
-  // No syntax highlighting: Shiki paints with literal colours, and the manual's few code
+  // Markdown is rendered only for the two manuals (docs/manual/, docs/sysadmin/); CMS pages
+  // are all frontmatter. Their links are written as ./page.md and rewritten here.
+  // No syntax highlighting: Shiki paints with literal colours, and the manuals' code
   // samples are styled from tokens instead (pages.css).
   markdown: {
     syntaxHighlight: false,

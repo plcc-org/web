@@ -1,20 +1,34 @@
 import { describe, it, expect } from 'vitest'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse as parseYaml } from 'yaml'
-import { MANUAL_SECTION_IDS, manualPath, rewriteManualHref } from '../src/lib/manual'
+import {
+  MANUALS,
+  MANUAL_SECTION_IDS,
+  REPO_BLOB,
+  SYSADMIN_SECTION_IDS,
+  manualPath,
+  rewriteManualHref,
+  type ManualKey,
+} from '../src/lib/manual'
 
-// The webmaster's manual (docs/manual/) links between its own pages as ./page.md. The
-// post-build crawl checks those links once they're rewritten to site paths, but not the
-// #anchor half, and only after a full build — so both halves are checked here, from the
-// source. A broken anchor lands an editor at the top of the wrong page with no error.
+// The two manuals (docs/manual/, docs/sysadmin/) link between their pages as ./page.md,
+// across to each other as ../<dir>/page.md, and to repo files as ../<file>. The post-build
+// crawl checks the site links once they're rewritten, but not the #anchor half, not the
+// GitHub links, and only after a full build — so all of it is checked here, from the
+// source. A broken anchor lands a reader at the top of the wrong page with no error.
 
-const DIR = 'docs/manual'
-const files = readdirSync(DIR).filter((f) => f.endsWith('.md'))
-const ids = new Set(files.map((f) => f.replace(/\.md$/, '')))
+const KEYS = Object.keys(MANUALS) as ManualKey[]
+const SECTION_IDS: Record<ManualKey, readonly string[]> = {
+  webmaster: MANUAL_SECTION_IDS,
+  sysadmin: SYSADMIN_SECTION_IDS,
+}
+const dirOf = (key: ManualKey) => `docs/${MANUALS[key].dir}`
+const filesOf = (key: ManualKey) => readdirSync(dirOf(key)).filter((f) => f.endsWith('.md'))
+const idsOf = (key: ManualKey) => new Set(filesOf(key).map((f) => f.replace(/\.md$/, '')))
 
-function split(file: string): { data: Record<string, unknown>; body: string } {
-  const text = readFileSync(join(DIR, file), 'utf-8')
+function split(key: ManualKey, file: string): { data: Record<string, unknown>; body: string } {
+  const text = readFileSync(join(dirOf(key), file), 'utf-8')
   const match = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
   if (!match) throw new Error(`${file}: no frontmatter`)
   return { data: parseYaml(match[1]) as Record<string, unknown>, body: match[2] }
@@ -68,59 +82,84 @@ describe('rewriteManualHref', () => {
     }
   })
 
-  it('refuses links into the unpublished developer docs, and bare relative paths', () => {
-    expect(() => rewriteManualHref('../cms.md')).toThrow(/outside docs\/manual/)
-    expect(() => rewriteManualHref('../cms.md#gotchas')).toThrow(/outside docs\/manual/)
+  it('links each manual to the other', () => {
+    expect(rewriteManualHref('../sysadmin/deploys.md')).toBe('/sysadmin/deploys/')
+    expect(rewriteManualHref('../manual/why.md#the-shift', '/', 'sysadmin')).toBe('/webmaster/why/#the-shift')
+    expect(rewriteManualHref('./deploys.md', '/sub/', 'sysadmin')).toBe('/sub/sysadmin/deploys/')
+  })
+
+  it('sends links to unpublished repo files to GitHub', () => {
+    expect(rewriteManualHref('../cms.md#gotchas')).toBe(`${REPO_BLOB}docs/cms.md#gotchas`)
+    expect(rewriteManualHref('../../patches/README.md', '/', 'sysadmin')).toBe(`${REPO_BLOB}patches/README.md`)
+    expect(() => rewriteManualHref('../../../etc/hosts')).toThrow(/out of the repo/)
+  })
+
+  it('refuses bare relative paths', () => {
     expect(() => rewriteManualHref('photos/')).toThrow(/relative/)
   })
 
   it('maps the front page to the manual root', () => {
     expect(manualPath('index')).toBe('webmaster/')
     expect(manualPath('blocks')).toBe('webmaster/blocks/')
+    expect(manualPath('index', 'sysadmin')).toBe('sysadmin/')
   })
 })
 
-describe('docs/manual', () => {
-  const pages = files.map((file) => ({ file, ...split(file) }))
+describe.each(KEYS)('the %s manual', (key) => {
+  const files = filesOf(key)
+  const pages = files.map((file) => ({ file, ...split(key, file) }))
 
   it('has a front page', () => {
-    expect(ids.has('index')).toBe(true)
+    expect(idsOf(key).has('index')).toBe(true)
   })
 
   it('gives every page a title, a section, an order and its own description', () => {
     for (const { file, data } of pages) {
       expect(typeof data.title, `${file}: title`).toBe('string')
-      expect(MANUAL_SECTION_IDS, `${file}: section`).toContain(data.section)
+      expect(SECTION_IDS[key], `${file}: section`).toContain(data.section)
       expect(typeof data.order, `${file}: order`).toBe('number')
       expect(typeof data.description, `${file}: description`).toBe('string')
     }
-    const descriptions = pages.map((p) => p.data.description)
-    expect(new Set(descriptions).size, 'descriptions must be unique (the crawl fails duplicates)').toBe(
-      descriptions.length
-    )
   })
 
-  it('links only to pages and headings that exist', () => {
-    const anchors = new Map(pages.map((p) => [p.file.replace(/\.md$/, ''), headingIds(p.body)]))
+  it('links only to pages, headings and repo files that exist', () => {
     const broken = pages.flatMap(({ file, body }) =>
       links(body).flatMap((href) => {
         const self = file.replace(/\.md$/, '')
         const local = href.match(/^(?:\.\/)?([a-z\d-]+)\.md(?:#(.+))?$/i)
-        const [target, anchor] = local ? [local[1], local[2]] : href.startsWith('#') ? [self, href.slice(1)] : []
-        if (!target) {
+        const cross = href.match(/^\.\.\/([a-z\d-]+)\/([a-z\d-]+)\.md(?:#(.+))?$/i)
+        const crossKey = cross && KEYS.find((k) => MANUALS[k].dir === cross[1])
+        const [manual, target, anchor] = local
+          ? [key, local[1], local[2]]
+          : crossKey
+            ? [crossKey, cross[2], cross[3]]
+            : href.startsWith('#')
+              ? [key, self, href.slice(1)]
+              : []
+        if (!manual || !target) {
           try {
-            rewriteManualHref(href)
+            const url = rewriteManualHref(href, '/', key)
+            const repoFile = url.startsWith(REPO_BLOB) && url.slice(REPO_BLOB.length).split('#')[0]
+            if (repoFile && !existsSync(repoFile)) return [`${file}: ${href} — no such file in the repo`]
             return []
           } catch (e) {
             return [`${file}: ${(e as Error).message}`]
           }
         }
-        if (!ids.has(target)) return [`${file}: ${href} — no such page`]
-        if (anchor && !anchors.get(target)?.has(anchor)) return [`${file}: ${href} — no such heading`]
+        if (!idsOf(manual).has(target)) return [`${file}: ${href} — no such page`]
+        const text = readFileSync(join(dirOf(manual), `${target}.md`), 'utf-8')
+        if (anchor && !headingIds(text).has(anchor)) return [`${file}: ${href} — no such heading`]
         return []
       })
     )
     expect(broken).toEqual([])
+  })
+})
+
+describe('both manuals', () => {
+  it('give every page its own description (the crawl fails duplicates)', () => {
+    const descriptions = KEYS.flatMap((key) => filesOf(key).map((f) => split(key, f).data.description))
+    expect(new Set(descriptions).size).toBe(descriptions.length)
   })
 
   // The CMS's field help links here by file name (guide() in tina/templates.mjs), and a
@@ -131,6 +170,6 @@ describe('docs/manual', () => {
       [...readFileSync(join('tina', f), 'utf-8').matchAll(/guide\('([^']+)'/g)].map((m) => `${f}: ${m[1]}`)
     )
     expect(slugs.length, 'expected the CMS to link to the guide').toBeGreaterThan(0)
-    expect(slugs.filter((s) => !ids.has(s.split(': ')[1]))).toEqual([])
+    expect(slugs.filter((s) => !idsOf('webmaster').has(s.split(': ')[1]))).toEqual([])
   })
 })

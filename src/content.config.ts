@@ -7,7 +7,7 @@ import { checkSunday, toIsoDate } from '../tina/sunday-links.mjs'
 import { checkNoticeLink, checkNoticeMessage } from '../tina/site-notice.mjs'
 import { heroFields, templates } from '../tina/templates.mjs'
 import { checkClosingBanner } from '../tina/block-rules.mjs'
-import { MANUAL_SECTION_IDS } from './lib/manual'
+import { MANUAL_SECTION_IDS, SYSADMIN_SECTION_IDS } from './lib/manual'
 
 // A list kept in one YAML file. The CMS edits it as a list field, which
 // serializes to `{ <key>: [...] }`; parse tolerantly so a hand-authored bare
@@ -334,6 +334,18 @@ const manual = defineCollection({
   }),
 })
 
+// The sysadmin's manual, served at /sysadmin/: the same shape as the webmaster's, for
+// whoever keeps the site running rather than whoever edits it.
+const sysadmin = defineCollection({
+  loader: glob({ pattern: '*.md', base: './docs/sysadmin' }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    section: z.enum(SYSADMIN_SECTION_IDS),
+    order: z.number(),
+  }),
+})
+
 export const collections = {
   photos,
   youthMoments,
@@ -344,4 +356,5 @@ export const collections = {
   sundayLinksEveryWeek,
   siteNotice,
   manual,
+  sysadmin,
 }
