@@ -48,7 +48,7 @@ records, so every one has to be in the Cloudflare zone before the switch.
   `jade.ns.cloudflare.com` and `pedro.ns.cloudflare.com`.
 - plcc.dev, both its registration and its zone, moved into the church account and serves
   `plcc-web-staging`. It stays noindex throughout.
-- Zone settings are in place (see [infrastructure.md](./docs/infrastructure.md)).
+- Zone settings are in place (see [Cloudflare settings](./docs/sysadmin/cloudflare.md)).
 - Redirects from the old site's URLs are in the build (`src/content/short-links/` generates
   `_redirects` plus the two 410 routes).
 

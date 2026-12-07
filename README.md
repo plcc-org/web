@@ -44,7 +44,8 @@ Start with the [docs index](./docs/README.md), or jump straight in:
 - **[Design system](./docs/design-system.md)** — visual language, tokens, layout, components.
 - **[Development & architecture](./docs/development.md)** — stack, structure, conventions, the image system.
 - **[The events subsystem](./docs/events.md)** — how "What's On" gets its data.
-- **[Infrastructure & deployment](./docs/infrastructure.md)** — environments, hosting, and container workflows.
+- **[Sysadmin's manual](./docs/sysadmin/index.md)** — for whoever runs the site, published at
+  `/sysadmin/`: deploys and rollbacks, the nightly calendar, updates, accounts and dashboard settings.
 
 [`CLAUDE.md`](./CLAUDE.md) is a condensed rule sheet for AI coding agents that points into
 the same docs.
@@ -53,5 +54,6 @@ the same docs.
 
 Hosting is Cloudflare Workers, environment-aware via `DEPLOY_ENV`: `development`
 (localhost), `staging` (`plcc.dev`), and `production` (`plcc.org`). Cloudflare builds and
-deploys on push; GitHub Actions runs the checks. Full details — including the Apple
-`container` workflow — are in [infrastructure.md](./docs/infrastructure.md).
+deploys on push; GitHub Actions runs the checks. Running the site is covered in the
+[sysadmin's manual](./docs/sysadmin/index.md); the Apple `container` workflow is in
+[development.md](./docs/development.md).

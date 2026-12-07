@@ -6,8 +6,8 @@ from [`manual/`](./manual/index.md). This doc is for whoever changes the editor 
 
 The editor is [TinaCMS](https://tina.io), a Git-based CMS: every change an editor makes
 becomes a commit, and the site rebuilds and deploys automatically. For the stack and
-conventions, see [development.md](./development.md); for hosting, see
-[infrastructure.md](./infrastructure.md).
+conventions, see [development.md](./development.md); for hosting and the TinaCloud
+project's settings, see the [sysadmin's manual](./sysadmin/index.md).
 
 ---
 
@@ -403,8 +403,8 @@ and a deploy can reasonably want the island route live without the editor on it.
 are Cloudflare build variables; `TINA_TOKEN` is a secret, the client ID is public by design
 (it ships inside the admin bundle), and neither belongs in the repo.
 
-**The backend is TinaCloud**, chosen over self-hosting. The free tier covers 2 editors, Team
-is $24/mo for 3–10. The alternative — bring-your-own git provider, database adapter and auth
+**The backend is TinaCloud**, chosen over self-hosting. Seats and plans are in the sysadmin's
+[Editor access](./sysadmin/editor-access.md). The alternative — bring-your-own git provider, database adapter and auth
 provider, per [Tina's self-hosted docs](https://tina.io/docs/self-hosted/overview) — is real
 but a build: `TinaNodeBackend` expects Node's `(req, res)` and Workers speak Fetch, and the
 reference Cloudflare implementation
@@ -435,18 +435,19 @@ and its presence on every image field — so a Tina upgrade that changes shape t
 instead of silently rotting content. `check-tina-lock.mjs` catches the schema side of the
 same bumps.
 
-Setting up the Cloudflare Worker, and the production cutover, are in
-[infrastructure.md](./infrastructure.md#setting-up-the-worker).
+The Worker's build variables, and setting one up from scratch, are in the sysadmin's
+[Cloudflare settings](./sysadmin/cloudflare.md).
 
 ---
 
 ## Gotchas
 
-- **The build needs a 4 GB heap, and Node 22.** Both fail in the CMS's `Indexing local
-files` step; see [infrastructure.md](./infrastructure.md#a-build-stuck-at-indexing-local-files).
-- **`nodejs_compat` is load-bearing.** See
-  [infrastructure.md](./infrastructure.md#setting-up-the-worker) — without it the build writes
-  every page out empty and the island route 500s, both while exiting 0.
+- **The build needs a 4 GB heap, and Node 24.** Both fail in the CMS's `Indexing local
+files` step; see [development.md](./development.md#a-build-stuck-at-indexing-local-files).
+- **`nodejs_compat` is load-bearing.** Tina keeps its per-request store in an
+  `AsyncLocalStorage`, so the Worker bundle imports `node:async_hooks`; `wrangler.jsonc` sets
+  the flag. Without it the build writes every page out empty and the island route 500s,
+  both while exiting 0.
 - **Keep the two schemas in sync** — a field in `tina/config.ts` with no counterpart in
   `src/content.config.ts` (or vice versa) will be invisible to the build or fail validation.
   They catch different things and both are worth having: zod rejected a page Tina created
