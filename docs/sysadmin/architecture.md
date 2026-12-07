@@ -17,7 +17,7 @@ commit there.
 <div class="arch__box"><strong>Planning Center</strong><span>The church calendar, copied in nightly</span></div>
 </div>
 <div class="arch__box arch__step"><strong>GitHub</strong><span>The repository plcc-org/web holds the code and every page, as files. Checks run on each change.</span></div>
-<div class="arch__box arch__step"><strong>Astro build, run by Cloudflare</strong><span>Turns the files into finished pages and resized photos, and fetches the latest services from YouTube.</span></div>
+<div class="arch__box arch__step"><strong>Astro build, run by Cloudflare</strong><span>Turns the files into finished pages and resized photos.</span></div>
 <div class="arch__box arch__step"><strong>Cloudflare Workers</strong><span>Serve plcc.org from data centres close to each visitor.</span></div>
 <div class="arch__box arch__step"><strong>Visitors</strong><span>Receive ready-made pages.</span></div>
 <figcaption>How a change travels from an editor, a developer or the calendar to a visitor.</figcaption>
@@ -52,9 +52,8 @@ moving the content.
   without them.
 - **Photos are prepared once.** The build resizes every photo and converts it to WebP in
   several sizes, so a phone downloads a phone-sized image.
-- **Outside services can’t break a page.** The calendar is copied into the repository each
-  night, so a Planning Center outage leaves What’s On a day old rather than empty. If YouTube
-  doesn’t answer during a build, the Messages page uses a saved list.
+- **A Planning Center outage can’t break a page.** The calendar is copied into the
+  repository each night, so an outage leaves What’s On a day old rather than empty.
 - **Visitor counts without cookies.**
   [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) counts visits to plcc.org
   without setting cookies. See [Visitor numbers](./visitor-numbers.md).
