@@ -7,7 +7,7 @@
  *   Leadership     src/pages/about/leadership.astro   portrait grid + profiles
  *   Messages       src/pages/messages.astro           service archive
  *   Sunday links   src/pages/links/index.astro        a phone-first list of links
- *   Webmaster      src/pages/webmaster/[...slug].astro  the editor's guide
+ *   Manuals        src/components/manual/ManualPage.astro  /webmaster/ and /sysadmin/
  *
  * Another page arriving here is worth a pause: it usually means the shape is
  * more general than it looked, and belongs in components.css as a named
@@ -528,14 +528,15 @@
 }
 
 /* ======================================================================
- * Webmaster's manual (src/pages/webmaster/[...slug].astro)
+ * The manuals (src/components/manual/ManualPage.astro)
  *
- * The editor's guide, rendered from Markdown in docs/manual/. A reading column
- * with the contents beside it on a wide screen and beneath it on a phone, where
- * the page someone came for should come first. It's the only place on the site
- * that renders plain Markdown, so its tables and code are styled here too.
+ * The webmaster's and sysadmin's manuals, rendered from Markdown in docs/manual/
+ * and docs/sysadmin/. A reading column with the contents beside it on a wide
+ * screen and beneath it on a phone, where the page someone came for should come
+ * first. They're the only place on the site that renders plain Markdown, so
+ * their tables and code are styled here too.
  *
- * The slim header and footer are held to the same width as the manual, so the
+ * The slim header and footer are held to the same width as a manual, so the
  * wordmark lines up with the column it sits above.
  * ==================================================================== */
 
