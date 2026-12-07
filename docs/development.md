@@ -1,9 +1,9 @@
 # Development & Architecture
 
 How the site is built and the conventions that keep it consistent. For the visual layer
-(tokens, layout, components), see [design-system.md](./design-system.md); for hosting and
-deploys, see [infrastructure.md](./infrastructure.md); for the CMS, see [cms.md](./cms.md);
-for "What's On", see [events.md](./events.md).
+(tokens, layout, components), see [design-system.md](./design-system.md); for the CMS, see
+[cms.md](./cms.md); for "What's On", see [events.md](./events.md). Hosting, deploys and the
+dashboards are operations, covered in the [sysadmin's manual](./sysadmin/index.md).
 
 ---
 
@@ -18,7 +18,7 @@ for "What's On", see [events.md](./events.md).
 - **CMS:** [TinaCMS](https://tina.io), a Git-based editor at `/admin`, with visual editing. See
   [cms.md](./cms.md).
 - **Host:** Cloudflare (Workers) via `@astrojs/cloudflare` (`imageService: 'compile'` keeps
-  images optimized at build time). See [infrastructure.md](./infrastructure.md).
+  images optimized at build time). See [Cloudflare settings](./sysadmin/cloudflare.md).
 
 Public pages ship **no framework JavaScript** — there are no `client:*` directives
 anywhere. The handful of interactive behaviours are hand-written progressive
@@ -111,6 +111,7 @@ tina/               TinaCMS config: config.ts (collections) + templates.mjs (blo
 public/             Static assets served as-is (favicon, manifest, _headers)
 docs/               Project documentation (you are here)
   manual/           The webmaster's manual: Markdown rendered at /webmaster/
+  sysadmin/         The sysadmin's manual: Markdown rendered at /sysadmin/
 Dockerfile          Container image: builds the site and serves it via astro preview
 ```
 
@@ -120,7 +121,7 @@ Dockerfile          Container image: builds the site and serves it via astro pre
 
 Requires Node.js and npm. The version is pinned in `.node-version` (24 LTS), which CI and
 Cloudflare both read — deliberately not the newest release
-([why](./infrastructure.md#a-build-stuck-at-indexing-local-files)).
+([why](#a-build-stuck-at-indexing-local-files)).
 
 ```bash
 npm install
@@ -277,6 +278,22 @@ needed for codegen, so the tree comes along even though the deploy never compile
 admin. An `overrides` stub would shrink it and break `npm run dev:tina`, which is the
 point of having a CMS. This is Tina's dependency graph to fix, not ours.
 
+### A build stuck at "Indexing local files"
+
+Two causes land there, and both are pinned in the repo rather than left to a host's
+defaults, because neither looks like a CMS problem:
+
+- **The heap.** The CMS indexer needs more than the 2 GB Node defaults to in a build
+  container, and dies with _"Ineffective mark-compacts near heap limit"_.
+  `scripts/build.mjs` forces 4096 MB.
+- **Node 25.** A race in the CMS's datalayer client makes it connect before its own server
+  is listening, and every query then queues forever
+  ([tinacms/tinacms#7295](https://github.com/tinacms/tinacms/pull/7295)). `.node-version`
+  pins 24 LTS, which Tina supports. **Don't move it to 25** without reading that PR.
+
+With both correct, a hang there is a Cloudflare-side stall; the sysadmin's manual covers
+[cancelling it](./sysadmin/deploys.md#a-build-that-never-finishes).
+
 ---
 
 ## Conventions
@@ -342,24 +359,30 @@ Adding a block type means touching **two** places, and they have to agree — se
 If a name isn't in the registry, `PageBody` throws at build time, so a mismatch between (1)
 and (2) fails CI rather than dropping the block silently off the page.
 
-### The webmaster's manual
+### The manuals
 
-`docs/manual/*.md` is the editor's guide, rendered by `src/pages/webmaster/[...slug].astro`
-with the slim chrome, `noindex`, and out of the sitemap. Each file's frontmatter holds its
-`title`, a unique `description` (the meta description), its nav `section` and `order`.
+Two folders of Markdown are published as small reference sites, with the slim chrome,
+`noindex`, and out of the sitemap: `docs/manual/` at `/webmaster/` for editors, and
+`docs/sysadmin/` at `/sysadmin/` for whoever runs the site. Both render through
+`src/components/manual/ManualPage.astro` and share the `.manual` styles in `pages.css`.
+Each file's frontmatter holds its `title`, a unique `description` (the meta description),
+its nav `section` and `order`; the sections are listed per manual in `MANUALS`
+(`src/lib/manual.ts`).
 
-- **Links are written for GitHub and rewritten for the site.** A page links to another as
-  `./page.md` and to the site as `/visit/`; `manualLinksPlugin` (`src/lib/manual.ts`), a
-  Sätteri mdast plugin registered in `astro.config.mjs`, rewrites both to base-prefixed
-  paths so the crawl can check them. A link into the developer docs fails the build: they
-  aren't published. `test/manual.test.ts` checks every link and `#anchor` from the source.
+- **Links are written for GitHub and rewritten for the site.** A page links to its own
+  manual as `./page.md`, to the other manual as `../manual/page.md` or
+  `../sysadmin/page.md`, to the site as `/visit/`, and to any other repo file as a relative
+  path (`../development.md`), which becomes a GitHub link because the developer docs
+  aren't published. `manualLinksPlugin`, a Sätteri mdast plugin registered in
+  `astro.config.mjs`, does the rewriting. `test/manual.test.ts` checks every link, anchor
+  and repo file from the source, and the crawl fails any `.md` href that escaped.
 - **The file name is the address, and the CMS depends on it.** Field help in
-  `tina/templates.mjs` links to pages with `guide('<file>', …)`; `test/manual.test.ts`
-  fails if one has no page.
+  `tina/templates.mjs` links to webmaster pages with `guide('<file>', …)`;
+  `test/manual.test.ts` fails if one has no page.
 - **Markdown runs through Astro 7's Sätteri processor**, which takes plugins only through
   `@astrojs/markdown-satteri`'s `satteri()`, hence the direct dependency. Syntax
   highlighting is off: Shiki's literal colours wouldn't pass the token rules, and the
-  manual's code is styled from tokens in `pages.css`.
+  manuals' code is styled from tokens in `pages.css`.
 
 ---
 
@@ -501,15 +524,9 @@ output gets checked.
 
 ### Dependency updates
 
-`.github/dependabot.yml` watches npm and the workflow actions. Version bumps arrive on
-Monday mornings — Astro and its integrations in one PR, Tina in another, every other
-minor and patch batched into a third; majors come alone, because those are the ones worth
-reading a changelog for. Security advisories don't wait for Monday; they arrive as a
-single PR covering every open alert Dependabot can fix, because advisories that resolve
-through the same dependency tree otherwise open near-duplicate PRs.
-
-Merging a bump is a deploy: Cloudflare publishes whatever lands on `main` and runs none
-of these checks, so CI is the whole gate. Green, then merge.
+`.github/dependabot.yml` watches npm and the workflow actions. The cadence, the groups and
+the merge policy (green, then merge: a merge is a deploy) are in the sysadmin's
+[Dependency updates](./sysadmin/updates.md).
 
 Three things a bump can break that aren't obvious from the diff:
 
@@ -545,3 +562,50 @@ that does.
 
 Keep pure logic in dependency-free modules so it stays testable. When you add a guard,
 **break it once** to confirm it fires — a clean run proves nothing on its own.
+
+---
+
+## Optional: run with Apple `container` (macOS)
+
+The repo includes a `Dockerfile` that works with Apple's `container` CLI, for building
+and serving the site, or running dev, with no Node on the host. The npm workflow above is
+the simplest path; these are optional.
+
+```bash
+container system start
+container system property set dns.domain internal   # optional: friendly local names
+```
+
+### Serve the built site
+
+```bash
+container build --tag plcc-web .
+container run --name plcc --detach --rm plcc-web
+```
+
+The image builds the staging target (`--build-arg DEPLOY_ENV=production` for the other)
+and serves it with `astro preview` on port `8080` inside the container. That is the
+Cloudflare adapter's own preview, running the built Worker in workerd, so short links,
+the `_headers` security headers, the 410 routes and the 404 page all behave as deployed.
+With `dns.domain=internal`, open `http://plcc.internal:8080`; otherwise find the IP with
+`container ls` and open `http://<container-ip>:8080`. Stop with `container stop plcc`.
+
+### Develop in a container (no host npm)
+
+```bash
+npm run dev:container       # start
+npm run dev:container:stop  # stop
+```
+
+Open `http://plcc-dev.internal:4321` (with `dns.domain=internal`) or the container's own
+IP from `container ls`. `--publish` doesn't forward to `localhost` on this CLI, so
+`localhost:4321` won't answer. Live reload works while editing local files;
+`node_modules` stays inside the container (`tmpfs`), not in your repo.
+
+If a build fails on Rosetta and you only need ARM builds:
+
+```bash
+container system property set build.rosetta false
+container system stop
+container system start
+```

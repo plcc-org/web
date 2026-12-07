@@ -6,7 +6,8 @@ order: 1
 ---
 
 Find the symptom, then try the fix. If none of these fit, tell whoever looks after the
-site’s code, and say what you saved and roughly when.
+site’s code, and say what you saved and roughly when. Their side of things is in the
+[Sysadmin’s manual](../sysadmin/index.md).
 
 ## Not saved yet
 

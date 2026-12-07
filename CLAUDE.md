@@ -26,8 +26,10 @@ read the doc that matches your change before editing.
 - **[docs/events.md](./docs/events.md)** — how "What's On" gets its data: the provider
   seam and the nightly Planning Center capture. Read before touching anything under
   `src/lib/events/`.
-- **[docs/infrastructure.md](./docs/infrastructure.md)** — environments, deployment,
-  container workflows.
+- **[docs/sysadmin/](./docs/sysadmin/index.md)** — the sysadmin's manual, published at
+  `/sysadmin/`: deploys and rollbacks, Cloudflare and TinaCloud settings, the nightly
+  calendar job, dependency updates. Operations only and evergreen; developer detail stays
+  in the docs above.
 
 ## Non-negotiables
 
@@ -57,7 +59,8 @@ Even if you don't open the docs, never violate these:
   arrays. A collection is earned by data that's reused across the site or referenced from
   inside content; a single hand-built page's own one-off list stays in that page.
   `short-links` is the other exception: it's build-time routing config, not renderable
-  content. The `manual` collection loads from `docs/manual/` rather than `src/content/`.
+  content. The `manual` and `sysadmin` collections load from `docs/manual/` and `docs/sysadmin/`
+  rather than `src/content/`.
   → [development.md](./docs/development.md)
 - **Tokens are enforced, not requested.** `npm run lint:css` rejects non-token colours,
   type sizes and radii. The full-strength accents (`--color-moss`, `--color-clay`) are

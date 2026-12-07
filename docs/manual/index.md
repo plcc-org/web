@@ -39,4 +39,5 @@ publishes on its own after you save, but not instantly, so the timing is spelled
 | Get an event onto What’s On                 | [Get an event on What’s On](./get-an-event-on-whats-on.md)         |
 | Work out why something didn’t work          | [Something looks wrong](./something-looks-wrong.md)                |
 
-And for the bigger picture: [why the site is the way it is](./why.md).
+And for the bigger picture: [why the site is the way it is](./why.md). The technical side,
+from publishing to accounts, is in the [Sysadmin’s manual](../sysadmin/index.md).

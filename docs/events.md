@@ -105,7 +105,9 @@ day's calendar change a reviewable diff, and makes rollback a `git revert`.
 
 ### The nightly job
 
-`.github/workflows/capture-events.yml`, 12:00 UTC (≈5am Pacific), plus manual dispatch.
+`.github/workflows/capture-events.yml`, daily plus manual dispatch. Running it, re-running
+it and replacing its token are in the sysadmin's
+[The nightly calendar](./sysadmin/whats-on.md).
 It captures, then **builds and crawls the site with the fresh capture before
 committing**, so a bad one can't land on `main`. In practice a commit lands every
 night: the capture stamps `capturedAt` with the run's timestamp, so the file always

@@ -73,7 +73,7 @@ updates:
           - '*'
 
   # ── GitHub Actions ──────────────────────────────────────────────────────────
-  # Only two workflows, both pinned to major tags (`actions/checkout@v6`), so
+  # Only two workflows, both pinned to major tags (`actions/checkout@v7`), so
   # this is quiet by design — it fires when a major ships or an action is found
   # to be compromised.
   - package-ecosystem: github-actions
