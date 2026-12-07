@@ -39,13 +39,13 @@ the [credentials line](./deploys.md#watching-a-build).
 
 ## Domain settings
 
-| Setting             | Domains  | Value | Why                                                                    |
-| ------------------- | -------- | ----- | ---------------------------------------------------------------------- |
-| Always Use HTTPS    | both     | on    | Sends every visitor to the secure address                              |
-| Minimum TLS version | both     | 1.2   | Older versions only serve very old devices                             |
-| Bot Fight Mode      | both     | off   | Challenges legitimate visitors, and can’t be tuned on the free plan    |
-| AI crawler blocking | both     | off   | The site’s `robots.txt` decides who may crawl                          |
-| Web Analytics       | plcc.org | on    | Cookie-free visitor counts, under **Analytics & Logs → Web Analytics** |
+| Setting             | Domains  | Value | Why                                                                     |
+| ------------------- | -------- | ----- | ----------------------------------------------------------------------- |
+| Always Use HTTPS    | both     | on    | Sends every visitor to the secure address                               |
+| Minimum TLS version | both     | 1.2   | Older versions only serve very old devices                              |
+| Bot Fight Mode      | both     | off   | Challenges legitimate visitors, and can’t be tuned on the free plan     |
+| AI crawler blocking | both     | off   | The site’s `robots.txt` decides who may crawl                           |
+| Web Analytics       | plcc.org | on    | Cookie-free visitor counts; see [Visitor numbers](./visitor-numbers.md) |
 
 ## Setting up a Worker from scratch
 

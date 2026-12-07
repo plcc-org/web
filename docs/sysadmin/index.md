@@ -47,6 +47,7 @@ page.
 | See how the site fits together                | [Architecture](./architecture.md)          |
 | Undo a change that broke the site             | [Deploys and rollbacks](./deploys.md)      |
 | Fix What’s On when it stops updating          | [The nightly calendar](./whats-on.md)      |
+| See how many people visit the site            | [Visitor numbers](./visitor-numbers.md)    |
 | Deal with this week’s update pull requests    | [Dependency updates](./updates.md)         |
 | Know which accounts the site depends on       | [Accounts](./accounts.md)                  |
 | Give someone access to the editor             | [Editor access](./editor-access.md)        |

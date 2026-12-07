@@ -53,6 +53,6 @@ moving the content.
   night, so a Planning Center outage leaves What’s On a day old rather than empty. If YouTube
   doesn’t answer during a build, the Messages page uses a saved list.
 - **Visitor counts without cookies.** Cloudflare Web Analytics counts visits to plcc.org
-  without setting cookies.
+  without setting cookies. See [Visitor numbers](./visitor-numbers.md).
 
 The developer docs go further, starting with [development.md](../development.md).
