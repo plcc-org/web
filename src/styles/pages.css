@@ -713,3 +713,85 @@ body:has(.manual) .slim-footer {
   padding: 0;
   background: none;
 }
+
+/* ------------------------------------------------------------------ *
+ * Architecture diagram (docs/sysadmin/architecture.md)
+ *
+ * Plain HTML boxes in the Markdown, so the diagram reads as a list on
+ * GitHub and is styled from tokens here. Each step after the sources is
+ * joined to the one above by a drawn arrow, with no text for a screen
+ * reader to announce.
+ * ------------------------------------------------------------------ */
+
+.manual__body .arch {
+  margin: var(--space-md) 0 var(--space-lg);
+  display: grid;
+}
+
+.arch__sources {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+@media (min-width: 560px) {
+  .arch__sources {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.arch__box {
+  display: grid;
+  align-content: start;
+  gap: 0.15em;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  font-size: var(--text-ui);
+}
+
+.arch__box strong {
+  color: var(--color-ink);
+}
+
+.arch__box span {
+  color: var(--color-ink-soft);
+}
+
+.arch__box--key {
+  border-color: var(--color-moss-line);
+  background: var(--color-sand);
+}
+
+.arch__step {
+  position: relative;
+  margin-top: var(--space-lg);
+}
+
+/* The arrow: a short stem, then a head, centred in the gap above the box. */
+.arch__step::before,
+.arch__step::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.arch__step::before {
+  bottom: calc(100% + 7px);
+  height: calc(var(--space-lg) - 9px);
+  border-left: 2px solid var(--color-clay);
+}
+
+.arch__step::after {
+  bottom: calc(100% + 1px);
+  border: 6px solid transparent;
+  border-top-color: var(--color-clay);
+  border-bottom-width: 0;
+}
+
+.arch figcaption {
+  margin-top: var(--space-sm);
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+}

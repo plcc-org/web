@@ -28,6 +28,9 @@ Cloudflare doesn’t wait for those checks. Whatever reaches `main` is published
 checks only protect the site if a change passes them before it’s merged. See
 [Deploys and rollbacks](./deploys.md).
 
+The parts involved, and how they fit together, are on the [Architecture](./architecture.md)
+page.
+
 ## Before you start
 
 - **The repository is public.** Passwords and tokens are kept in Cloudflare, GitHub and
@@ -41,6 +44,7 @@ checks only protect the site if a change passes them before it’s merged. See
 | I want to…                                    | Page                                       |
 | --------------------------------------------- | ------------------------------------------ |
 | Work out why the site or the editor is broken | [Something’s broken](./something-broke.md) |
+| See how the site fits together                | [Architecture](./architecture.md)          |
 | Undo a change that broke the site             | [Deploys and rollbacks](./deploys.md)      |
 | Fix What’s On when it stops updating          | [The nightly calendar](./whats-on.md)      |
 | Deal with this week’s update pull requests    | [Dependency updates](./updates.md)         |
