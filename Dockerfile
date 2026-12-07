@@ -1,5 +1,5 @@
 # Builds the site and serves it the way Cloudflare does, for Apple's `container`
-# CLI (or Docker) — see docs/infrastructure.md.
+# CLI (or Docker) — see docs/development.md.
 #
 # Served by `astro preview`, not a static web server: the Cloudflare adapter's
 # preview runs the built Worker in workerd, so short links (_redirects), the
