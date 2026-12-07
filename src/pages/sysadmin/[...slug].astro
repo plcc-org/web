@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from 'astro:content'
+import ManualPage from '../../components/manual/ManualPage.astro'
+
+// The sysadmin's manual: keeping the site running, one page per file in docs/sysadmin/.
+export async function getStaticPaths() {
+  const pages = await getCollection('sysadmin')
+  return pages.map((page) => ({ params: { slug: page.id === 'index' ? undefined : page.id }, props: { page } }))
+}
+
+const { page } = Astro.props
+const { Content } = await render(page)
+---
+
+<ManualPage manual="sysadmin" id={page.id} title={page.data.title} description={page.data.description}>
+  <Content />
+</ManualPage>

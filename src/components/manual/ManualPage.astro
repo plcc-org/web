@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import ManualNav from './ManualNav.astro'
+import { MANUALS, type ManualKey } from '../../lib/manual'
+
+// One page of a manual. Written for the people who run the site, not for newcomers — so
+// it's noindex, out of the sitemap and the nav, and wears the slim chrome with the
+// manual's own contents list instead.
+type Props = {
+  manual: ManualKey
+  id: string
+  title: string
+  description: string
+}
+const { manual, id, title, description } = Astro.props
+const isFront = id === 'index'
+---
+
+<BaseLayout
+  title={isFront ? title : `${title} · ${MANUALS[manual].title}`}
+  description={description}
+  noindex
+  chrome="slim"
+>
+  <div class="manual">
+    <article class="manual__body">
+      {!isFront && (
+        <a class="manual__skip" href="#manual-nav">
+          All topics <span aria-hidden="true">↓</span>
+        </a>
+      )}
+      <h1 class="manual__title">{title}</h1>
+      <slot />
+    </article>
+    <ManualNav manual={manual} current={id} />
+  </div>
+</BaseLayout>

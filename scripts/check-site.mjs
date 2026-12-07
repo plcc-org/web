@@ -74,6 +74,9 @@ for (const file of htmlFiles) {
 
   for (const m of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
     const href = m[1]
+    // A manual's ./page.md link that escaped the rewrite (src/lib/manual.ts) is relative,
+    // so the check below would skip it; it would only 404 in a reader's browser.
+    if (/^(?!https?:)[^?#]*\.md(?:[?#]|$)/i.test(href)) errors.push(`unrewritten .md link  ${file}  →  ${href}`)
     if (/^(https?:|mailto:|tel:|#)/i.test(href) || !href.startsWith('/')) continue
     linkCount++
     const p = stripBase(href.split(/[?#]/)[0])
