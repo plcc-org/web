@@ -1,0 +1,6 @@
+from: /kris-kringle-gift-options/
+destination: https://buy.stripe.com/7sY3co8BRb7taeS4K4cfK03
+kind: shortcut
+expires: 2027-01-31
+note: The old site's Kris Kringle gift page, live for Christmas 2026. Goes where /kringle
+  goes; retire it once the season is over.

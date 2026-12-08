@@ -1,0 +1,5 @@
+from: /outlook2022/
+destination: /vision/
+kind: shortcut
+expires: 2027-07-31
+note: Carried over from plcc.org. Goes where /outlook2022-2/ goes.
