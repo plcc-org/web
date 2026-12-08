@@ -55,6 +55,13 @@ function tinaAssetsDevPlugin() {
 export default defineConfig({
   site: siteConfig.site,
   base: siteConfig.base,
+  // Search engines were given the old site's sitemap at /sitemap.xml and keep asking for
+  // it. @astrojs/sitemap can't take that name (it always writes `<filenameBase>-index.xml`),
+  // so the old address forwards. The adapter writes this into _redirects; a short link
+  // can't, because short-link paths don't allow a dot.
+  redirects: {
+    '/sitemap.xml': { status: 301, destination: '/sitemap-index.xml' },
+  },
   // Cloudflare Workers host. `output` stays static (the default): every public
   // page is prerendered to HTML at build time. Two routes run on demand, both for
   // the CMS: `/tina-island/*`, which Tina injects to power visual editing, and
