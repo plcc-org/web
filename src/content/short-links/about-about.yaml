@@ -1,0 +1,4 @@
+from: /about/about/
+destination: /about/
+kind: moved
+expires: 2027-07-31
