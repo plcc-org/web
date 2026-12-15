@@ -125,7 +125,9 @@ holds one alt-text description per photo, written once and inherited by every pa
 shows the photo. A block's own "Different description for this page" field is a per-page
 override, usually left blank; the form insists on it only when the photo isn't catalogued
 (see [Gotchas](#gotchas)). The build's crawl fails on any content image that ends up with no
-description from either source, so a miss can't ship silently.
+description from either source, so a miss can't ship silently. An entry can also carry
+**When cropped, keep** (`focus`), for a photo whose subject a cropping layout cuts off; see
+[development.md](./development.md#the-image-system).
 
 ### Sunday links
 

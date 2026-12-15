@@ -66,7 +66,7 @@ const slugOf = (value: unknown) =>
 const photos = defineCollection({
   loader: file('src/content/photos/photos.json', {
     parser: (text) =>
-      JSON.parse(text).photos.map((p: { id: string; alt: string }) => ({
+      JSON.parse(text).photos.map((p: { id: string; alt: string; focus?: string | null }) => ({
         ...p,
         id: p.id.split('/').pop(),
       })),
@@ -74,6 +74,10 @@ const photos = defineCollection({
   schema: z.object({
     id: z.string(),
     alt: z.string().min(1),
+    // Which part of the frame to keep when a layout crops the photo (focusFor
+    // in src/lib/photos.ts). Unset is the centre. Nullish because the CMS
+    // writes null when an editor clears the choice.
+    focus: z.enum(['top', 'center', 'bottom']).nullish(),
   }),
 })
 

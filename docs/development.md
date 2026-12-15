@@ -408,6 +408,11 @@ Photos are the primary visual material, and the pipeline keeps them fast and con
   The resolution lives in `altFor()` (`src/lib/photos.ts`), called by every image-bearing
   block adapter. The crawl (`scripts/check-site.mjs`, run in `postbuild`) fails on a
   content image that renders with no description from either source.
+- **A catalog entry can also say where to crop.** The optional `focus` (`top` | `center` |
+  `bottom`; "When cropped, keep" in the CMS) is read by `focusFor()` beside `altFor()`, and
+  `<Photo focus>` turns it into a `focus-*` utility class that sets `object-position`.
+  Split, PageHero and the photo band pass it through. Where the faces are is a fact about
+  the photo, so it's set per photo rather than per page.
 - **Logos and adornments are not photos.** Partner logos (`ecc.png`), the Pine Lake Youth
   mark, the Instagram/YouTube icons and the PWA icon are _not_ in the catalog; pass their
   `alt` explicitly to `<Photo>`. SVG icons live in `src/assets/icons/`, outside the CMS

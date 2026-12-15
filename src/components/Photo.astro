@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
 import { assetPath } from '../lib/images'
 import { withBase } from '../lib/url'
+import type { PhotoFocus } from '../lib/photos'
 
 // Thin wrapper around Astro's getImage: a resolved `image` (from imageFromRef or
 // a content-collection field) plus its `alt`. Callers rendering catalogued
@@ -16,6 +17,8 @@ type Props = {
   image?: ImageMetadata
   alt?: string
   class?: string
+  /** Which part of the frame a cropping layout keeps (focusFor, src/lib/photos.ts). */
+  focus?: PhotoFocus
   widths?: number[]
   sizes?: string
   loading?: 'lazy' | 'eager'
@@ -25,7 +28,8 @@ type Props = {
 const {
   image,
   alt,
-  class: className,
+  class: classProp,
+  focus,
   widths = [480, 960, 1440],
   sizes = '(max-width: 1100px) 100vw, 1100px',
   loading = 'lazy',
@@ -36,6 +40,9 @@ const {
 const format = 'webp'
 
 const src = image
+// The crop is a utility class (utilities.css), so it beats whatever
+// object-position the component's own rule sets.
+const className = [classProp, focus && focus !== 'center' && `focus-${focus}`].filter(Boolean).join(' ') || undefined
 const resolvedAlt = alt ?? ''
 
 // Fall back to the unoptimised original when no image service is available.

@@ -1,7 +1,7 @@
 ---
 import Split from '../../Split.astro'
 import { imageFromRef } from '../../../lib/images'
-import { altFor } from '../../../lib/photos'
+import { altFor, focusFor } from '../../../lib/photos'
 import { resolveHref } from '../../../lib/url'
 import TinaChildren from './TinaChildren.astro'
 import { blockField, type BlockProps } from '../../../lib/tina/block-field'
@@ -26,6 +26,7 @@ const resolved = image ? (await imageFromRef(image)?.())?.default : undefined
   class="to-full"
   image={resolved}
   alt={await altFor(alt, image)}
+  focus={await focusFor(image)}
   reverse={reverse}
   tone={tone}
   eyebrow={eyebrow}
