@@ -338,15 +338,18 @@
   color: var(--color-clay-ink);
 }
 
-/* auto-fill rather than auto-fit: a short final row keeps the card width the
+/* Four across in the content column, fewer as it narrows. The column floor is
+   the larger of 13rem and a quarter of the row, so the grid never fits a fifth.
+   auto-fill rather than auto-fit: a short final row keeps the card width the
    rest of the grid uses instead of stretching to fill. */
 .service-grid {
+  --gap: var(--space-lg);
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fill, minmax(max(13rem, (100% - 3 * var(--gap)) / 4), 1fr));
 }
 
 /* Surface + lift from the shared card recipe (components.css); the clip keeps
@@ -369,6 +372,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* The letterbox bars aren't always exactly an eighth of the frame; a slight
+     overscale trims the hairline of black some thumbnails leave. */
+  scale: 1.03;
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
@@ -380,7 +386,7 @@
 }
 
 .service-card__body {
-  padding: 0.8rem 0.85rem 0.95rem;
+  padding: 1rem 1.1rem 1.15rem;
 }
 
 .service-card__date {

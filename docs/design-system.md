@@ -355,10 +355,10 @@ second layout system, and there shouldn't be.**
 - Vertical rhythm comes entirely from the grid's `row-gap: var(--space-section)` —
   **not** sibling margins. That's what makes any component work as a direct child
   regardless of order, and it's the property to protect when adding one.
-- **The one exception: two `.to-full` children in a row meet edge to edge.** The row-gap
-  between them would show as a strip of page background, and the page would read as
-  striped rather than banded. Their alternating tones are the separation, so put two
-  full-bleed sections next to each other only if their tones differ.
+- **The one exception: two `.to-full` children in a row sit a `--space-lg` seam apart.** A
+  full section's worth of page background between them reads as a stripe, and none at
+  all runs them together. Put two full-bleed sections next to each other only if their
+  tones differ.
 - The page ends one `--space-section` above the footer (the footer's top margin), so the
   rhythm runs on into it; a flush band closes the gap to zero.
 - **Wide blocks keep their heading on the column.** A `.to-wide` gallery's photos take the

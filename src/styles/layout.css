@@ -42,12 +42,13 @@
   grid-column: full;
 }
 
-/* Two full-bleed sections in a row meet edge to edge: the row-gap between them
-   would otherwise show as a strip of page background, and the page would read
-   as striped rather than banded. Their alternating tones are the separation.
-   The one place rhythm comes from a margin rather than the row-gap. */
+/* Two full-bleed sections in a row sit closer than the section rhythm: a full
+   section's worth of page background between them reads as a stripe, while
+   none at all runs them together. A narrow seam keeps them apart without
+   breaking the banding. The one place rhythm comes from a margin rather than
+   the row-gap. */
 .canvas > .to-full + .to-full {
-  margin-block-start: calc(-1 * var(--space-section));
+  margin-block-start: calc(var(--space-lg) - var(--space-section));
 }
 
 /* Slightly wider than text but not full bleed — for galleries/splits.
