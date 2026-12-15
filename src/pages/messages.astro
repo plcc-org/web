@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import PageIntro from '../components/PageIntro.astro'
-import { church } from '../config/church'
+import { church, serviceTimeDisplay } from '../config/church'
 import { getSundayServices } from '../lib/messages'
 
 const { latest: latestService, archive: archiveServices } = await getSundayServices()
@@ -16,6 +16,13 @@ const { latest: latestService, archive: archiveServices } = await getSundayServi
       <p class="lede">
         Catch up on recent Sunday services or revisit a message that encouraged you. Start with the latest service
         below, then browse the archive.
+      </p>
+      <p>
+        Services stream live on YouTube every {church.service.day} at {serviceTimeDisplay()} —
+        <a href={church.social.livestream} target="_blank" rel="noopener">
+          watch live
+        </a>
+        .
       </p>
     </PageIntro>
 

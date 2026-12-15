@@ -51,6 +51,22 @@ describe('extractSundayServicesFromFeed', () => {
     expect(services.map((s) => s.videoId)).toEqual(['ok'])
   })
 
+  it('keeps one service per Sunday — the first in feed order — when a stream was restarted', () => {
+    const services = extractSundayServicesFromFeed(
+      feed(
+        entry({ title: 'Sunday Service - November 29, 2026', id: 'nov29' }),
+        entry({ title: 'Sunday Service - November 22, 2026', id: 'full', published: '2026-11-23T07:38:33+00:00' }),
+        entry({
+          title: 'Sunday Service - November 22, 2026',
+          id: 'false-start',
+          published: '2026-11-22T17:44:40+00:00',
+        }),
+        entry({ title: 'Sunday Service - November 15, 2026', id: 'nov15' })
+      )
+    )
+    expect(services.map((s) => s.videoId)).toEqual(['nov29', 'full', 'nov15'])
+  })
+
   it('decodes entities in titles and links', () => {
     const [service] = extractSundayServicesFromFeed(
       feed(
