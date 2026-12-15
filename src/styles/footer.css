@@ -6,6 +6,7 @@
  *
  *   sitemap   every page below a hub, in four labelled columns
  *   info      the church's name, address, and service time
+ *   give      the giving link, opposite info on the same row
  *   links     social and secondary links
  *   legal     the copyright line
  *
@@ -61,7 +62,7 @@
   grid-template-columns: 1fr auto;
   grid-template-areas:
     'sitemap sitemap'
-    'info info'
+    'info give'
     'links legal';
   align-items: center;
 }
@@ -135,6 +136,12 @@
   font-size: var(--text-md);
   color: var(--color-white);
   line-height: 1.1;
+}
+
+.site-footer__give {
+  grid-area: give;
+  justify-self: end;
+  font-size: var(--text-ui);
 }
 
 .site-footer__links {
@@ -271,6 +278,7 @@
     grid-template-areas:
       'sitemap'
       'info'
+      'give'
       'links'
       'legal';
   }
@@ -302,8 +310,13 @@
   }
 
   /* Taller tap targets once these are the only links on the row. */
-  .site-footer__links a {
+  .site-footer__links a,
+  .site-footer__give {
     padding: 0.2rem 0;
+  }
+
+  .site-footer__give {
+    justify-self: start;
   }
 
   /* No longer sharing a row with the links, so it aligns left like everything

@@ -87,11 +87,6 @@ import podcastIconUrl from '../../assets/icons/podcast_icon_white.svg?url'
             <li>
               <a href={withBase('church-life/pine-lake-academy/')}>Pine Lake Academy</a>
             </li>
-            <li>
-              <a href={church.giving} target="_blank" rel="noopener">
-                Give
-              </a>
-            </li>
           </ul>
         </div>
       </div>
@@ -141,6 +136,10 @@ import podcastIconUrl from '../../assets/icons/podcast_icon_white.svg?url'
       </span>
       <a href={`mailto:${church.email}`}>{church.email}</a>
     </address>
+
+    <a href={church.giving} target="_blank" rel="noopener" class="site-footer__give">
+      Give
+    </a>
 
     <div class="site-footer__links">
       <a href={church.social.instagram} target="_blank" rel="noopener" class="site-footer__social-link">
