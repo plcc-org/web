@@ -49,6 +49,8 @@ export const church = {
   geo: { latitude: 47.5852, longitude: -122.0405 },
   /** IANA zone for every church-local date/time decision (events, service day). */
   timezone: 'America/Los_Angeles',
+  /** Church Center's giving page — online giving lives there, not on this site. */
+  giving: 'https://plcc.churchcenter.com/giving',
   social: {
     instagram: 'https://www.instagram.com/pinelakecov/',
     youtube: 'https://www.youtube.com/@PineLkCovChurch',

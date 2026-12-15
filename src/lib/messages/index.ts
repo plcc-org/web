@@ -67,9 +67,18 @@ const formatPublishedDate = (iso: string) => {
   })
 }
 
-/** The Sunday services in a YouTube channel feed, newest first as the feed lists them. Exported for tests. */
+/**
+ * The Sunday services in a YouTube channel feed, newest first as the feed lists them,
+ * one per Sunday. Exported for tests.
+ *
+ * A Sunday can have two videos under the same title when a stream is restarted: the
+ * false start stays on the channel as a short, separate video. The feed lists the
+ * later-published video first, which is the full service, so the first entry for
+ * each date wins.
+ */
 export const extractSundayServicesFromFeed = (xml: string): SundayService[] => {
   const entryMatches = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)]
+  const seenDates = new Set<string>()
 
   return entryMatches
     .map((match) => match[1])
@@ -101,6 +110,11 @@ export const extractSundayServicesFromFeed = (xml: string): SundayService[] => {
       }
     })
     .filter((service): service is SundayService => Boolean(service))
+    .filter((service) => {
+      if (seenDates.has(service.dateLabel)) return false
+      seenDates.add(service.dateLabel)
+      return true
+    })
 }
 
 /** Latest Sunday service plus the archive (live from YouTube, with a fallback). */

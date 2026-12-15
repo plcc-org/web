@@ -87,6 +87,11 @@ import podcastIconUrl from '../../assets/icons/podcast_icon_white.svg?url'
             <li>
               <a href={withBase('church-life/pine-lake-academy/')}>Pine Lake Academy</a>
             </li>
+            <li>
+              <a href={church.giving} target="_blank" rel="noopener">
+                Give
+              </a>
+            </li>
           </ul>
         </div>
       </div>
@@ -158,6 +163,14 @@ import podcastIconUrl from '../../assets/icons/podcast_icon_white.svg?url'
           class="site-footer__social-icon site-footer__social-icon--youtube"
         />
         <span>YouTube</span>
+      </a>
+      <span class="site-footer__divider" aria-hidden="true">
+        |
+      </span>
+      <a href={church.social.livestream} target="_blank" rel="noopener" class="site-footer__social-link">
+        <span>
+          Watch live, {church.service.day}s at {serviceTimeDisplay()}
+        </span>
       </a>
       <span class="site-footer__divider" aria-hidden="true">
         |
