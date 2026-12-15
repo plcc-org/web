@@ -34,7 +34,7 @@ const empty = events.length === 0
 
 <div class="canvas">
   <PageIntro eyebrow="Services, groups, and community events" title="What’s On">
-    <p class="events-place">
+    <p class="lede">
       Unless another place is named, everything is at our campus —{' '}
       <a class="events-place__address" href={church.mapUrl} rel="noopener" target="_blank">
         {church.address.street}, {church.address.locality}
@@ -76,7 +76,7 @@ const empty = events.length === 0
   )}
 
   {rhythms.length > 0 && (
-    <Band tone="sand" heading="Regular rhythms">
+    <Band tone="sand" heading="Regular rhythms" flush>
       <WeekRhythm series={rhythms} />
     </Band>
   )}

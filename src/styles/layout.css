@@ -27,7 +27,6 @@
     [content-end] minmax(var(--canvas-gutter), 1fr)
     [full-end];
   row-gap: var(--space-section);
-  margin-bottom: var(--space-3xl);
 }
 
 /* Everything lands in the centre column unless it says otherwise. `min-width: 0`
@@ -41,6 +40,14 @@
 /* Edge to edge: bands, splits, photo panels. */
 .canvas > .to-full {
   grid-column: full;
+}
+
+/* Two full-bleed sections in a row meet edge to edge: the row-gap between them
+   would otherwise show as a strip of page background, and the page would read
+   as striped rather than banded. Their alternating tones are the separation.
+   The one place rhythm comes from a margin rather than the row-gap. */
+.canvas > .to-full + .to-full {
+  margin-block-start: calc(-1 * var(--space-section));
 }
 
 /* Slightly wider than text but not full bleed — for galleries/splits.
@@ -65,10 +72,8 @@
 /* Pulls the band's content back to the content column, so text inside a
    full-bleed band still lines up with text outside it. */
 .band__inner {
-  width: 100%;
-  max-width: var(--width-content);
+  width: var(--width-column);
   margin-inline: auto;
-  padding-inline: var(--gutter);
 }
 
 /* The three band tones. Alternating them down a page is what gives the site its
@@ -131,18 +136,33 @@
   text-decoration-color: var(--color-on-dark-line);
 }
 
-/* A flush band closes a page against the (also-dark) footer with no stone gap.
-   Driven by :has() so there's no per-page CSS — use only on a page's last band.
-
-   These two collapse the canvas and main padding. The third part — cancelling
-   the footer's own top margin — lives in footer.css, because the footer layer
-   comes after this one and would override it from here. */
-.canvas:has(> .band--flush) {
-  margin-bottom: 0;
+/* The canvas ends at its last child, and the footer's top margin
+   (footer.css) is the whole gap below it: one section's worth, so the
+   page's rhythm runs on into the footer rather than doubling at the end. */
+.site-main:has(.canvas) {
+  padding-bottom: 0;
 }
 
-.site-main:has(.band--flush) {
-  padding-bottom: 0;
+/* A flush band closes a page against the (also-dark) footer with no gap at all.
+   Driven by :has() so there's no per-page CSS — use only on a page's last band.
+   The half that cancels the footer's top margin lives in footer.css, because
+   the footer layer comes after this one and would override it from here. */
+
+/* A forest band closing flush settles into the footer's darker green over its
+   lower half, so the gradient's bright corner doesn't sit as a lit block on
+   top of the footer's edge. The stops ease in, so the fade has no visible
+   start. Built from tokens, so a theme that recolours the band (themes.css)
+   recolours the fade with it. */
+.band--forest.band--flush {
+  background:
+    linear-gradient(
+      180deg,
+      transparent 30%,
+      color-mix(in srgb, var(--color-forest-deep) 25%, transparent) 60%,
+      color-mix(in srgb, var(--color-forest-deep) 70%, transparent) 85%,
+      var(--color-forest-deep) 100%
+    ),
+    var(--gradient-forest);
 }
 
 /* ----------------------------------------------------------------------

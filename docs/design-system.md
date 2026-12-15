@@ -260,14 +260,15 @@ which it is rather than writing its own `clamp()`.
 right in one component — a fourth value added by eye is how a site ends up with eight of
 them and no two columns aligned.
 
-| Token              | Value    | Use                                             |
-| ------------------ | -------- | ----------------------------------------------- |
-| `--measure`        | `65ch`   | Long-form prose: body copy, bios, letters       |
-| `--measure-narrow` | `38rem`  | A column sitting beside something else          |
-| `--measure-wide`   | `46rem`  | Centred display text: hero, band intros, quotes |
-| `--width-content`  | `70rem`  | Default content container (canvas)              |
-| `--width-wide`     | `78rem`  | Galleries / wide blocks (`.to-wide`)            |
-| `--width-shell`    | `1120px` | Header / footer / main shell                    |
+| Token              | Value                         | Use                                                 |
+| ------------------ | ----------------------------- | --------------------------------------------------- |
+| `--measure`        | `65ch`                        | Long-form prose: body copy, bios, letters           |
+| `--measure-narrow` | `38rem`                       | A column sitting beside something else              |
+| `--measure-wide`   | `46rem`                       | Centred display text: hero, band intros, quotes     |
+| `--width-content`  | `70rem`                       | Default content container (canvas)                  |
+| `--width-column`   | `min(100% − 2·gutter, 70rem)` | The canvas column, for boxes outside the grid       |
+| `--width-wide`     | `78rem`                       | Galleries / wide blocks (`.to-wide`)                |
+| `--width-shell`    | `1120px`                      | The `main` shell; the header breakpoint is one less |
 
 ### Radii, shadows, surfaces, motion
 
@@ -322,8 +323,13 @@ A typical header:
 
 ### App shell
 
-`.site-header`, `.site-main` and `.site-footer` are centred at `--width-shell`. `html`
-has `overflow-x: clip` so full-bleed (`100vw`) sections never produce a horizontal
+`.site-main` is centred at `--width-shell`. **There is one column edge on every page:** the
+canvas's content column. The header's wordmark and CTA, the hero's copy, every band's
+interior, the headings of wide blocks and the footer all sit on it, via `--width-column`
+(the same `min(100% − 2·gutter, --width-content)` the canvas uses). A new full-bleed thing
+that re-contains its content takes `width: var(--width-column)` with no inline padding:
+`max-width` plus a gutter of padding insets it by the gutter, and it ends up 40px off
+every edge around it. `html` has `overflow-x: clip` so full-bleed (`100vw`) sections never produce a horizontal
 scrollbar — **`clip`, not `hidden`, so `position: sticky` still works.**
 
 ### `.canvas` — the one layout system
@@ -349,6 +355,14 @@ second layout system, and there shouldn't be.**
 - Vertical rhythm comes entirely from the grid's `row-gap: var(--space-section)` —
   **not** sibling margins. That's what makes any component work as a direct child
   regardless of order, and it's the property to protect when adding one.
+- **The one exception: two `.to-full` children in a row meet edge to edge.** The row-gap
+  between them would show as a strip of page background, and the page would read as
+  striped rather than banded. Their alternating tones are the separation, so put two
+  full-bleed sections next to each other only if their tones differ.
+- The page ends one `--space-section` above the footer (the footer's top margin), so the
+  rhythm runs on into it; a flush band closes the gap to zero.
+- **Wide blocks keep their heading on the column.** A `.to-wide` gallery's photos take the
+  wider track, but its heading sits on the content column's edge.
 
 **Never wrap a block.** Every rule above is written as a direct child — `.canvas > *`,
 `.canvas > .to-full`, `.canvas:has(> .band--flush)` — so one element between `.canvas` and a
@@ -379,7 +393,9 @@ Tones: `band--forest` (dark gradient, light text — headings forced white), `ba
 - `band--flush` — closes a page flush against the dark footer.
 
 `band--flush` removes the trailing stone gap with **no per-page CSS**: global `:has()`
-rules in `layout.css` zero the canvas/main/footer margins whenever one is present. Use it
+rules zero the footer's top margin whenever one is present. A flush forest band also
+fades toward `--color-forest-deep` over its lower half, so its bright corner doesn't sit
+against the footer as a lit block. Use it
 only on a page's **last** band.
 
 Any page whose final element is a tinted full-bleed band **must** close flush; pages
@@ -512,7 +528,8 @@ automatically flips to a light fill so it doesn't read green-on-green.
 ## 8. Header & footer
 
 - **Header** (`nav.css`) — wordmark (a green image mask) + nav links + a "Plan a Visit"
-  CTA. Collapses to a hamburger ≤ 1119px. The drawer is the link list as a native
+  CTA, framing the content column: the wordmark on its left edge, the CTA on its right.
+  Collapses to a hamburger ≤ 1119px. The drawer is the link list as a native
   `popover` opened by `popovertarget`, so it works without script and the browser
   supplies Escape, tap-outside dismissal and `aria-expanded`; it hangs off the header's
   bottom edge by anchor positioning. The bar is transparent at the top; a scroll

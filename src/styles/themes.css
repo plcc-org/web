@@ -118,6 +118,7 @@
    follows the stone page and has no blue to blend from. */
 :root[data-theme~='slateclose'] .band--flush {
   --color-forest: rgb(30, 37, 51);
+  --color-forest-deep: #181d29; /* the band's own end colour, so its fade is a no-op */
   --color-moss-light: #c9d3e6;
   --gradient-forest:
     radial-gradient(ellipse 55% 60% at 92% 0%, rgba(95, 109, 138, 0.34) 0%, rgba(95, 109, 138, 0) 100%),

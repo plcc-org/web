@@ -146,6 +146,11 @@
      text block on a wide screen isn't stranded between two bands of empty space. */
   --space-section: clamp(3.25rem, 6vw, 4rem);
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  /* The content column's width: the canvas's centre track, restated for the
+     things that sit outside the canvas grid (header, hero copy, band interiors)
+     so they start and end on the same edges as the text around them. Resolves
+     against the element it's used on, so use it on a full-width box. */
+  --width-column: min(100% - 2 * var(--gutter), var(--width-content));
 
   /* ----------------------------------------------------------------------
    * Layout widths
@@ -158,7 +163,7 @@
   --measure-wide: 46rem; /* centred display text: hero, band intros, quotes */
   --width-content: 70rem; /* default content container */
   --width-wide: 78rem; /* wide container for galleries/splits */
-  --width-shell: 1120px; /* header/footer shell */
+  --width-shell: 1120px; /* the main shell; the header folds one pixel below it */
 
   /* ----------------------------------------------------------------------
    * Tactile — radii, shadows, surfaces, grain

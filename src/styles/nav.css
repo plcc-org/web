@@ -248,16 +248,18 @@ a.site-banner:hover > span:last-child,
   padding-top: var(--space-md);
 }
 
-/* Desktop: bar (logo) and list side-by-side, centered at the shell width */
+/* Desktop: wordmark on the content column's left edge, the list (and its CTA)
+   on its right, so the bar frames the same column the page's text sits in.
+   The inset is the larger of the gutter and the notch, so the bar stays clear
+   of the rounded corners in landscape. */
 .site-nav {
+  --nav-inset: max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-lg);
-  max-width: var(--width-shell);
+  width: min(100% - 2 * var(--nav-inset), var(--width-content));
   margin-inline: auto;
-  /* Keep the bar clear of the rounded corners / notch in landscape. */
-  padding-left: max(var(--space-lg), env(safe-area-inset-left, 0px));
-  padding-right: max(var(--space-lg), env(safe-area-inset-right, 0px));
 }
 
 /* Wordmark plus hamburger. Never shrinks, so a long nav list wraps rather than
@@ -340,12 +342,14 @@ a.site-banner:hover > span:last-child,
   background-color: var(--color-moss-2);
   -webkit-mask-image: var(--logo-wordmark-url);
   -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
+  -webkit-mask-position: left center;
   -webkit-mask-size: contain;
   mask-image: var(--logo-wordmark-url);
   mask-repeat: no-repeat;
-  mask-position: center;
+  mask-position: left center;
   mask-size: contain;
+  /* `contain` leaves the box wider than the artwork; pinning the artwork to the
+     box's left edge puts the wordmark on the content column's edge. */
 }
 
 /* Appearance comes from `.btn .btn--sm` in the markup; this only positions it. */
@@ -430,8 +434,9 @@ a.site-banner:hover > span:last-child,
     max-height: calc(100dvh - 4.5rem);
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 0.5rem max(var(--space-lg), env(safe-area-inset-right, 0px)) 1rem
-      max(var(--space-lg), env(safe-area-inset-left, 0px));
+    /* The gutter, so the links start on the wordmark's edge above them. */
+    padding: 0.5rem max(var(--gutter), env(safe-area-inset-right, 0px)) 1rem
+      max(var(--gutter), env(safe-area-inset-left, 0px));
     border-top: 1px solid var(--color-mist);
     background: color-mix(in srgb, var(--color-stone) 95%, transparent);
     -webkit-backdrop-filter: blur(12px);
@@ -470,7 +475,7 @@ a.site-banner:hover > span:last-child,
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.8rem 0.25rem;
+    padding: 0.8rem 0;
     font-size: var(--text-base);
     border-bottom: none;
   }
