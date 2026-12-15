@@ -470,7 +470,6 @@ body:has(.site-banner:not([hidden])) .hero {
 .event-row,
 .accent-card,
 .moment-card,
-.moment-list__item,
 .service-card {
   background: var(--color-paper);
   border: 1px solid var(--color-mist);
@@ -699,7 +698,7 @@ body:has(.site-banner:not([hidden])) .hero {
 
 /* A wide block's photos take the wider track, but its heading stays on the
    content column, so it starts on the same edge as every heading around it. */
-:is(.moments__head, .youth-moments__head, .archive-section__header) {
+:is(.moments__head, .youth-moments__head) {
   max-width: var(--width-content);
   margin-inline: auto;
 }
@@ -767,7 +766,7 @@ body:has(.site-banner:not([hidden])) .hero {
 
 /* ----------------------------------------------------------------------
  * Youth moments (YouthMoments.astro) — the same content in two densities: a
- * three-up row of photo cards, and a two-up list with no photos beneath it.
+ * three-up row of cards, and a two-up plain list beneath it.
  * -------------------------------------------------------------------- */
 .youth-moments__head {
   margin-bottom: var(--space-md);
@@ -805,24 +804,34 @@ body:has(.site-banner:not([hidden])) .hero {
 
 .moment-card__title {
   margin: 0 0 0.5rem;
+  font-size: var(--text-lg);
+  line-height: 1.2;
 }
 
+/* Card-sized type: these cards are a third of the column, and at body size a
+   paragraph runs ten lines down one. */
 .moment-card__blurb {
   margin: 0;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
   color: var(--color-clay-ink);
 }
 
+/* The second tier is a list, not more cards: plain rows under a hairline, so
+   it reads as the smaller things beneath the featured ones rather than a
+   second grid of boxes competing with them. */
 .moment-list {
   list-style: none;
-  margin: var(--space-md) 0 0;
+  margin: var(--space-xl) 0 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
+  gap: var(--space-md) var(--space-xl);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .moment-list__item {
-  padding: 1.1rem 1.25rem;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-line);
 }
 
 .moment-list__head {
@@ -847,6 +856,8 @@ body:has(.site-banner:not([hidden])) .hero {
 
 .moment-list__blurb {
   margin: 0;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
   color: var(--color-clay-ink);
 }
 
