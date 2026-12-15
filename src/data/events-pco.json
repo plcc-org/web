@@ -1,201 +1,9 @@
 {
-  "capturedAt": "2026-12-14T03:17:18.331Z",
+  "capturedAt": "2026-12-15T09:30:15.162Z",
   "links": {
-    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-13T08%3A00%3A00Z&where[starts_at][lte]=2027-02-07T08%3A00%3A00Z"
+    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-15T08%3A00%3A00Z&where[starts_at][lte]=2027-02-09T08%3A00%3A00Z"
   },
   "data": [
-    {
-      "type": "EventInstance",
-      "id": "174223897",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/174223897",
-        "compact_recurrence_description": "Every Sunday",
-        "ends_at": "2026-12-13T19:00:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Worship Through Music - Special Sunday Service",
-        "published_ends_at": "2026-12-13T19:00:00Z",
-        "published_starts_at": "2026-12-13T18:00:00Z",
-        "recurrence": "Weekly",
-        "starts_at": "2026-12-13T18:00:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/4368161"
-          },
-          "data": {
-            "type": "Event",
-            "id": "4368161"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/174223897/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "241928"
-            },
-            {
-              "type": "Tag",
-              "id": "241940"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/174223897"
-      }
-    },
-    {
-      "type": "EventInstance",
-      "id": "174323706",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/174323706",
-        "compact_recurrence_description": "Every Monday",
-        "ends_at": "2026-12-14T19:30:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Community Playgroup",
-        "published_ends_at": "2026-12-14T19:30:00Z",
-        "published_starts_at": "2026-12-14T18:00:00Z",
-        "recurrence": "Weekly",
-        "starts_at": "2026-12-14T18:00:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/6719956"
-          },
-          "data": {
-            "type": "Event",
-            "id": "6719956"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/174323706/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "241923"
-            },
-            {
-              "type": "Tag",
-              "id": "241936"
-            },
-            {
-              "type": "Tag",
-              "id": "419299"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/174323706"
-      }
-    },
-    {
-      "type": "EventInstance",
-      "id": "226271883",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/226271883",
-        "compact_recurrence_description": "Every other Monday",
-        "ends_at": "2026-12-14T19:30:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Women's Coffee Break ",
-        "published_ends_at": "2026-12-14T19:30:00Z",
-        "published_starts_at": "2026-12-14T18:30:00Z",
-        "recurrence": "Weekly",
-        "starts_at": "2026-12-14T18:30:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/21468816"
-          },
-          "data": {
-            "type": "Event",
-            "id": "21468816"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/226271883/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "241922"
-            },
-            {
-              "type": "Tag",
-              "id": "241935"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/226271883"
-      }
-    },
-    {
-      "type": "EventInstance",
-      "id": "220992322",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/220992322",
-        "compact_recurrence_description": "Every Monday",
-        "ends_at": "2026-12-15T05:00:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Bible Study Fellowship (BSF) - Evening ",
-        "published_ends_at": "2026-12-15T05:00:00Z",
-        "published_starts_at": "2026-12-15T02:00:00Z",
-        "recurrence": "Weekly",
-        "starts_at": "2026-12-15T02:00:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/20815103"
-          },
-          "data": {
-            "type": "Event",
-            "id": "20815103"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/220992322/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "151429"
-            },
-            {
-              "type": "Tag",
-              "id": "241925"
-            },
-            {
-              "type": "Tag",
-              "id": "241935"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/220992322"
-      }
-    },
     {
       "type": "EventInstance",
       "id": "233611769",
@@ -2497,9 +2305,382 @@
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/234583012"
       }
+    },
+    {
+      "type": "EventInstance",
+      "id": "179772090",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/179772090",
+        "compact_recurrence_description": "Every Sunday",
+        "ends_at": "2027-02-07T19:00:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "Sunday Service",
+        "published_ends_at": "2027-02-07T19:00:00Z",
+        "published_starts_at": "2027-02-07T18:00:00Z",
+        "recurrence": "Weekly",
+        "starts_at": "2027-02-07T18:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/4368161"
+          },
+          "data": {
+            "type": "Event",
+            "id": "4368161"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/179772090/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "241928"
+            },
+            {
+              "type": "Tag",
+              "id": "241940"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/179772090"
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "226271531",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/226271531",
+        "compact_recurrence_description": "Every other Monday",
+        "ends_at": "2027-02-08T20:00:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "MomCo Meetup",
+        "published_ends_at": "2027-02-08T19:30:00Z",
+        "published_starts_at": "2027-02-08T17:45:00Z",
+        "recurrence": "Weekly",
+        "starts_at": "2027-02-08T16:45:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/21468778"
+          },
+          "data": {
+            "type": "Event",
+            "id": "21468778"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/226271531/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "241931"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/226271531"
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "179841045",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/179841045",
+        "compact_recurrence_description": "Every Monday",
+        "ends_at": "2027-02-08T19:30:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "Community Playgroup",
+        "published_ends_at": "2027-02-08T19:30:00Z",
+        "published_starts_at": "2027-02-08T18:00:00Z",
+        "recurrence": "Weekly",
+        "starts_at": "2027-02-08T18:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/6719956"
+          },
+          "data": {
+            "type": "Event",
+            "id": "6719956"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/179841045/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "241923"
+            },
+            {
+              "type": "Tag",
+              "id": "241936"
+            },
+            {
+              "type": "Tag",
+              "id": "419299"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/179841045"
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "220992330",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/220992330",
+        "compact_recurrence_description": "Every Monday",
+        "ends_at": "2027-02-09T05:00:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "Bible Study Fellowship (BSF) - Evening ",
+        "published_ends_at": "2027-02-09T05:00:00Z",
+        "published_starts_at": "2027-02-09T02:00:00Z",
+        "recurrence": "Weekly",
+        "starts_at": "2027-02-09T02:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/20815103"
+          },
+          "data": {
+            "type": "Event",
+            "id": "20815103"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/220992330/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "151429"
+            },
+            {
+              "type": "Tag",
+              "id": "241925"
+            },
+            {
+              "type": "Tag",
+              "id": "241935"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/220992330"
+      }
     }
   ],
   "included": [
+    {
+      "type": "Event",
+      "id": "22324060",
+      "attributes": {
+        "description": "<div>\n  <div>Pine Lake Youth exists to find and follow Jesus together! Our vision is that all students are welcomed into community, find engagement in worship, and experience apprenticeship to Jesus.&nbsp; At Pine Lake Youth every student is invited to Be Yourself, Belong to Something Bigger, and Become Part of Bringing heaven to earth.&nbsp; This includes opportunities for gathering on Tuesday nights as a youth group, on Sunday mornings serving and assisting in the service, participating on leadership teams, life groups, events, and other community activities.&nbsp; We seek to welcome well, have fun well, worship well, and care well!&nbsp;</div>\n</div>\n",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fnjvvjva9gb6wiighp4dvibbj42d4&thumb=960x540%23&signature=0f94afb52c66cbf97b98dfa8c404ff56aeaf50d0b0b88000abdce92c312c33f4",
+        "name": "Pine Lake Youth  ",
+        "registration_url": null,
+        "summary": "Pine Lake Youth exists to find and follow Jesus together! Our vision is that all students are welcomed into community, find engagement in worship, and experience apprenticeship to Jesus.  Every student is invited to Be Yourself, Belong to Something Bigger, and Become Part of Bringing heaven to earth.  This includes opportunities for gathering on Tuesday nights, serving on Sunday mornings as well as other community activities. We seek to welcome well, have fun well, worship well, and care well! ",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/22324060",
+        "html": "https://calendar.planningcenteronline.com/events/22324060"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241924",
+      "attributes": {
+        "church_center_category": false,
+        "color": "#CBEAFA",
+        "created_at": "2023-05-21T17:26:00Z",
+        "name": "Meal or Dessert",
+        "position": -4096,
+        "updated_at": "2023-05-21T17:30:57Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241924"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241937",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#FCDCCA",
+        "created_at": "2023-05-21T17:37:47Z",
+        "name": "Youth",
+        "position": 49152,
+        "updated_at": "2023-10-19T22:02:28Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241937"
+      }
+    },
+    {
+      "type": "Event",
+      "id": "21647793",
+      "attributes": {
+        "description": "<div>\n  <div>Join us for a meal together every 1st and 3rd Tuesdays of each month!&nbsp;</div>\n</div>\n",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2F5lgi43ia2benrrpbctkyxuigtyae&thumb=960x540%23&signature=3db32ce17ea1c61ad54079219e1ee4a573ddf24c3f88c90821594a17d88ba55d",
+        "name": "Tuesdays Together",
+        "registration_url": null,
+        "summary": "Join us for a meal together every 1st and 3rd Tuesdays of each month!",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/21647793",
+        "html": "https://calendar.planningcenteronline.com/events/21647793"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "426752",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#81D973",
+        "created_at": "2026-08-29T22:31:00Z",
+        "name": "Tuesdays Together",
+        "position": 65536,
+        "updated_at": "2026-08-29T22:31:00Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/426752"
+      }
+    },
+    {
+      "type": "Event",
+      "id": "22432056",
+      "attributes": {
+        "description": "<div>\n  <div>&nbsp;BSF offers free, in-depth Bible studies in community for people of all ages around the world. <a href=\"https://www.bsfinternational.org/\"><strong>Learn more about BSF</strong></a>&nbsp;</div>\n</div>\n",
+        "image_url": null,
+        "name": "Bible Study Fellowship (BSF)    ",
+        "registration_url": null,
+        "summary": "BSF offers free, in-depth Bible studies in community for people of all ages around the world. For more information, go to https://www.bsfinternational.org/\n\nChildren's program available for kids birth through 6 years old.",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/22432056",
+        "html": "https://calendar.planningcenteronline.com/events/22432056"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "151429",
+      "attributes": {
+        "church_center_category": false,
+        "color": "#F297CD",
+        "created_at": "2021-08-31T17:37:26Z",
+        "name": "BSF",
+        "position": 32768,
+        "updated_at": "2023-11-14T04:50:20Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/151429"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241925",
+      "attributes": {
+        "church_center_category": false,
+        "color": "#F9D266",
+        "created_at": "2023-05-21T17:26:05Z",
+        "name": "Class, Seminar or Course",
+        "position": 6144,
+        "updated_at": "2023-05-21T17:31:12Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241925"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241935",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#81D973",
+        "created_at": "2023-05-21T17:37:35Z",
+        "name": "Adults",
+        "position": 16384,
+        "updated_at": "2026-07-11T04:28:26Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241935"
+      }
+    },
+    {
+      "type": "Event",
+      "id": "22396994",
+      "attributes": {
+        "description": "<div>\n  <div><strong>What is hospice?<br>What are the benefits?<br>Is there a difference between hospice and palliative care?</strong><br>June Repp, a trained visitation hospice volunteer, will share insights from her personal experience. This evening is open to anyone and is sponsored by Stephen Ministry.</div>\n</div>\n",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fl7rc5icsv6wcn65zhzej5ddp5a25&thumb=960x540%23&signature=e99f83757533d2291b4eb4dac64a27f08e8698941a5837576aede108e7389154",
+        "name": "Stephen Ministry Meeting  ",
+        "registration_url": null,
+        "summary": "What is hospice care? What are the benefits? Is there a difference between hospice and palliative care? June Repp, a trained visitation hospice volunteer, will share insights from her personal experience. This evening is open to anyone and is sponsored by Stephen Ministry.",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/22396994",
+        "html": "https://calendar.planningcenteronline.com/events/22396994"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241922",
+      "attributes": {
+        "church_center_category": false,
+        "color": "#E4EDFF",
+        "created_at": "2023-05-21T17:25:49Z",
+        "name": "Meeting",
+        "position": -16384,
+        "updated_at": "2023-05-21T17:27:24Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241922"
+      }
+    },
+    {
+      "type": "Event",
+      "id": "22229301",
+      "attributes": {
+        "description": "<div>\n  <div>Appy Hours are our monthly Adventure Group gatherings to share appetizers, ideas &amp; information about upcoming adventure opportunities! Bring an appetizer to share if you can…but not required!<br><a href=\"https://plcc.churchcenter.com/groups/social-group/adventure-group\">LEARN MORE &amp; SIGN UP</a></div>\n</div>\n",
+        "image_url": null,
+        "name": "Adventure Group \"Appy Hour\"",
+        "registration_url": null,
+        "summary": "Appy Hours are our monthly Adventure Group gatherings to share appetizers, ideas & information about upcoming adventure opportunities! Bring an appetizer to share if you can…but not required!",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/22229301",
+        "html": "https://calendar.planningcenteronline.com/events/22229301"
+      }
+    },
     {
       "type": "Event",
       "id": "4368161",
@@ -2609,52 +2790,6 @@
     },
     {
       "type": "Event",
-      "id": "21468816",
-      "attributes": {
-        "description": "<div>\n  A time for ladies to take a break from the busy week and connect with one another!\n</div>\n",
-        "image_url": null,
-        "name": "Women's Coffee Break ",
-        "registration_url": null,
-        "summary": "A time for ladies to take a break from the busy week and connect with one another!",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/21468816",
-        "html": "https://calendar.planningcenteronline.com/events/21468816"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241922",
-      "attributes": {
-        "church_center_category": false,
-        "color": "#E4EDFF",
-        "created_at": "2023-05-21T17:25:49Z",
-        "name": "Meeting",
-        "position": -16384,
-        "updated_at": "2023-05-21T17:27:24Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241922"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241935",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#81D973",
-        "created_at": "2023-05-21T17:37:35Z",
-        "name": "Adults",
-        "position": 16384,
-        "updated_at": "2026-07-11T04:28:26Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241935"
-      }
-    },
-    {
-      "type": "Event",
       "id": "20815103",
       "attributes": {
         "description": "<div>\n  <div>BSF offers free, in-depth Bible studies in community for people of all ages around the world. <a href=\"https://www.bsfinternational.org/\">Learn more about BSF</a></div>\n</div>\n",
@@ -2667,161 +2802,6 @@
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/events/20815103",
         "html": "https://calendar.planningcenteronline.com/events/20815103"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "151429",
-      "attributes": {
-        "church_center_category": false,
-        "color": "#F297CD",
-        "created_at": "2021-08-31T17:37:26Z",
-        "name": "BSF",
-        "position": 32768,
-        "updated_at": "2023-11-14T04:50:20Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/151429"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241925",
-      "attributes": {
-        "church_center_category": false,
-        "color": "#F9D266",
-        "created_at": "2023-05-21T17:26:05Z",
-        "name": "Class, Seminar or Course",
-        "position": 6144,
-        "updated_at": "2023-05-21T17:31:12Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241925"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "22324060",
-      "attributes": {
-        "description": "<div>\n  <div>Pine Lake Youth exists to find and follow Jesus together! Our vision is that all students are welcomed into community, find engagement in worship, and experience apprenticeship to Jesus.&nbsp; At Pine Lake Youth every student is invited to Be Yourself, Belong to Something Bigger, and Become Part of Bringing heaven to earth.&nbsp; This includes opportunities for gathering on Tuesday nights as a youth group, on Sunday mornings serving and assisting in the service, participating on leadership teams, life groups, events, and other community activities.&nbsp; We seek to welcome well, have fun well, worship well, and care well!&nbsp;</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fnjvvjva9gb6wiighp4dvibbj42d4&thumb=960x540%23&signature=0f94afb52c66cbf97b98dfa8c404ff56aeaf50d0b0b88000abdce92c312c33f4",
-        "name": "Pine Lake Youth  ",
-        "registration_url": null,
-        "summary": "Pine Lake Youth exists to find and follow Jesus together! Our vision is that all students are welcomed into community, find engagement in worship, and experience apprenticeship to Jesus.  Every student is invited to Be Yourself, Belong to Something Bigger, and Become Part of Bringing heaven to earth.  This includes opportunities for gathering on Tuesday nights, serving on Sunday mornings as well as other community activities. We seek to welcome well, have fun well, worship well, and care well! ",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/22324060",
-        "html": "https://calendar.planningcenteronline.com/events/22324060"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241924",
-      "attributes": {
-        "church_center_category": false,
-        "color": "#CBEAFA",
-        "created_at": "2023-05-21T17:26:00Z",
-        "name": "Meal or Dessert",
-        "position": -4096,
-        "updated_at": "2023-05-21T17:30:57Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241924"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241937",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#FCDCCA",
-        "created_at": "2023-05-21T17:37:47Z",
-        "name": "Youth",
-        "position": 49152,
-        "updated_at": "2023-10-19T22:02:28Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241937"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "21647793",
-      "attributes": {
-        "description": "<div>\n  <div>Join us for a meal together every 1st and 3rd Tuesdays of each month!&nbsp;</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2F5lgi43ia2benrrpbctkyxuigtyae&thumb=960x540%23&signature=3db32ce17ea1c61ad54079219e1ee4a573ddf24c3f88c90821594a17d88ba55d",
-        "name": "Tuesdays Together",
-        "registration_url": null,
-        "summary": "Join us for a meal together every 1st and 3rd Tuesdays of each month!",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/21647793",
-        "html": "https://calendar.planningcenteronline.com/events/21647793"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "426752",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#81D973",
-        "created_at": "2026-08-29T22:31:00Z",
-        "name": "Tuesdays Together",
-        "position": 65536,
-        "updated_at": "2026-08-29T22:31:00Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/426752"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "22432056",
-      "attributes": {
-        "description": "<div>\n  <div>&nbsp;BSF offers free, in-depth Bible studies in community for people of all ages around the world. <a href=\"https://www.bsfinternational.org/\"><strong>Learn more about BSF</strong></a>&nbsp;</div>\n</div>\n",
-        "image_url": null,
-        "name": "Bible Study Fellowship (BSF)    ",
-        "registration_url": null,
-        "summary": "BSF offers free, in-depth Bible studies in community for people of all ages around the world. For more information, go to https://www.bsfinternational.org/\n\nChildren's program available for kids birth through 6 years old.",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/22432056",
-        "html": "https://calendar.planningcenteronline.com/events/22432056"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "22396994",
-      "attributes": {
-        "description": "<div>\n  <div><strong>What is hospice?<br>What are the benefits?<br>Is there a difference between hospice and palliative care?</strong><br>June Repp, a trained visitation hospice volunteer, will share insights from her personal experience. This evening is open to anyone and is sponsored by Stephen Ministry.</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fl7rc5icsv6wcn65zhzej5ddp5a25&thumb=960x540%23&signature=e99f83757533d2291b4eb4dac64a27f08e8698941a5837576aede108e7389154",
-        "name": "Stephen Ministry Meeting  ",
-        "registration_url": null,
-        "summary": "What is hospice care? What are the benefits? Is there a difference between hospice and palliative care? June Repp, a trained visitation hospice volunteer, will share insights from her personal experience. This evening is open to anyone and is sponsored by Stephen Ministry.",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/22396994",
-        "html": "https://calendar.planningcenteronline.com/events/22396994"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "22229301",
-      "attributes": {
-        "description": "<div>\n  <div>Appy Hours are our monthly Adventure Group gatherings to share appetizers, ideas &amp; information about upcoming adventure opportunities! Bring an appetizer to share if you can…but not required!<br><a href=\"https://plcc.churchcenter.com/groups/social-group/adventure-group\">LEARN MORE &amp; SIGN UP</a></div>\n</div>\n",
-        "image_url": null,
-        "name": "Adventure Group \"Appy Hour\"",
-        "registration_url": null,
-        "summary": "Appy Hours are our monthly Adventure Group gatherings to share appetizers, ideas & information about upcoming adventure opportunities! Bring an appetizer to share if you can…but not required!",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/22229301",
-        "html": "https://calendar.planningcenteronline.com/events/22229301"
       }
     },
     {
