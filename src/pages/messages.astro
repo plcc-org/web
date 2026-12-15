@@ -38,17 +38,21 @@ const { latest: latestService, archive: archiveServices } = await getSundayServi
 
         <p>Join in worship, prayer, and Scripture from our latest Sunday gathering.</p>
 
-        <div class="service-hero__actions">
-          <a class="btn" href={latestService.watchUrl} target="_blank" rel="noopener">
-            Watch on YouTube
-          </a>
-          <a class="btn btn--ghost" href={`${church.social.youtube}/streams`} target="_blank" rel="noopener">
-            All services on YouTube
-          </a>
-          <a class="btn btn--ghost" href={church.social.podcast} target="_blank" rel="noopener">
-            Listen on Apple Podcasts
-          </a>
-        </div>
+        <a class="btn" href={latestService.watchUrl} target="_blank" rel="noopener">
+          Watch on YouTube
+        </a>
+        <ul class="service-hero__more" role="list">
+          <li>
+            <a href={`${church.social.youtube}/streams`} target="_blank" rel="noopener">
+              All services on YouTube
+            </a>
+          </li>
+          <li>
+            <a href={church.social.podcast} target="_blank" rel="noopener">
+              Listen on Apple Podcasts
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 

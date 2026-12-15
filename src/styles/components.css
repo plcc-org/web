@@ -67,15 +67,14 @@
 
 /* Photo hero — a slow drift of blurred stills, standing in for a video.
    The library is ~98% portrait, so no single image fills a wide band without
-   losing its subject. Blurring past legibility sidesteps that entirely: the
-   photos stop being pictures and become the colour and light of the room,
-   which is what a background wants to be anyway. Real light from this actual
-   building, rather than stock motion.
+   losing its subject. Softening sidesteps that: the photos recede into the
+   people and light of the room, behind the headline rather than competing with
+   it. Real light from this actual building, rather than stock motion.
  *
- * Two consequences worth knowing. The sources are served at 480px because
- * blur destroys detail long before resolution matters — the whole hero costs a
- * fraction of one video file. And only `transform` and `opacity` animate, so
- * the blur rasterizes once and the drift stays on the compositor. */
+ * Two consequences worth knowing. The sources stop at 960px because the blur
+ * hides the upscaling past that — the whole hero costs a fraction of one video
+ * file. And only `transform` and `opacity` animate, so the blur rasterizes once
+ * and the drift stays on the compositor. */
 /* Container for the stack of panes. `--pane-count` is set inline by Hero.astro
    from the number of photos; the cycle length falls out of it, so adding a
    photo lengthens the loop instead of speeding every pane up. */
@@ -102,10 +101,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  /* Softened until no face is legible, but not so far that the room stops
-     being a room — you should be able to tell people are gathered and light is
-     coming through a door. Past about 16px it turns into abstract colour. */
-  filter: blur(10px) brightness(0.7) saturate(1.15);
+  /* Softened enough to sit behind a headline, not so far that it reads as an
+     out-of-focus photo: the people should still be people. Much past this it
+     looks like an image that failed to load, and past about 16px it's abstract
+     colour. The brightness carries the headline's contrast, with the scrim. */
+  filter: blur(4px) brightness(0.66) saturate(1.1);
   /* The library is portrait and people sit low in these frames, so a centred
      crop lands on ceiling and empty wall. Bias downward. */
   object-position: center 72%;
@@ -251,11 +251,9 @@
 
 /* Re-contains the text at the shell width inside the full-bleed frame. */
 .hero__inner {
-  width: 100%;
-  max-width: var(--width-content);
+  width: var(--width-column);
   margin-inline: auto;
-  padding: var(--gutter);
-  padding-block-end: clamp(2rem, 5vw, 3.5rem);
+  padding-block: var(--gutter) clamp(2rem, 5vw, 3.5rem);
 }
 
 /* A site banner (nav.css) makes the fixed bar taller over the hero, and on a
@@ -419,7 +417,9 @@ body:has(.site-banner:not([hidden])) .hero {
     min-height: clamp(18rem, 72vw, 28rem);
   }
 
-  .split__body,
+  /* Named to match the two-column rules' weight: `.split:not(.split--reverse)`
+     counts as two classes, so a bare `.split__body` here would lose to it. */
+  .split:not(.split--reverse) .split__body,
   .split--reverse .split__body {
     order: 2;
     padding: clamp(1.75rem, 6vw, 2.75rem) var(--gutter);
@@ -547,6 +547,14 @@ body:has(.site-banner:not([hidden])) .hero {
 .card h2,
 .card h3 {
   margin-top: 0;
+}
+
+/* A card title is a card title whatever level the outline gives it: an h2 in a
+   card (a section of cards with no heading above them) takes the h3 size, not
+   the section heading's. */
+.card h2 {
+  font-size: var(--text-xl);
+  font-variation-settings: var(--serif-h3);
 }
 
 .card a {
@@ -687,6 +695,13 @@ body:has(.site-banner:not([hidden])) .hero {
  * -------------------------------------------------------------------- */
 .moments__head {
   margin-bottom: var(--space-md);
+}
+
+/* A wide block's photos take the wider track, but its heading stays on the
+   content column, so it starts on the same edge as every heading around it. */
+:is(.moments__head, .youth-moments__head, .archive-section__header) {
+  max-width: var(--width-content);
+  margin-inline: auto;
 }
 
 .moments__heading {
@@ -902,6 +917,7 @@ body:has(.site-banner:not([hidden])) .hero {
   display: block;
   font-family: var(--font-serif);
   font-size: var(--text-lg);
+  line-height: 1.2;
   margin-bottom: 0.5rem;
 }
 
@@ -1170,12 +1186,6 @@ body:has(.site-banner:not([hidden])) .hero {
    
    A caption under the heading, not a line of prose: it explains why no row
    names a place, which is worth knowing once and never again. */
-.events-place {
-  margin: var(--space-md) 0 0;
-  color: var(--color-clay-ink);
-  font-size: var(--text-sm);
-}
-
 /* Wraps as a whole or not at all. Broken across lines mid-address ("1715 228th
    Ave SE," / "Sammamish") it reads as two places rather than one. */
 .events-place__address {
@@ -1233,6 +1243,9 @@ body:has(.site-banner:not([hidden])) .hero {
 }
 
 .week-panel__dow {
+  /* Inside an <h3>, so it would inherit the serif; small uppercase labels
+     are sans everywhere else (see .eyebrow). */
+  font-family: var(--font-sans);
   font-size: var(--text-2xs);
   font-weight: 700;
   text-transform: uppercase;
@@ -1439,6 +1452,9 @@ body:has(.site-banner:not([hidden])) .hero {
    band's own heading above it. */
 .rhythm__dayname {
   margin: 0;
+  /* Inside an <h3>, so it would inherit the serif; small uppercase labels
+     are sans everywhere else (see .eyebrow). */
+  font-family: var(--font-sans);
   font-size: var(--text-2xs);
   font-weight: 700;
   text-transform: uppercase;

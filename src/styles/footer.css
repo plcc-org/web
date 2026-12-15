@@ -21,11 +21,11 @@
 /* Breaks out of `.site-main`'s shell width to span the viewport, the same way
    `.canvas` does. `overflow: hidden` clips the grid overlay below to the panel. */
 .site-footer {
-  margin-top: var(--space-xl);
+  margin-top: var(--space-section);
   max-width: none;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-  padding: clamp(1.75rem, 3vw, 2.5rem) 1.5rem clamp(1.05rem, 2vw, 1.5rem);
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0 clamp(1.05rem, 2vw, 1.5rem);
   background:
     var(--footer-fade, none),
     radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--color-moss) 35%, transparent) 0%, transparent 45%),
@@ -49,13 +49,13 @@
   pointer-events: none;
 }
 
-/* Re-contains the content at the shell width inside the full-bleed panel.
-   `z-index: 1` lifts it above the grid overlay. */
+/* Re-contains the content in the page's content column inside the full-bleed
+   panel. `z-index: 1` lifts it above the grid overlay. */
 .site-footer__main {
   position: relative;
   z-index: 1;
   display: grid;
-  max-width: var(--width-shell);
+  width: var(--width-column);
   margin: 0 auto;
   gap: 0.55rem 1rem;
   grid-template-columns: 1fr auto;
@@ -262,7 +262,7 @@
    just a long scroll past the content. */
 @media (max-width: 860px) {
   .site-footer {
-    padding: 1rem 1rem 1.1rem;
+    padding: 1rem 0 1.1rem;
   }
 
   .site-footer__main {
