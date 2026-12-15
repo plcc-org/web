@@ -6,6 +6,17 @@
  * styles a specific component's markup belongs in components.css instead.
  * ==================================================================== */
 
+/* A catalogued photo's crop choice (`focus` in the photo catalog, applied by
+   Photo.astro): which part of the frame a cropping layout keeps. Not the very
+   edge, which would set a head against the frame. */
+.focus-top {
+  object-position: 50% 15%;
+}
+
+.focus-bottom {
+  object-position: 50% 85%;
+}
+
 /* Content for screen readers only — present in the accessibility tree and the
    document outline, but taking no visual space. Used for headings a design
    replaces with a logo, and for status messages that have no visual

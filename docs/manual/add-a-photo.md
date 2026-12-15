@@ -49,6 +49,13 @@ If people are doing something, say what they’re doing. Only fill in **Differen
 for this page** when this page needs different words, for example because the
 paragraph beside it is about something else in the frame.
 
+## If the crop cuts someone off
+
+Most layouts crop a photo to fit, and keep the middle. If that cuts off a head (or the
+feet that are the point of the picture), open **Photo descriptions**, find the photo, and
+set **When cropped, keep** to **The top** or **The bottom**. Every page that uses the photo
+follows it. Leave it on **The middle** otherwise.
+
 ## If something goes wrong
 
 - **The upload is refused.** It’s probably HEIC or another format; export it as JPEG.

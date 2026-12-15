@@ -568,6 +568,19 @@ export default defineConfig({
                   'What someone who can’t see it needs: “A volunteer making coffee before the service”, not ' +
                   `“coffee”. Used wherever the photo appears. ${guide('add-a-photo', 'More')}`,
               },
+              // Read by focusFor (src/lib/photos.ts) wherever a layout crops the
+              // photo: page openers, photo-and-text sections, photo bands.
+              {
+                name: 'focus',
+                label: 'When cropped, keep',
+                type: 'string',
+                options: [
+                  { label: 'The middle (usual)', value: 'center' },
+                  { label: 'The top', value: 'top' },
+                  { label: 'The bottom', value: 'bottom' },
+                ],
+                description: `Only if a page cuts off someone’s head or feet. ${guide('add-a-photo', 'More')}`,
+              },
             ],
           },
         ],

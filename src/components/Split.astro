@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro'
 import Photo from './Photo.astro'
+import type { PhotoFocus } from '../lib/photos'
 
 // Asymmetric photo + text section. The portrait photo fills its half and
 // bleeds to the viewport edge (when placed as a `.to-full` child of `.canvas`);
@@ -12,6 +13,8 @@ type Props = {
   tinaField?: string
   image?: ImageMetadata
   alt?: string
+  /** Which part of the photo to keep when the half crops it (focusFor). */
+  focus?: PhotoFocus
   reverse?: boolean
   tone?: 'paper' | 'sand' | 'forest'
   eyebrow?: string
@@ -23,6 +26,7 @@ type Props = {
 const {
   image,
   alt,
+  focus,
   reverse = false,
   tone = 'paper',
   eyebrow,
@@ -42,6 +46,7 @@ const {
     <Photo
       image={image}
       alt={alt}
+      focus={focus}
       class="split__img"
       widths={[480, 720, 1000, 1280]}
       sizes="(max-width: 860px) 100vw, 50vw"

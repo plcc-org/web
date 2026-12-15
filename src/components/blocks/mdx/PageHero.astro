@@ -5,7 +5,7 @@ import Hero from '../../Hero.astro'
 import Photo from '../../Photo.astro'
 import PageIntro from '../../PageIntro.astro'
 import { imageFromRef } from '../../../lib/images'
-import { altFor } from '../../../lib/photos'
+import { altFor, focusFor } from '../../../lib/photos'
 import { renderInline } from '../../../lib/markdown'
 import { resolveHref } from '../../../lib/url'
 
@@ -63,6 +63,7 @@ const resolve = async (ref?: string) =>
 const heroImg = await resolve(image)
 const logoImg = await resolve(logo)
 const heroAlt = await altFor(alt, image)
+const heroFocus = await focusFor(image)
 
 // Drop any pane whose upload can't be resolved, rather than rendering a gap.
 // `photos ?? []`, not just the destructuring default: every hero carries the
@@ -95,7 +96,16 @@ const wordmarkLogo = variant === 'wordmark' ? logoImg : undefined
     )}
   </Hero>
 ) : split ? (
-  <Split class="to-full" image={heroImg} alt={heroAlt} reverse tone="sand" eyebrow={eyebrow} tinaField={tinaField}>
+  <Split
+    class="to-full"
+    image={heroImg}
+    alt={heroAlt}
+    focus={heroFocus}
+    reverse
+    tone="sand"
+    eyebrow={eyebrow}
+    tinaField={tinaField}
+  >
     {wordmarkLogo ? (
       <Fragment>
         {/* The wordmark is the heading: its alt is the page title, so the title

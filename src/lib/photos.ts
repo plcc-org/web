@@ -23,3 +23,16 @@ export async function altFor(inline: string | undefined, ref: string | undefined
   if (alt === undefined) console.warn(`[photos] no inline alt and no catalog entry for "${ref}"`)
   return alt ?? ''
 }
+
+/** Where a layout that crops a photo should keep it: a catalog choice, or the centre. */
+export type PhotoFocus = 'top' | 'center' | 'bottom'
+
+/**
+ * The catalog's crop choice for a stored image reference. Undefined means the
+ * centre, which is what `object-fit: cover` keeps anyway. Set per photo, not
+ * per page: where the faces are is a fact about the photo.
+ */
+export async function focusFor(ref: string | undefined): Promise<PhotoFocus | undefined> {
+  if (!ref) return undefined
+  return (await getEntry('photos', imageKey(ref)))?.data.focus ?? undefined
+}
