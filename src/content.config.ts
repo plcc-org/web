@@ -175,7 +175,7 @@ const BLOCK_TEMPLATES = templates.map((template) => template.name) as [string, .
  * templates.mjs) must name the same variants. The union can't be generated from
  * the options — each variant has its own shape — so it's checked instead: a
  * variant the CMS offers with no shape here would fail every page that picks it,
- * and one here the CMS doesn't offer is dead. Runs on every sync, so `astro check`
+ * and one here the CMS doesn't offer is dead. Runs on every sync, so `npm run check`
  * and the build both catch a mismatch.
  */
 function matchingCmsVariants<T extends { options: readonly { shape: { variant: { value: unknown } } }[] }>(

@@ -20,7 +20,7 @@ npm run preview  # preview the production build locally
 Other scripts:
 
 ```bash
-npm run check         # astro check (type + template diagnostics)
+npm run check         # tsc over .ts and .astro (type + template diagnostics)
 npm run lint:css      # Stylelint — enforces the design tokens
 npm test              # Vitest unit tests
 npm run test:site     # crawl the built site (run after npm run build)

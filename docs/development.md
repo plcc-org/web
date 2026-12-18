@@ -137,7 +137,7 @@ The full gate, in the order CI runs it:
 npm run format        # Prettier — write
 npm run format:check  # Prettier — verify only
 npm run lint:css      # Stylelint — enforces tokens-first
-npm run check         # astro check (type + template diagnostics)
+npm run check         # tsc over .ts and .astro (type + template diagnostics)
 npm test              # Vitest unit tests
 npm run build         # then:
 npm run test:site     # post-build crawl of dist/
@@ -170,8 +170,9 @@ npm run clean:vite && node scripts/generate-redirects.mjs
 ```
 
 - **Clearing the Vite cache** is not superstition: the Cloudflare workerd build and
-  `astro check` write mutually incompatible SSR dep caches, so a stale one surfaces as
-  `The file does not exist at node_modules/.vite/deps_ssr/…` on the next run.
+  `astro sync` (which `check` runs first) write mutually incompatible SSR dep caches, so a
+  stale one surfaces as `The file does not exist at node_modules/.vite/deps_ssr/…` on the
+  next run.
 - **`generate-redirects.mjs`** turns the `short-links` collection into
   `public/_redirects` (gitignored — the collection is the source of truth) plus one
   generated route per `gone` entry. It validates as it goes: bad paths, duplicates,
@@ -439,7 +440,7 @@ hold — they drift back a little at a time, and each step looks harmless.
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Prettier**                | Formatting. `format:check` in CI.                                                                                                                                                            |
 | **Stylelint**               | Non-token colours, type sizes and radii, and the full-strength accent colours used as text. Runs over `.astro` too, so a reintroduced `<style>` block is still linted rather than unchecked. |
-| **`astro check`**           | Types and template diagnostics.                                                                                                                                                              |
+| **`npm run check`**         | Types and template diagnostics.                                                                                                                                                              |
 | **Vitest** (`test/`)        | Pure logic only — no `astro:` imports, so it stays unit-testable. Plus `styles.test.ts`, which pins CSS to `src/styles/`: no `<style>` block in any `.astro`, no `:global()` in any `.css`.  |
 | **`check-site.mjs`**        | Seven classes of post-build defect (below).                                                                                                                                                  |
 | **CI: 410 routes in sync**  | A `short-links` edit in the CMS that never regenerated its route.                                                                                                                            |
@@ -545,25 +546,13 @@ Three things a bump can break that aren't obvious from the diff:
 - **Node** is pinned in `.node-version`, not by Dependabot. It's on 24 LTS, which Tina
   supports, and skips 25, where Tina's datalayer race hangs builds — see the note in
   `ci.yml`.
-- **TypeScript** stays on 6. TypeScript 7 is the native Go compiler, and its npm package
-  drops the programmatic API — `require('typescript')` returns `version` and nothing else.
-  `astro check` runs on Volar, which embeds that API, so it cannot run under 7: the
-  language server throws before it checks a file. The blocker sits two levels upstream of
-  us. Volar needs a stable Language Service API. TypeScript lists that for 7.1, but no
-  build ships it yet
-  ([microsoft/TypeScript#63703](https://github.com/microsoft/TypeScript/issues/63703)).
-  `@astrojs/check` can widen its `typescript` peer range once Volar ships against it
-  ([withastro/roadmap#1321](https://github.com/withastro/roadmap/discussions/1321)).
-  There is a second route: `@astrojs/ts-content-mapper` lets `tsc` 7.1+ check `.astro`
-  files directly, with no Volar involved
-  ([withastro/astro#17835](https://github.com/withastro/astro/pull/17835)). Swapping
-  `astro check` for it would be a CI change, not a version bump: register the mapper in
-  `tsconfig.json` and run `tsc --noEmit --runExternalCode`. The flag is a permanent
-  opt-in, because mappers run code from `node_modules`. This route opens when 7.1 is
-  stable. Dependabot's TS 7 PR is left open as a tracker and stays red until one of the
-  two routes opens. Either route is taken in a fresh PR, and the tracker then closes. To
-  check: run
-  `npm view @astrojs/check peerDependencies` and `npm view typescript dist-tags.latest`.
+- **TypeScript** is 7, the native compiler. Its npm package has no programmatic API, so
+  `@astrojs/check`, which needs one, can't run under it. Instead `tsc` reads `.astro`
+  files through `@astrojs/ts-content-mapper`, registered in `tsconfig.json`.
+  `scripts/check-types.mjs` runs it and ignores errors inside `node_modules`:
+  `@tinacms/astro` ships raw source that doesn't pass our strict settings. If that count
+  reaches zero after a Tina bump, the script can become a plain
+  `tsc --noEmit --runExternalCode`.
 
 The Dockerfile has no entry: its `node:24` base follows `.node-version`, and moves when
 that does.

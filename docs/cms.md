@@ -454,7 +454,7 @@ files` step; see [development.md](./development.md#a-build-stuck-at-indexing-loc
   `src/content.config.ts` (or vice versa) will be invisible to the build or fail validation.
   They catch different things and both are worth having: zod rejected a page Tina created
   without a `hero`, and Tina's indexer rejects type mismatches zod would let through.
-- **`tina/` is excluded from `astro check`.** Type-checking `tina/config.ts` runs the
+- **`tina/` is excluded from `npm run check`.** Type-checking `tina/config.ts` runs the
   compiler out of memory — `defineConfig` from `tinacms` pulls in too large a type graph,
   even at `--max-old-space-size=4096`. The CMS schema is therefore the one file CI can't
   verify. See `tsconfig.json`.
