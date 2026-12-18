@@ -66,7 +66,7 @@ const OUT = 'public/_redirects'
  * fallback; worth it past roughly ten entries, not for a handful.
  *
  * So each "gone" entry becomes a tiny generated route. They're committed rather
- * than gitignored so `astro check` and code review can see them, and they carry
+ * than gitignored so `npm run check` and code review can see them, and they carry
  * a marker so this script can find and remove its own leftovers.
  */
 const PAGES_DIR = 'src/pages'
