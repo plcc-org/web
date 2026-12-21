@@ -1,55 +1,9 @@
 {
-  "capturedAt": "2026-12-20T16:51:25.029Z",
+  "capturedAt": "2026-12-21T20:48:56.813Z",
   "links": {
-    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-20T08%3A00%3A00Z&where[starts_at][lte]=2027-02-14T08%3A00%3A00Z"
+    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-21T08%3A00%3A00Z&where[starts_at][lte]=2027-02-15T08%3A00%3A00Z"
   },
   "data": [
-    {
-      "type": "EventInstance",
-      "id": "174826708",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/174826708",
-        "compact_recurrence_description": "Every Sunday",
-        "ends_at": "2026-12-20T19:00:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Sunday Service",
-        "published_ends_at": "2026-12-20T19:00:00Z",
-        "published_starts_at": "2026-12-20T18:00:00Z",
-        "recurrence": "Weekly",
-        "starts_at": "2026-12-20T18:00:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/4368161"
-          },
-          "data": {
-            "type": "Event",
-            "id": "4368161"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/174826708/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "241928"
-            },
-            {
-              "type": "Tag",
-              "id": "241940"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/174826708"
-      }
-    },
     {
       "type": "EventInstance",
       "id": "174918990",
@@ -2401,55 +2355,55 @@
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/234583013"
       }
+    },
+    {
+      "type": "EventInstance",
+      "id": "180395126",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/180395126",
+        "compact_recurrence_description": "Every Sunday",
+        "ends_at": "2027-02-14T19:00:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "Sunday Service",
+        "published_ends_at": "2027-02-14T19:00:00Z",
+        "published_starts_at": "2027-02-14T18:00:00Z",
+        "recurrence": "Weekly",
+        "starts_at": "2027-02-14T18:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/4368161"
+          },
+          "data": {
+            "type": "Event",
+            "id": "4368161"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/180395126/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "241928"
+            },
+            {
+              "type": "Tag",
+              "id": "241940"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/180395126"
+      }
     }
   ],
   "included": [
-    {
-      "type": "Event",
-      "id": "4368161",
-      "attributes": {
-        "description": "<div>\n  <div>On Sunday, December 27th, join us in person at 10AM for an \"unplugged\" worship service (no livestream). Leave your technology behind, wear some comfy clothes, get ready to sing hymns from the hymnals, and let’s prepare our hearts for the New Year. Kids will remain in service with us. We will not have an online streaming option that Sunday, but for those who aren't able to attend in person, the audio of the sermon will be posted a couple days later on our website and on our podcast channel.</div>\n</div>\n",
-        "image_url": null,
-        "name": "Sunday Service",
-        "registration_url": null,
-        "summary": "On Sunday, December 27th, join us in person at 10AM for an \"unplugged\" worship service (no livestream). Leave your technology behind, wear some comfy clothes, get ready to sing hymns from the hymnals, and let’s prepare our hearts for the New Year. Kids will remain in service with us. We will not have an online streaming option that Sunday, but for those who aren't able to attend in person, the audio of the sermon will be posted a couple days later on our website and on our podcast channel.",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/4368161",
-        "html": "https://calendar.planningcenteronline.com/events/4368161"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241928",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#F6E7BB",
-        "created_at": "2023-05-21T17:26:49Z",
-        "name": "Worship Service",
-        "position": 77824,
-        "updated_at": "2026-07-11T04:28:33Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241928"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241940",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#C69CE8",
-        "created_at": "2023-05-21T17:38:22Z",
-        "name": "Worship",
-        "position": 98304,
-        "updated_at": "2026-07-11T04:28:25Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241940"
-      }
-    },
     {
       "type": "Event",
       "id": "6719956",
@@ -2651,6 +2605,21 @@
       }
     },
     {
+      "type": "Tag",
+      "id": "241928",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#F6E7BB",
+        "created_at": "2023-05-21T17:26:49Z",
+        "name": "Worship Service",
+        "position": 77824,
+        "updated_at": "2026-07-11T04:28:33Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241928"
+      }
+    },
+    {
       "type": "Event",
       "id": "21649079",
       "attributes": {
@@ -2664,6 +2633,37 @@
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/events/21649079",
         "html": "https://calendar.planningcenteronline.com/events/21649079"
+      }
+    },
+    {
+      "type": "Event",
+      "id": "4368161",
+      "attributes": {
+        "description": "<div>\n  <div>On Sunday, December 27th, join us in person at 10AM for an \"unplugged\" worship service (no livestream). Leave your technology behind, wear some comfy clothes, get ready to sing hymns from the hymnals, and let’s prepare our hearts for the New Year. Kids will remain in service with us. We will not have an online streaming option that Sunday, but for those who aren't able to attend in person, the audio of the sermon will be posted a couple days later on our website and on our podcast channel.</div>\n</div>\n",
+        "image_url": null,
+        "name": "Sunday Service",
+        "registration_url": null,
+        "summary": "On Sunday, December 27th, join us in person at 10AM for an \"unplugged\" worship service (no livestream). Leave your technology behind, wear some comfy clothes, get ready to sing hymns from the hymnals, and let’s prepare our hearts for the New Year. Kids will remain in service with us. We will not have an online streaming option that Sunday, but for those who aren't able to attend in person, the audio of the sermon will be posted a couple days later on our website and on our podcast channel.",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/4368161",
+        "html": "https://calendar.planningcenteronline.com/events/4368161"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241940",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#C69CE8",
+        "created_at": "2023-05-21T17:38:22Z",
+        "name": "Worship",
+        "position": 98304,
+        "updated_at": "2026-07-11T04:28:25Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241940"
       }
     },
     {
