@@ -38,18 +38,18 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/mdx": "^8.2.0",
-    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/fraunces": "^5.3.1",
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource-variable/montserrat": "^5.3.1",
-    "astro": "^7.4.14",
+    "astro": "^7.5.2",
     "marked": "^18.4.1",
     "marked-smartypants": "^1.1.12",
     "temporal-polyfill": "^1.0.9",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/ts-content-mapper": "^0.2.1",
     "@tinacms/astro": "^0.8.0",
     "@tinacms/cli": "4.0.5",
