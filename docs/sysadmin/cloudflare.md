@@ -29,7 +29,7 @@ reaches the build.
 | `TINA_PUBLISH_ADMIN`    | `true`                             | `/admin` shows “page not found”                         |
 
 The build settings themselves are the build command `npm run build` and the deploy command
-`npx wrangler deploy`. Leave the Node version unset; the repository’s `.node-version`
+`npm run deploy`. Leave the Node version unset; the repository’s `.node-version`
 decides it.
 
 **Reconnecting the repository clears all four.** If the Worker’s Git connection is ever

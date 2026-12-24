@@ -1,4 +1,4 @@
-dist/
+.cloudflare/
 node_modules/
 public/
 # Everything the CMS edits. The CMS owns this formatting, and an editor's save

@@ -447,9 +447,9 @@ The Worker's build variables, and setting one up from scratch, are in the sysadm
 - **The build needs a 4 GB heap, and Node 24.** Both fail in the CMS's `Indexing local
 files` step; see [development.md](./development.md#a-build-stuck-at-indexing-local-files).
 - **`nodejs_compat` is load-bearing.** Tina keeps its per-request store in an
-  `AsyncLocalStorage`, so the Worker bundle imports `node:async_hooks`; `wrangler.jsonc` sets
-  the flag. Without it the build writes every page out empty and the island route 500s,
-  both while exiting 0.
+  `AsyncLocalStorage`, so the Worker bundle imports `node:async_hooks`;
+  `cloudflare.config.ts` sets the flag. Without it the build writes every page out empty and
+  the island route 500s, both while exiting 0.
 - **Keep the two schemas in sync** — a field in `tina/config.ts` with no counterpart in
   `src/content.config.ts` (or vice versa) will be invisible to the build or fail validation.
   They catch different things and both are worth having: zod rejected a page Tina created
@@ -488,7 +488,7 @@ files` step; see [development.md](./development.md#a-build-stuck-at-indexing-loc
   `mailto:` and `tel:` all work; anything else needs adding to
   `src/lib/tina/rich-text-href.ts`, and it's an allowlist on purpose, because a
   `javascript:` href typed into a page body would be stored XSS. `scripts/check-site.mjs`
-  is no help here — it skips these schemes, having no way to resolve them against `dist`.
+  is no help here — it skips these schemes, having no way to resolve them against the build.
 - **A block's checks run again at Save.** Tina validates a field only while it's on screen,
   so a block's or the hero's validators stop applying once the editor goes back to the
   page, and a save would go through to a build that rejects it. The Pages collection's

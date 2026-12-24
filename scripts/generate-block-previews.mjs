@@ -6,7 +6,7 @@
 // and its output is the input here:
 //
 //   1. `npm run build`, then serve the result:
-//        (cd dist/client && python3 -m http.server 4399)
+//        (cd .cloudflare/output/v1/workers/default/assets && python3 -m http.server 4399)
 //   2. For every page named in `pages` in the rects file, in a browser at a 1280px-wide
 //      viewport, load the page and run:
 //

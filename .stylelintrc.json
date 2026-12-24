@@ -58,7 +58,7 @@
       }
     }
   ],
-  "ignoreFiles": ["dist/**", "node_modules/**", ".astro/**"],
+  "ignoreFiles": [".cloudflare/**", "node_modules/**", ".astro/**"],
   "rules": {
     "declaration-property-value-allowed-list": {
       "font-size": ["/^var\\(--text-/", "inherit"],

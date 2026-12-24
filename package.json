@@ -11,7 +11,7 @@
     "_comment_clean:vite": "Vite's SSR dep cache goes stale across Astro/adapter upgrades and surfaces as 'The file does not exist at node_modules/.vite/deps_ssr/...'. Anything that loads the Astro config through Vite hits it, so both `build` and `check` clear it first rather than each carrying its own copy of the rm.",
     "clean:vite": "rm -rf node_modules/.vite",
     "_comment_clean": "Every derived directory in one place, for when a build goes strange. All four are gitignored and regenerate on the next build.",
-    "clean": "rm -rf node_modules/.vite node_modules/.astro .astro dist",
+    "clean": "rm -rf node_modules/.vite node_modules/.astro .astro .cloudflare",
     "_comment_prebuild": "Clears the stale dep cache, then generates public/_redirects from the short-links collection so astro build copies it into the deploy.",
     "prebuild": "npm run clean:vite && node scripts/generate-redirects.mjs",
     "_comment_build": "Keep this named `build`: Cloudflare's build command lives in a dashboard the repo can't assert, and when it said `npm run build` and that was a bare `astro build`, the deploy failed on the unresolvable generated client. There is no valid plain `astro build` here — getStaticPaths queries the CMS. scripts/build.mjs explains the flag choice, the heap size and NODE_ENV, each of which has broken a deploy.",
@@ -20,6 +20,8 @@
     "postbuild": "node scripts/prune-dist.mjs && node scripts/prune-admin.mjs && node scripts/check-tina-lock.mjs && node scripts/check-site.mjs",
     "_comment_tina:lock": "Rewrites tina/tina-lock.json — the compiled schema TinaCloud indexes — from the files codegen emits. Needed after any tina/config.ts change, because tinacms build never writes it and only tinacms dev does. postbuild fails the build when it drifts; see scripts/check-tina-lock.mjs.",
     "tina:lock": "node scripts/check-tina-lock.mjs --write",
+    "_comment_deploy": "Cloudflare's deploy command. --prebuilt uploads what `npm run build` left in .cloudflare/output. Without it, cf runs a bare `astro build` of its own, which skips the CMS codegen and the postbuild checks.",
+    "deploy": "cf deploy --prebuilt",
     "preview": "astro preview",
     "astro": "astro",
     "precheck": "npm run clean:vite",
@@ -49,11 +51,12 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/ts-content-mapper": "^0.2.1",
     "@tinacms/astro": "^0.8.1",
     "@tinacms/cli": "4.0.7",
     "@types/node": "^26.6.12",
+    "cf": "^1.4.0",
     "patch-package": "^8.0.1",
     "postcss-html": "^2.0.1",
     "prettier": "^3.10.3",
@@ -64,7 +67,6 @@
     "stylelint": "^18.2.0",
     "tinacms": "3.15.4",
     "typescript": "^7.1.2",
-    "vitest": "^5.1.2",
-    "wrangler": "^4.177.0"
+    "vitest": "^5.1.2"
   }
 }

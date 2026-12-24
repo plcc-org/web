@@ -27,16 +27,6 @@ updates:
       prefix: chore(deps)
       prefix-development: chore(deps-dev)
 
-    # @astrojs/cloudflare 15 stops reading wrangler.jsonc: it needs a
-    # cloudflare.config.ts and the `cf` CLI, which also changes the Workers
-    # Builds build and deploy commands in the Cloudflare dashboard. That's a
-    # planned migration, not a weekly bump, so hold the major here until it's
-    # done (after the plcc.org cutover), then delete this block. Minor and
-    # patch releases of 14.x still come through the astro group.
-    ignore:
-      - dependency-name: '@astrojs/cloudflare'
-        update-types: ['version-update:semver-major']
-
     # A dependency joins the first group it matches, so order is meaningful.
     groups:
       # Astro and its integrations are built against each other; splitting a

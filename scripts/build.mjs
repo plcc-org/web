@@ -79,20 +79,9 @@ console.log(
 
 const args = ['build', ...flags, '--skip-cloud-checks', '-c', 'NODE_ENV=production astro build']
 
-// DEPLOY_ENV decides which Worker this build is for, as well as the site's URL:
-// staging and production select `env.staging` (plcc-web-staging) and
-// `env.production` (plcc-web-production) in wrangler.jsonc. Deriving CLOUDFLARE_ENV
-// here rather than setting it in the dashboard means a hand deploy of a production
-// build can't land on the staging Worker, or the reverse. (Workers Builds ignores
-// the name and deploys to the Worker it is connected to.)
-//
-// Anything else builds the top-level plcc-web, for local development.
-const deployEnv = process.env.DEPLOY_ENV?.toLowerCase()
-const cloudflareEnv = deployEnv === 'staging' || deployEnv === 'production' ? { CLOUDFLARE_ENV: deployEnv } : {}
-
 const result = spawnSync('tinacms', args, {
   stdio: 'inherit',
-  env: { ...process.env, ...cloudflareEnv, NODE_OPTIONS: '--max-old-space-size=4096' },
+  env: { ...process.env, NODE_OPTIONS: '--max-old-space-size=4096' },
   shell: process.platform === 'win32',
 })
 

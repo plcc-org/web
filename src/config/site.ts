@@ -11,7 +11,7 @@
 //
 // Each Cloudflare Worker sets DEPLOY_ENV as a build variable — staging on plcc-web-staging,
 // production on plcc-web-production — so `site` resolves and the sitemap emits. It
-// also picks the Worker's name: see scripts/build.mjs.
+// also picks the Worker's name: see cloudflare.config.ts.
 
 type DeployEnv = 'development' | 'staging' | 'production'
 

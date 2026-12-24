@@ -1,4 +1,4 @@
-// Remove image assets that were emitted into dist/ but that nothing serves.
+// Remove image assets that were emitted into the build but that nothing serves.
 //
 // `src/lib/images.ts` registers every file in src/assets/images through
 // `import.meta.glob`, so the whole photo library enters the module graph — which
@@ -24,8 +24,8 @@
 
 import { readdirSync, readFileSync, existsSync, statSync, unlinkSync } from 'node:fs'
 import { join, extname } from 'node:path'
+import { OUTPUT_DIR as DIST } from './output-dir.mjs'
 
-const DIST = existsSync('dist/client') ? 'dist/client' : 'dist'
 const ASSETS = join(DIST, '_astro')
 if (!existsSync(ASSETS)) {
   console.log('prune-dist: no _astro directory — nothing to do.')

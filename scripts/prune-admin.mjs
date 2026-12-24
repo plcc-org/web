@@ -11,15 +11,16 @@
 // postinstall note in package.json. So on a clean build there is usually nothing
 // here to remove. This still runs because public/admin is a working directory, not
 // a build output: a local `npm run dev:tina` session leaves one behind, and astro
-// build would happily copy it into dist/. Belt and braces, cheap either way.
+// build would happily copy it into the output. Belt and braces, cheap either way.
 //
 // Local dev is unaffected — `npm run dev:tina` serves /admin from public/, which
 // this never touches.
 
 import { rmSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { OUTPUT_DIR } from './output-dir.mjs'
 
-const ADMIN = 'dist/client/admin'
+const ADMIN = join(OUTPUT_DIR, 'admin')
 
 if (process.env.TINA_PUBLISH_ADMIN === 'true') {
   console.log('prune-admin: TINA_PUBLISH_ADMIN=true — publishing /admin.')
@@ -27,7 +28,7 @@ if (process.env.TINA_PUBLISH_ADMIN === 'true') {
 }
 
 if (!existsSync(ADMIN)) {
-  console.log('prune-admin: no dist/client/admin to remove.')
+  console.log('prune-admin: no /admin to remove.')
   process.exit(0)
 }
 

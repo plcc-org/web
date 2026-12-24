@@ -13,7 +13,7 @@ Requires Node.js (LTS) and npm.
 npm install
 npm run dev      # local dev server at http://localhost:4321/
 npm run dev:tina # dev server + the CMS at /admin
-npm run build # production build to dist/
+npm run build # production build
 npm run preview  # preview the production build locally
 ```
 
