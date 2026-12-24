@@ -1,5 +1,8 @@
 # build output, generated Worker types and local Worker state
 .cloudflare/
+# Astro's default output folder. The build lands in .cloudflare/, but the Cloudflare adapter
+# can leave a stray server file here.
+dist/
 # generated types
 .astro/
 # dependencies
