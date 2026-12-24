@@ -1,8 +1,8 @@
 diff --git a/node_modules/tinacms/dist/index.js b/node_modules/tinacms/dist/index.js
-index 5732f6c..780e27e 100644
+index 991b6d7..54a672e 100644
 --- a/node_modules/tinacms/dist/index.js
 +++ b/node_modules/tinacms/dist/index.js
-@@ -6416,7 +6416,7 @@ const Group$1 = ({ tinaForm, form, field, input, meta, index }) => {
+@@ -6428,7 +6428,7 @@ const Group$1 = ({ tinaForm, form, field, input, meta, index }) => {
      if (field.openFormOnCreate) {
        const state = tinaForm.finalForm.getState();
        const newIndex = field.addItemBehavior === "prepend" ? 0 : items.length;
@@ -11,7 +11,7 @@ index 5732f6c..780e27e 100644
          cms.alerts.error("Cannot navigate away from an invalid form.");
          return;
        }
-@@ -6529,7 +6529,7 @@ const Item$1 = ({
+@@ -6541,7 +6541,7 @@ const Item$1 = ({
          onMouseOut: () => setHoveredField({ id: null, fieldName: null }),
          onClick: () => {
            const state = tinaForm.finalForm.getState();
@@ -20,7 +20,7 @@ index 5732f6c..780e27e 100644
              cms.alerts.error(
                "Cannot navigate away from an invalid form."
              );
-@@ -6879,7 +6879,7 @@ const Group = wrapFieldWithNoHeader(
+@@ -6891,7 +6891,7 @@ const Group = wrapFieldWithNoHeader(
        {
          onClick: () => {
            const state = tinaForm.finalForm.getState();
@@ -29,7 +29,7 @@ index 5732f6c..780e27e 100644
              cms.alerts.error("Cannot navigate away from an invalid form.");
              return;
            }
-@@ -7219,7 +7219,7 @@ const Blocks = ({
+@@ -7231,7 +7231,7 @@ const Blocks = ({
        if (typeof template.defaultItem === "function") {
          obj = template.defaultItem();
        } else {
@@ -38,7 +38,7 @@ index 5732f6c..780e27e 100644
        }
        obj._template = name2;
        setNewObjects((prev) => new Set(prev).add(obj));
-@@ -7328,7 +7328,7 @@ const BlockListItem = ({
+@@ -7340,7 +7340,7 @@ const BlockListItem = ({
      {
        onClick: () => {
          const state = tinaForm.finalForm.getState();
@@ -47,7 +47,7 @@ index 5732f6c..780e27e 100644
            cms.alerts.error(
              "Cannot navigate away from an invalid form."
            );
-@@ -76048,6 +76048,7 @@ const RenderForm$1 = ({
+@@ -77044,6 +77044,7 @@ const RenderForm$1 = ({
    const form = useMemo(() => {
      var _a2, _b2, _c2, _d2;
      const folderName = folder.fullyQualifiedName ? folder.name : "";
@@ -55,7 +55,7 @@ index 5732f6c..780e27e 100644
      return new Form({
        crudType: "create",
        initialValues: typeof defaultItem === "function" ? { ...defaultItem(), _template: templateName } : { ...defaultItem, _template: templateName },
-@@ -76059,11 +76060,14 @@ const RenderForm$1 = ({
+@@ -77055,11 +77056,14 @@ const RenderForm$1 = ({
            const appendFolder = folderName && !(filename == null ? void 0 : filename.startsWith("/")) ? `/${folderName}/` : "/";
            form.path = schemaCollection.path + appendFolder + `${filename}.${schemaCollection.format || "md"}`;
          }
