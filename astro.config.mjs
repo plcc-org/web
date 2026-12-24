@@ -8,6 +8,7 @@ import { siteConfig } from './src/config/site.ts'
 import { EVENT_SOURCES } from './src/lib/events/types.ts'
 import { satteri } from '@astrojs/markdown-satteri'
 import { manualLinksPlugin } from './src/lib/manual.ts'
+import { OUTPUT_DIR } from './scripts/output-dir.mjs'
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
 
@@ -77,7 +78,7 @@ export default defineConfig({
   // routes run on Node; dev serves every route fine without one.
   //
   // node:async_hooks, which Tina's request store needs on workerd, comes from
-  // `nodejs_compat` in wrangler.jsonc.
+  // `nodejs_compat` in cloudflare.config.ts.
   adapter: process.env.ASTRO_DEV ? undefined : cloudflare({ imageService: 'compile' }),
   integrations: [
     mdx(),
@@ -183,7 +184,12 @@ export default defineConfig({
   // good, and with prefetchAll below they're already warm by the time a visitor
   // navigates. Costs one extra request on a cold first paint. The @font-face
   // blocks the Fonts API emits stay inline either way, which is what we want.
-  build: { inlineStylesheets: 'never' },
+  //
+  // `client` names the folder the Cloudflare adapter already writes to. The adapter doesn't
+  // report it back to Astro, and Tina's integration copies admin/bridge.js, which visual
+  // editing loads, to wherever this points: left at the default, that's a dist/ folder
+  // nothing deploys. Astro resolves it from that folder, hence the ../.
+  build: { inlineStylesheets: 'never', client: `../${OUTPUT_DIR}/` },
   // Prefetch internal links on hover/focus for snappier navigation between pages.
   prefetch: { prefetchAll: true },
   // Type-safe, validated build-time selection of the events source (see

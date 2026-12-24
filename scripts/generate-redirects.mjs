@@ -51,7 +51,7 @@ const OUT = 'public/_redirects'
 
 /**
  * "Gone" can't be a redirect rule: Cloudflare only permits 200/301/302/303/307/308
- * in `_redirects` (PERMITTED_STATUS_CODES in wrangler), so a 410 needs a real
+ * in `_redirects` (PERMITTED_STATUS_CODES in Cloudflare's parser), so a 410 needs a real
  * route — one the Worker actually serves. Middleware doesn't work here: on
  * Workers Assets the asset layer answers unmatched paths with 404.html without
  * ever invoking the Worker, so middleware never sees them. (It does in `astro

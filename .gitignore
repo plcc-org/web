@@ -1,10 +1,7 @@
-# build output
-dist/
+# build output, generated Worker types and local Worker state
+.cloudflare/
 # generated types
 .astro/
-# cloudflare / wrangler local state (miniflare cache, KV, etc.)
-.wrangler/
-
 # dependencies
 node_modules/
 

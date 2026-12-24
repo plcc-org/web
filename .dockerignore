@@ -3,7 +3,7 @@
 .git
 .astro
 node_modules
-dist
+.cloudflare
 public/admin
 public/_redirects
 tina/__generated__

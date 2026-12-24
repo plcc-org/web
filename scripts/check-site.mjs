@@ -1,21 +1,19 @@
-// Post-build integrity check: crawls the built dist/ and fails (exit 1) on
+// Post-build integrity check: crawls the built site and fails (exit 1) on
 //   1. internal <a href> links that don't resolve to a generated page,
 //   2. content <img> with missing/empty alt (decorative icons are allow-listed),
 //   3. <img> src/srcset pointing at an asset that isn't in the build,
 //   4. missing public permalinks (URLs promised to the outside world),
 //   5. meta descriptions that are missing, duplicated, or leaking Markdown,
 //   6. short links that shadow a real page,
-//   7. robots.txt that doesn't match the target it was built for.
+//   7. robots.txt that doesn't match the target it was built for,
+//   8. a published /admin without the script visual editing loads.
 // Run after `npm run build`:  node scripts/check-site.mjs
 
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
+import { OUTPUT_DIR as DIST } from './output-dir.mjs'
 
-// The Cloudflare adapter emits prerendered public pages under dist/client (with
-// the server bundle in dist/server). Fall back to plain dist/ for adapterless
-// static builds.
-const DIST = existsSync('dist/client') ? 'dist/client' : 'dist'
 if (!existsSync(DIST)) {
-  console.error('✗ dist/ not found — run `npm run build` first.')
+  console.error(`✗ ${DIST} not found — run \`npm run build\` first.`)
   process.exit(1)
 }
 
@@ -28,7 +26,7 @@ const htmlFiles = readdirSync(DIST, { recursive: true })
   .filter((f) => typeof f === 'string' && f.endsWith('.html') && !isAdminShell(f))
   .map((f) => `${DIST}/${f}`)
 
-// Astro's `base` prefixes URLs in the HTML but not the dist folder layout, so
+// Astro's `base` prefixes URLs in the HTML but not the output folder layout, so
 // detect it (e.g. '/' or '/plcc-web/') and strip it before resolving to files.
 let base = '/'
 for (const f of htmlFiles) {
@@ -165,6 +163,13 @@ if (!existsSync(robotsPath)) {
   } else if (!/^Disallow: \/$/m.test(robots)) {
     errors.push(`robots.txt: non-production build is indexable (DEPLOY_ENV=${process.env.DEPLOY_ENV || 'unset'})`)
   }
+}
+
+// Tina's Astro integration copies this in after the build, to whatever folder Astro's
+// `build.client` names. If that isn't the folder being deployed, the build still passes and
+// the editor still opens, but no page in it responds to a click.
+if (existsSync(`${DIST}/admin/index.html`) && !existsSync(`${DIST}/admin/bridge.js`)) {
+  errors.push('missing /admin/bridge.js — visual editing will not load (see `build.client` in astro.config.mjs)')
 }
 
 console.log(

@@ -13,5 +13,5 @@
     "with import('tinacms').TinaField is what would let it back in. config.prebuild.jsx is",
     "the generated copy. public/admin/ is the built admin SPA \u2014 megabytes of vendor bundles."
   ],
-  "exclude": ["dist", "public/admin", "tina/config.ts", "tina/__generated__/config.prebuild.jsx"]
+  "exclude": [".cloudflare", "public/admin", "tina/config.ts", "tina/__generated__/config.prebuild.jsx"]
 }

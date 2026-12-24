@@ -127,7 +127,7 @@ Cloudflare both read — deliberately not the newest release
 npm install
 npm run dev          # local dev server at http://localhost:4321/
 npm run dev:tina     # dev server + the CMS at /admin (see cms.md)
-npm run build        # production build to dist/ (the CMS compiles the client first)
+npm run build        # production build (the CMS compiles the client first)
 npm run preview      # preview the production build locally
 ```
 
@@ -140,7 +140,7 @@ npm run lint:css      # Stylelint — enforces tokens-first
 npm run check         # tsc over .ts and .astro (type + template diagnostics)
 npm test              # Vitest unit tests
 npm run build         # then:
-npm run test:site     # post-build crawl of dist/
+npm run test:site     # post-build crawl of the output
 ```
 
 > Run `npm run format` before committing. Cloudflare builds and publishes whatever lands
@@ -214,7 +214,7 @@ That same flag now also decides whether the SPA is **compiled** at all — see
 [the admin SPA is not built unless it ships](#the-admin-spa-is-not-built-unless-it-ships).
 So on a clean build there is usually nothing left to prune. The script still runs because
 `public/admin` is a working directory, not a build output: a local `dev:tina` session
-leaves one behind, and `astro build` would copy it into `dist/`.
+leaves one behind, and `astro build` would copy it into the output.
 
 `scripts/prune-dist.mjs` deletes emitted image originals that nothing references.
 `src/lib/images.ts` registers the entire photo library through `import.meta.glob` (which
@@ -246,8 +246,8 @@ the proportions hold:
 | `npm run build` — production, warm images | 90.2s  | 32.7s   |                          |
 | **CI `verify`, all stages after install** | 287.6s | 111.7s  | **−61%**                 |
 
-The gate is unchanged: both deploy targets are still built and crawled, and `dist/client`
-— every byte a visitor receives — is byte-identical to a stock build. (`dist/server` chunk
+The gate is unchanged: both deploy targets are still built and crawled, and the output's
+`assets/` — every byte a visitor receives — is byte-identical to a stock build. (Server chunk
 hashes differ, but they differ between two _stock_ builds too; Vite's chunk naming is not
 deterministic here.)
 
@@ -442,13 +442,13 @@ hold — they drift back a little at a time, and each step looks harmless.
 | **Stylelint**               | Non-token colours, type sizes and radii, and the full-strength accent colours used as text. Runs over `.astro` too, so a reintroduced `<style>` block is still linted rather than unchecked. |
 | **`npm run check`**         | Types and template diagnostics.                                                                                                                                                              |
 | **Vitest** (`test/`)        | Pure logic only — no `astro:` imports, so it stays unit-testable. Plus `styles.test.ts`, which pins CSS to `src/styles/`: no `<style>` block in any `.astro`, no `:global()` in any `.css`.  |
-| **`check-site.mjs`**        | Seven classes of post-build defect (below).                                                                                                                                                  |
+| **`check-site.mjs`**        | Eight classes of post-build defect (below).                                                                                                                                                  |
 | **CI: 410 routes in sync**  | A `short-links` edit in the CMS that never regenerated its route.                                                                                                                            |
 | **CI: both deploy targets** | Environment-dependent output — `site`, sitemap, `robots.txt`.                                                                                                                                |
 
 ### The post-build crawl
 
-`scripts/check-site.mjs` crawls the built `dist/`. It runs as the last step of every build
+`scripts/check-site.mjs` crawls the built site. It runs as the last step of every build
 (`postbuild`), and `npm run test:site` runs it on its own. It fails on:
 
 1. Internal `<a href>` links that don't resolve to a generated page.
@@ -461,6 +461,7 @@ hold — they drift back a little at a time, and each step looks harmless.
 6. Short links that shadow a real page — Cloudflare resolves `_redirects` before it looks
    for an asset, so this would take a page off the site with no build error.
 7. A `robots.txt` that doesn't match the target it was built for.
+8. A published `/admin` without `bridge.js`, the script visual editing loads.
 
 Several of these exist because the failure has **no symptom on the rendered page**. A
 production build that isn't indexable looks perfect and simply never appears in search.
