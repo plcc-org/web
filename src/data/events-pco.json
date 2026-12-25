@@ -1,151 +1,9 @@
 {
-  "capturedAt": "2026-12-24T18:19:14.569Z",
+  "capturedAt": "2026-12-25T18:20:28.783Z",
   "links": {
-    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-24T08%3A00%3A00Z&where[starts_at][lte]=2027-02-18T08%3A00%3A00Z"
+    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-25T08%3A00%3A00Z&where[starts_at][lte]=2027-02-19T08%3A00%3A00Z"
   },
   "data": [
-    {
-      "type": "EventInstance",
-      "id": "234583006",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/234583006",
-        "compact_recurrence_description": "Every Thursday",
-        "ends_at": "2026-12-24T20:30:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Bible Study Fellowship (BSF)    ",
-        "published_ends_at": "2026-12-24T20:30:00Z",
-        "published_starts_at": "2026-12-24T17:30:00Z",
-        "recurrence": "Weekly",
-        "starts_at": "2026-12-24T17:30:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/22432056"
-          },
-          "data": {
-            "type": "Event",
-            "id": "22432056"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/234583006/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "151429"
-            },
-            {
-              "type": "Tag",
-              "id": "241925"
-            },
-            {
-              "type": "Tag",
-              "id": "241935"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/234583006"
-      }
-    },
-    {
-      "type": "EventInstance",
-      "id": "227529603",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/227529603",
-        "compact_recurrence_description": "Does not repeat",
-        "ends_at": "2026-12-25T01:15:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Christmas Eve Family Candlelight Service ",
-        "published_ends_at": "2026-12-25T01:15:00Z",
-        "published_starts_at": "2026-12-25T00:00:00Z",
-        "recurrence": "None",
-        "starts_at": "2026-12-25T00:00:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/21649066"
-          },
-          "data": {
-            "type": "Event",
-            "id": "21649066"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/227529603/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "241923"
-            },
-            {
-              "type": "Tag",
-              "id": "241928"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/227529603"
-      }
-    },
-    {
-      "type": "EventInstance",
-      "id": "227529639",
-      "attributes": {
-        "all_day_event": false,
-        "church_center_url": "https://plcc.churchcenter.com/calendar/event/227529639",
-        "compact_recurrence_description": "Does not repeat",
-        "ends_at": "2026-12-25T04:15:00Z",
-        "kind": "standard",
-        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
-        "name": "Christmas Eve Candlelight Service ",
-        "published_ends_at": "2026-12-25T04:15:00Z",
-        "published_starts_at": "2026-12-25T03:00:00Z",
-        "recurrence": "None",
-        "starts_at": "2026-12-25T03:00:00Z"
-      },
-      "relationships": {
-        "event": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/events/21649079"
-          },
-          "data": {
-            "type": "Event",
-            "id": "21649079"
-          }
-        },
-        "tags": {
-          "links": {
-            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/227529639/tags"
-          },
-          "data": [
-            {
-              "type": "Tag",
-              "id": "241923"
-            },
-            {
-              "type": "Tag",
-              "id": "241928"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/227529639"
-      }
-    },
     {
       "type": "EventInstance",
       "id": "175184920",
@@ -2493,23 +2351,161 @@
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/227553481"
       }
+    },
+    {
+      "type": "EventInstance",
+      "id": "234583014",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/234583014",
+        "compact_recurrence_description": "Every Thursday",
+        "ends_at": "2027-02-18T20:30:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "Bible Study Fellowship (BSF)    ",
+        "published_ends_at": "2027-02-18T20:30:00Z",
+        "published_starts_at": "2027-02-18T17:30:00Z",
+        "recurrence": "Weekly",
+        "starts_at": "2027-02-18T17:30:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/22432056"
+          },
+          "data": {
+            "type": "Event",
+            "id": "22432056"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/234583014/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "151429"
+            },
+            {
+              "type": "Tag",
+              "id": "241925"
+            },
+            {
+              "type": "Tag",
+              "id": "241935"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/234583014"
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "234197600",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/234197600",
+        "compact_recurrence_description": "The third Thursday of every month",
+        "ends_at": "2027-02-19T05:00:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "Stephen Ministry Meeting  ",
+        "published_ends_at": "2027-02-19T04:00:00Z",
+        "published_starts_at": "2027-02-19T02:00:00Z",
+        "recurrence": "Monthly",
+        "starts_at": "2027-02-19T01:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/22396994"
+          },
+          "data": {
+            "type": "Event",
+            "id": "22396994"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/234197600/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "241922"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/234197600"
+      }
     }
   ],
   "included": [
     {
       "type": "Event",
-      "id": "22432056",
+      "id": "4368161",
       "attributes": {
-        "description": "<div>\n  <div>&nbsp;BSF offers free, in-depth Bible studies in community for people of all ages around the world. <a href=\"https://www.bsfinternational.org/\"><strong>Learn more about BSF</strong></a>&nbsp;</div>\n</div>\n",
+        "description": "<div>\n  <div>On Sunday, December 27th, join us in person at 10AM for an \"unplugged\" worship service (no livestream). Leave your technology behind, wear some comfy clothes, get ready to sing hymns from the hymnals, and let’s prepare our hearts for the New Year. Kids will remain in service with us. We will not have an online streaming option that Sunday, but for those who aren't able to attend in person, the audio of the sermon will be posted a couple days later on our website and on our podcast channel.</div>\n</div>\n",
         "image_url": null,
-        "name": "Bible Study Fellowship (BSF)    ",
+        "name": "Sunday Service",
         "registration_url": null,
-        "summary": "BSF offers free, in-depth Bible studies in community for people of all ages around the world. For more information, go to https://www.bsfinternational.org/\n\nChildren's program available for kids birth through 6 years old.",
+        "summary": "On Sunday, December 27th, join us in person at 10AM for an \"unplugged\" worship service (no livestream). Leave your technology behind, wear some comfy clothes, get ready to sing hymns from the hymnals, and let’s prepare our hearts for the New Year. Kids will remain in service with us. We will not have an online streaming option that Sunday, but for those who aren't able to attend in person, the audio of the sermon will be posted a couple days later on our website and on our podcast channel.",
         "visible_in_church_center": true
       },
       "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/22432056",
-        "html": "https://calendar.planningcenteronline.com/events/22432056"
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/4368161",
+        "html": "https://calendar.planningcenteronline.com/events/4368161"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241928",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#F6E7BB",
+        "created_at": "2023-05-21T17:26:49Z",
+        "name": "Worship Service",
+        "position": 77824,
+        "updated_at": "2026-07-11T04:28:33Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241928"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241940",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#C69CE8",
+        "created_at": "2023-05-21T17:38:22Z",
+        "name": "Worship",
+        "position": 98304,
+        "updated_at": "2026-07-11T04:28:25Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241940"
+      }
+    },
+    {
+      "type": "Event",
+      "id": "20815103",
+      "attributes": {
+        "description": "<div>\n  <div>BSF offers free, in-depth Bible studies in community for people of all ages around the world. <a href=\"https://www.bsfinternational.org/\">Learn more about BSF</a></div>\n</div>\n",
+        "image_url": null,
+        "name": "Bible Study Fellowship (BSF) - Evening ",
+        "registration_url": null,
+        "summary": "BSF offers free, in-depth Bible studies in community for people of all ages around the world. For more information, go to https://www.bsfinternational.org/",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/20815103",
+        "html": "https://calendar.planningcenteronline.com/events/20815103"
       }
     },
     {
@@ -2555,115 +2551,6 @@
       },
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241935"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "21649066",
-      "attributes": {
-        "description": "<div>\n  <div>This family-friendly service features our traditional carol singing and candle lighting, as well as a kids’ experience during the service! We can’t wait to gather together to celebrate Jesus’ birth!</div>\n</div>\n",
-        "image_url": null,
-        "name": "Christmas Eve Family Candlelight Service ",
-        "registration_url": null,
-        "summary": "This family-friendly service features our traditional carol singing and candle lighting, as well as a kids’ experience during the service!",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/21649066",
-        "html": "https://calendar.planningcenteronline.com/events/21649066"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241923",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#E7DEFA",
-        "created_at": "2023-05-21T17:25:54Z",
-        "name": "Community Event",
-        "position": -8192,
-        "updated_at": "2026-07-11T02:45:17Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241923"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241928",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#F6E7BB",
-        "created_at": "2023-05-21T17:26:49Z",
-        "name": "Worship Service",
-        "position": 77824,
-        "updated_at": "2026-07-11T04:28:33Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241928"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "21649079",
-      "attributes": {
-        "description": "<div>\n  <div>This service features our traditional carol singing and candle lighting. We can’t wait to gather together to celebrate Jesus’ birth!</div>\n</div>\n",
-        "image_url": null,
-        "name": "Christmas Eve Candlelight Service ",
-        "registration_url": null,
-        "summary": "This service features our traditional carol singing and candle lighting. We can’t wait to gather together to celebrate Jesus’ birth!",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/21649079",
-        "html": "https://calendar.planningcenteronline.com/events/21649079"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "4368161",
-      "attributes": {
-        "description": "<div>\n  <div>On Sunday, December 27th, join us in person at 10AM for an \"unplugged\" worship service (no livestream). Leave your technology behind, wear some comfy clothes, get ready to sing hymns from the hymnals, and let’s prepare our hearts for the New Year. Kids will remain in service with us. We will not have an online streaming option that Sunday, but for those who aren't able to attend in person, the audio of the sermon will be posted a couple days later on our website and on our podcast channel.</div>\n</div>\n",
-        "image_url": null,
-        "name": "Sunday Service",
-        "registration_url": null,
-        "summary": "On Sunday, December 27th, join us in person at 10AM for an \"unplugged\" worship service (no livestream). Leave your technology behind, wear some comfy clothes, get ready to sing hymns from the hymnals, and let’s prepare our hearts for the New Year. Kids will remain in service with us. We will not have an online streaming option that Sunday, but for those who aren't able to attend in person, the audio of the sermon will be posted a couple days later on our website and on our podcast channel.",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/4368161",
-        "html": "https://calendar.planningcenteronline.com/events/4368161"
-      }
-    },
-    {
-      "type": "Tag",
-      "id": "241940",
-      "attributes": {
-        "church_center_category": true,
-        "color": "#C69CE8",
-        "created_at": "2023-05-21T17:38:22Z",
-        "name": "Worship",
-        "position": 98304,
-        "updated_at": "2026-07-11T04:28:25Z"
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241940"
-      }
-    },
-    {
-      "type": "Event",
-      "id": "20815103",
-      "attributes": {
-        "description": "<div>\n  <div>BSF offers free, in-depth Bible studies in community for people of all ages around the world. <a href=\"https://www.bsfinternational.org/\">Learn more about BSF</a></div>\n</div>\n",
-        "image_url": null,
-        "name": "Bible Study Fellowship (BSF) - Evening ",
-        "registration_url": null,
-        "summary": "BSF offers free, in-depth Bible studies in community for people of all ages around the world. For more information, go to https://www.bsfinternational.org/",
-        "visible_in_church_center": true
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/calendar/v2/events/20815103",
-        "html": "https://calendar.planningcenteronline.com/events/20815103"
       }
     },
     {
@@ -2726,6 +2613,21 @@
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/events/19716536",
         "html": "https://calendar.planningcenteronline.com/events/19716536"
+      }
+    },
+    {
+      "type": "Tag",
+      "id": "241923",
+      "attributes": {
+        "church_center_category": true,
+        "color": "#E7DEFA",
+        "created_at": "2023-05-21T17:25:54Z",
+        "name": "Community Event",
+        "position": -8192,
+        "updated_at": "2026-07-11T02:45:17Z"
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/241923"
       }
     },
     {
@@ -2803,6 +2705,22 @@
       },
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/campus_tags/426752"
+      }
+    },
+    {
+      "type": "Event",
+      "id": "22432056",
+      "attributes": {
+        "description": "<div>\n  <div>&nbsp;BSF offers free, in-depth Bible studies in community for people of all ages around the world. <a href=\"https://www.bsfinternational.org/\"><strong>Learn more about BSF</strong></a>&nbsp;</div>\n</div>\n",
+        "image_url": null,
+        "name": "Bible Study Fellowship (BSF)    ",
+        "registration_url": null,
+        "summary": "BSF offers free, in-depth Bible studies in community for people of all ages around the world. For more information, go to https://www.bsfinternational.org/\n\nChildren's program available for kids birth through 6 years old.",
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/22432056",
+        "html": "https://calendar.planningcenteronline.com/events/22432056"
       }
     },
     {
@@ -2932,8 +2850,8 @@
     }
   ],
   "meta": {
-    "total_count": 53,
-    "count": 53,
+    "total_count": 52,
+    "count": 52,
     "can_order_by": [
       "created_at",
       "updated_at",
