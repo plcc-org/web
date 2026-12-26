@@ -1,7 +1,7 @@
 {
-  "capturedAt": "2026-12-25T18:20:28.783Z",
+  "capturedAt": "2026-12-26T17:19:54.132Z",
   "links": {
-    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-25T08%3A00%3A00Z&where[starts_at][lte]=2027-02-19T08%3A00%3A00Z"
+    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-26T08%3A00%3A00Z&where[starts_at][lte]=2027-02-20T08%3A00%3A00Z"
   },
   "data": [
     {
@@ -2443,6 +2443,52 @@
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/234197600"
       }
+    },
+    {
+      "type": "EventInstance",
+      "id": "234185008",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/234185008",
+        "compact_recurrence_description": "The third Friday of every month",
+        "ends_at": "2027-02-20T03:30:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "Adventure Group \"Appy Hour\"",
+        "published_ends_at": "2027-02-20T02:30:00Z",
+        "published_starts_at": "2027-02-20T01:00:00Z",
+        "recurrence": "Monthly",
+        "starts_at": "2027-02-20T00:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/22229301"
+          },
+          "data": {
+            "type": "Event",
+            "id": "22229301"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/234185008/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "241922"
+            },
+            {
+              "type": "Tag",
+              "id": "241924"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/234185008"
+      }
     }
   ],
   "included": [
@@ -2850,8 +2896,8 @@
     }
   ],
   "meta": {
-    "total_count": 52,
-    "count": 52,
+    "total_count": 53,
+    "count": 53,
     "can_order_by": [
       "created_at",
       "updated_at",
