@@ -1,7 +1,7 @@
 {
-  "capturedAt": "2026-12-26T17:19:54.132Z",
+  "capturedAt": "2026-12-27T17:47:59.836Z",
   "links": {
-    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-26T08%3A00%3A00Z&where[starts_at][lte]=2027-02-20T08%3A00%3A00Z"
+    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-27T08%3A00%3A00Z&where[starts_at][lte]=2027-02-21T08%3A00%3A00Z"
   },
   "data": [
     {
@@ -1506,6 +1506,43 @@
     },
     {
       "type": "EventInstance",
+      "id": "245918087",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/245918087",
+        "compact_recurrence_description": "Does not repeat",
+        "ends_at": "2027-01-31T20:30:00Z",
+        "kind": "standard",
+        "location": null,
+        "name": "Newcomers Brunch",
+        "published_ends_at": "2027-01-31T20:30:00Z",
+        "published_starts_at": "2027-01-31T19:30:00Z",
+        "recurrence": "None",
+        "starts_at": "2027-01-31T19:30:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/21649900"
+          },
+          "data": {
+            "type": "Event",
+            "id": "21649900"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/245918087/tags"
+          },
+          "data": []
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/245918087"
+      }
+    },
+    {
+      "type": "EventInstance",
       "id": "226271893",
       "attributes": {
         "all_day_event": false,
@@ -2893,11 +2930,27 @@
         "self": "https://api.planningcenteronline.com/calendar/v2/events/22396994",
         "html": "https://calendar.planningcenteronline.com/events/22396994"
       }
+    },
+    {
+      "type": "Event",
+      "id": "21649900",
+      "attributes": {
+        "description": null,
+        "image_url": null,
+        "name": "Newcomers Brunch",
+        "registration_url": null,
+        "summary": null,
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/21649900",
+        "html": "https://calendar.planningcenteronline.com/events/21649900"
+      }
     }
   ],
   "meta": {
-    "total_count": 53,
-    "count": 53,
+    "total_count": 54,
+    "count": 54,
     "can_order_by": [
       "created_at",
       "updated_at",
