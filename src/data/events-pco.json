@@ -1,7 +1,7 @@
 {
-  "capturedAt": "2026-12-31T19:31:21.813Z",
+  "capturedAt": "2027-01-01T19:27:59.073Z",
   "links": {
-    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2026-12-31T08%3A00%3A00Z&where[starts_at][lte]=2027-02-25T08%3A00%3A00Z"
+    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2027-01-01T08%3A00%3A00Z&where[starts_at][lte]=2027-02-26T08%3A00%3A00Z"
   },
   "data": [
     {
@@ -2576,6 +2576,56 @@
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/233611779"
       }
+    },
+    {
+      "type": "EventInstance",
+      "id": "234583015",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/234583015",
+        "compact_recurrence_description": "Every Thursday",
+        "ends_at": "2027-02-25T20:30:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "Bible Study Fellowship (BSF)    ",
+        "published_ends_at": "2027-02-25T20:30:00Z",
+        "published_starts_at": "2027-02-25T17:30:00Z",
+        "recurrence": "Weekly",
+        "starts_at": "2027-02-25T17:30:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/22432056"
+          },
+          "data": {
+            "type": "Event",
+            "id": "22432056"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/234583015/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "151429"
+            },
+            {
+              "type": "Tag",
+              "id": "241925"
+            },
+            {
+              "type": "Tag",
+              "id": "241935"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/234583015"
+      }
     }
   ],
   "included": [
@@ -2630,7 +2680,7 @@
       "id": "6719956",
       "attributes": {
         "description": "<div>\n  <div>A fun opportunity for parents in our community to connect with one another and engage their children in a playgroup. No registration required. For faster check in, <a href=\"https://plcc.churchcenter.com/people/forms/634569\"><strong>fill out this form ahead of time</strong></a>.</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fi6hbteud83pbhijqhcicfhs522b7&thumb=960x540%23&signature=a648c03f83586950063dbabfee3e48cd1477836b83dad9e58031dda311f389d5",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1801472399&key=uploads%2F65711%2Fi6hbteud83pbhijqhcicfhs522b7&thumb=960x540%23&signature=d4e43b021e702bef535aa2ff61864591cfbc544b9b76f6b9eff3bd58fc6cb141",
         "name": "Community Playgroup",
         "registration_url": null,
         "summary": "A fun opportunity for parents in our community to connect with one another and engage their children in a playgroup.",
@@ -2752,7 +2802,7 @@
       "id": "22324060",
       "attributes": {
         "description": "<div>\n  <div>Pine Lake Youth exists to find and follow Jesus together! Our vision is that all students are welcomed into community, find engagement in worship, and experience apprenticeship to Jesus.&nbsp; At Pine Lake Youth every student is invited to Be Yourself, Belong to Something Bigger, and Become Part of Bringing heaven to earth.&nbsp; This includes opportunities for gathering on Tuesday nights as a youth group, on Sunday mornings serving and assisting in the service, participating on leadership teams, life groups, events, and other community activities.&nbsp; We seek to welcome well, have fun well, worship well, and care well!&nbsp;</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fnjvvjva9gb6wiighp4dvibbj42d4&thumb=960x540%23&signature=0f94afb52c66cbf97b98dfa8c404ff56aeaf50d0b0b88000abdce92c312c33f4",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1801472399&key=uploads%2F65711%2Fnjvvjva9gb6wiighp4dvibbj42d4&thumb=960x540%23&signature=27123dc03f11feb9cd2c305edd9c25f38bac51c000750ed7d8a2e353a2be1d21",
         "name": "Pine Lake Youth  ",
         "registration_url": null,
         "summary": "Pine Lake Youth exists to find and follow Jesus together! Our vision is that all students are welcomed into community, find engagement in worship, and experience apprenticeship to Jesus.  Every student is invited to Be Yourself, Belong to Something Bigger, and Become Part of Bringing heaven to earth.  This includes opportunities for gathering on Tuesday nights, serving on Sunday mornings as well as other community activities. We seek to welcome well, have fun well, worship well, and care well! ",
@@ -2798,7 +2848,7 @@
       "id": "21647793",
       "attributes": {
         "description": "<div>\n  <div>Join us for a meal together every 1st and 3rd Tuesdays of each month!&nbsp;</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2F5lgi43ia2benrrpbctkyxuigtyae&thumb=960x540%23&signature=3db32ce17ea1c61ad54079219e1ee4a573ddf24c3f88c90821594a17d88ba55d",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1801472399&key=uploads%2F65711%2F5lgi43ia2benrrpbctkyxuigtyae&thumb=960x540%23&signature=b9fa4b130808e425d767d9c56009456a8957609e7c3d5a831f7af1bfd1db4207",
         "name": "Tuesdays Together",
         "registration_url": null,
         "summary": "Join us for a meal together every 1st and 3rd Tuesdays of each month!",
@@ -2845,7 +2895,7 @@
       "id": "21468778",
       "attributes": {
         "description": "<div>\n  <div>Here at MomCo at Pine Lake, we gather and support moms. The MomCo (short for Mom Community) is a group of women, with children of all ages, going through life together. We believe in the simple but revolutionary idea that remarkable things happen when moms come together. If you are a mom with a child at home, of any age, we have a place for you!<br><br><a href=\"https://plcc.churchcenter.com/calendar?category=MomCo%2520%28The%2520Mom%2520Community%29&amp;view=list\"><strong>See upcoming dates</strong></a></div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fekm145re2or8oxldqvomkg3t28zi&thumb=960x540%23&signature=e2cc2e39764f781b1edecba12d84b461d3f914088de5aca06e97b2b81326cd3a",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1801472399&key=uploads%2F65711%2Fekm145re2or8oxldqvomkg3t28zi&thumb=960x540%23&signature=d8cd6722307095f7a99dc0a0c9bd0a5ec61e64ed403147ebe56e84a5dcab99ba",
         "name": "MomCo Meetup",
         "registration_url": null,
         "summary": "The MomCo (short for Mom Community) is a group of women, with children of all ages, going through life together.",
@@ -2954,7 +3004,7 @@
       "id": "22396994",
       "attributes": {
         "description": "<div>\n  <div><strong>What is hospice?<br>What are the benefits?<br>Is there a difference between hospice and palliative care?</strong><br>June Repp, a trained visitation hospice volunteer, will share insights from her personal experience. This evening is open to anyone and is sponsored by Stephen Ministry.</div>\n</div>\n",
-        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1798793999&key=uploads%2F65711%2Fl7rc5icsv6wcn65zhzej5ddp5a25&thumb=960x540%23&signature=e99f83757533d2291b4eb4dac64a27f08e8698941a5837576aede108e7389154",
+        "image_url": "https://images.planningcenterusercontent.com/v1/transform?bucket=resources-production&disposition=inline&expires_at=1801472399&key=uploads%2F65711%2Fl7rc5icsv6wcn65zhzej5ddp5a25&thumb=960x540%23&signature=08875c9333754591b88c7834f20ae4822a43dc00ec89ee495d8c96196b14e70f",
         "name": "Stephen Ministry Meeting  ",
         "registration_url": null,
         "summary": "What is hospice care? What are the benefits? Is there a difference between hospice and palliative care? June Repp, a trained visitation hospice volunteer, will share insights from her personal experience. This evening is open to anyone and is sponsored by Stephen Ministry.",
@@ -2983,8 +3033,8 @@
     }
   ],
   "meta": {
-    "total_count": 55,
-    "count": 55,
+    "total_count": 56,
+    "count": 56,
     "can_order_by": [
       "created_at",
       "updated_at",
