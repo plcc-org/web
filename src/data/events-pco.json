@@ -1,7 +1,7 @@
 {
-  "capturedAt": "2027-01-01T19:27:59.073Z",
+  "capturedAt": "2027-01-02T17:54:24.745Z",
   "links": {
-    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2027-01-01T08%3A00%3A00Z&where[starts_at][lte]=2027-02-26T08%3A00%3A00Z"
+    "self": "https://api.planningcenteronline.com/calendar/v2/event_instances?fields[Event]=name%2Csummary%2Cdescription%2Cregistration_url%2Cvisible_in_church_center%2Cimage_url%2Ctags&fields[EventInstance]=name%2Cstarts_at%2Cends_at%2Cpublished_starts_at%2Cpublished_ends_at%2Call_day_event%2Clocation%2Cchurch_center_url%2Ckind%2Crecurrence%2Ccompact_recurrence_description%2Cevent%2Ctags&include=event%2Ctags&order=starts_at&per_page=100&where[event][visible_in_church_center]=true&where[starts_at][gte]=2027-01-02T08%3A00%3A00Z&where[starts_at][lte]=2027-02-27T08%3A00%3A00Z"
   },
   "data": [
     {
@@ -2626,6 +2626,48 @@
       "links": {
         "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/234583015"
       }
+    },
+    {
+      "type": "EventInstance",
+      "id": "239653481",
+      "attributes": {
+        "all_day_event": false,
+        "church_center_url": "https://plcc.churchcenter.com/calendar/event/239653481",
+        "compact_recurrence_description": "Does not repeat",
+        "ends_at": "2027-02-26T23:00:00Z",
+        "kind": "standard",
+        "location": "PLCC Campus - 1715 228th Ave SE, Sammamish, Washington 98075",
+        "name": "Blood Drive  ",
+        "published_ends_at": "2027-02-26T23:00:00Z",
+        "published_starts_at": "2027-02-26T16:00:00Z",
+        "recurrence": "None",
+        "starts_at": "2027-02-26T16:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/events/23019297"
+          },
+          "data": {
+            "type": "Event",
+            "id": "23019297"
+          }
+        },
+        "tags": {
+          "links": {
+            "related": "https://api.planningcenteronline.com/calendar/v2/event_instances/239653481/tags"
+          },
+          "data": [
+            {
+              "type": "Tag",
+              "id": "241923"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/event_instances/239653481"
+      }
     }
   ],
   "included": [
@@ -3030,11 +3072,27 @@
         "self": "https://api.planningcenteronline.com/calendar/v2/events/21649900",
         "html": "https://calendar.planningcenteronline.com/events/21649900"
       }
+    },
+    {
+      "type": "Event",
+      "id": "23019297",
+      "attributes": {
+        "description": "<div>\n  <div>Make an appointment to donate at plcc.org/blood</div>\n</div>\n",
+        "image_url": null,
+        "name": "Blood Drive  ",
+        "registration_url": null,
+        "summary": null,
+        "visible_in_church_center": true
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/calendar/v2/events/23019297",
+        "html": "https://calendar.planningcenteronline.com/events/23019297"
+      }
     }
   ],
   "meta": {
-    "total_count": 56,
-    "count": 56,
+    "total_count": 57,
+    "count": 57,
     "can_order_by": [
       "created_at",
       "updated_at",
